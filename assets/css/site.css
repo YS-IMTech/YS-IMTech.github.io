@@ -260,24 +260,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0a84ff; outline-offs
   .spec dd i { display: none; }
 }
 
-/* ============================================================ footer: copyright · visit counter */
+/* ============================================================ footer: copyright · visitor statistics */
 .footer { background: var(--bg-alt); padding: 22px 0 26px; }
 .footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 30px; }
 .footer p { margin: 0; font: 400 12px/1.4 var(--font); color: var(--ink-3); letter-spacing: -.01em; }
-.footer .visits { /* total visits to ys-imtech.github.io (site.js), in the venue tags' gradient ring; hidden until the count arrives */
-  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border: 1px solid transparent; border-radius: 980px;
-  background: linear-gradient(var(--chip), var(--chip)) padding-box, var(--grad) border-box;
-  font: 400 13px/18px var(--font); letter-spacing: -.01em; color: var(--ink-3); white-space: nowrap; cursor: default;
-  opacity: 0; transform: translateY(6px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1);
-}
-.footer .visits[hidden] { display: none; }
-.footer .visits.in { opacity: 1; transform: none; }
-.visits svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.visits .odo { display: flex; font: 600 13px/18px var(--display); letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
-.odo .col { height: 18px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); } /* rolling digits fade at the window's edges */
-.odo .strip { display: block; transform: translateY(calc(var(--k, 0) * -18px)); transition: transform 1.7s cubic-bezier(.16, .84, .24, 1); } /* the digits roll in like an odometer */
-.odo .strip i { display: block; height: 18px; font-style: normal; text-align: center; }
-.reduced .footer .visits, .reduced .odo .strip { transition: none; }
+.visitor-stats { display: grid; justify-items: center; gap: 8px; max-width: 100%; color: var(--ink-2); font: 400 12px/1.4 var(--font); }
+.visitor-stats img { width: 225px; height: auto; max-width: 100%; border-radius: 8px; }
+.visitor-stats img[hidden] { display: none; }
+.visitor-stats:hover span { color: var(--ink); }
 @media (max-width: 734px) { .footer .wrap { flex-direction: column-reverse; justify-content: center; } }
 
 /* ============================================================ motion: scroll reveal */

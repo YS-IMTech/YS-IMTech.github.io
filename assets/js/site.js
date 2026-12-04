@@ -3,7 +3,7 @@
       and the handwritten name, written after the opener
    2. Scroll reveals, active nav section, mobile menu
    3. Publication previews play only while visible
-   4. Visit counter in the footer (the live site's total visits) */
+   4. Historical ClustrMaps visitor statistics in the footer */
 (() => {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -198,48 +198,15 @@
     vids.forEach(v => io.observe(v));
   }
 
-  // ------------------------------------------------------------ 4. visit counter
-  // Total visits to the live site, counted by Abacus (a free counting API with no account: jasoncameron.dev/abacus).
-  // Only ys-imtech.github.io adds to it, once per browsing session; any other copy (a local preview) reads the same
-  // total without adding to it. The pill stays hidden until the count arrives, and for good if it never does.
+  // ------------------------------------------------------------ 4. historical visitor statistics
+  // Keep the original ClustrMaps site and map identifiers so the historical record is reused.
+  // If the image is blocked or unavailable, the link to the original statistics remains visible.
   function visits() {
-    const pill = document.querySelector(".visits"), SITE = "ys-imtech.github.io";
-    if (!pill || !window.fetch) return;
-    let add = false;
-    if (location.hostname === SITE) {
-      try { add = sessionStorage.getItem("visit.counted") !== "1"; sessionStorage.setItem("visit.counted", "1"); } catch (e) { add = true; }
-    }
-    const ctrl = window.AbortController ? new AbortController() : null;
-    if (ctrl) setTimeout(() => ctrl.abort(), 8000);
-    fetch(`https://abacus.jasoncameron.dev/${add ? "hit" : "get"}/${SITE}/visits`, {cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined})
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => { const n = d ? Math.floor(Number(d.value)) : 0; if (n > 0) odometer(pill, n); })
-      .catch(() => {});
-  }
-  // the count rolls in like an odometer once the pill is in view: each digit a strip of 0-9, the last two spin longer
-  function odometer(pill, n) {
-    const text = n.toLocaleString("en-US"), odo = pill.querySelector(".odo"), digits = text.replace(/\D/g, "").length, cols = [];
-    for (const ch of text) {
-      if (!/\d/.test(ch)) { const sep = document.createElement("span"); sep.textContent = ch; odo.appendChild(sep); continue; }
-      const loops = Math.max(0, cols.length - digits + 3);          // units 2 extra turns, tens 1, the rest none
-      const col = document.createElement("span"), strip = document.createElement("span");
-      col.className = "col"; strip.className = "strip";
-      for (let k = 0; k < 10 * (loops + 1); k++) { const d = document.createElement("i"); d.textContent = String(k % 10); strip.appendChild(d); }
-      strip.style.transitionDelay = `${cols.length * 70}ms`;
-      col.appendChild(strip); odo.appendChild(col);
-      cols.push([strip, 10 * loops + Number(ch)]);
-    }
-    pill.querySelector(".sr-only").textContent = text + " ";
-    pill.querySelector(".unit").textContent = n === 1 ? "visit" : "visits";
-    pill.hidden = false;
-    const roll = () => { pill.classList.add("in"); cols.forEach(([strip, k]) => strip.style.setProperty("--k", k)); };
-    if (reduced || !("IntersectionObserver" in window)) { roll(); return; }
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(en => en.isIntersecting)) return;
-      io.disconnect();
-      requestAnimationFrame(() => requestAnimationFrame(roll));      // the pill paints at zero first
-    }, {threshold: 0.6});
-    io.observe(pill);
+    const image = document.querySelector(".visitor-stats img");
+    if (!image) return;
+    const hideUnavailable = () => { image.hidden = true; };
+    image.addEventListener("error", hideUnavailable);
+    if (image.complete && image.naturalWidth === 0) hideUnavailable();
   }
 
   function init() {
