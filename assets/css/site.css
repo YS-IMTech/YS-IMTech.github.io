@@ -18,7 +18,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --bg: #ffffff;
   --bg-alt: #f5f5f7;
   --tile: #f5f5f7;
@@ -36,22 +36,6 @@
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --wrap: 980px;
   --gutter: 22px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --bg-alt: #101012;
-    --tile: #161618;
-    --ink: #f5f5f7;
-    --ink-2: #a1a1a6;
-    --ink-3: #86868b;
-    --hair: #424245;
-    --hair-soft: rgba(255, 255, 255, .1);
-    --nav-bg: rgba(22, 22, 23, .72);
-    --chip: #1d1d1f;
-    --btn: rgba(255, 255, 255, .09);
-    --btn-hover: rgba(255, 255, 255, .16);
-  }
 }
 @media (max-width: 734px) { :root { --gutter: 20px; } }
 
@@ -164,8 +148,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0a84ff; outline-offs
 .icon-link:hover { background: var(--bg-alt); opacity: 1; }
 .icon-link svg { width: 20px; height: 20px; fill: currentColor; }
 
-@media (prefers-color-scheme: dark) { .portrait::before { opacity: .42; } .aff-logo.lab { filter: brightness(2.4); } .aff-logo.seal { background: #fff; border-radius: 50%; } }
-@media (prefers-color-scheme: dark) { .seeking { background: linear-gradient(100deg, rgba(10, 132, 255, .15), rgba(94, 92, 230, .12) 34%, rgba(191, 90, 242, .11) 66%, rgba(255, 55, 95, .1)); } }
 @media (prefers-reduced-motion: reduce) { .portrait::before { animation: none; } }
 @media (max-width: 1068px) {
   .intro-grid { grid-template-columns: 220px 1fr; gap: 22px 38px; }
@@ -225,7 +207,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0a84ff; outline-offs
 .actions .soon svg { opacity: .6; }
 .actions .soon em { font-style: normal; font-weight: 400; opacity: .85; }
 
-@media (prefers-color-scheme: dark) { .pub .media { background: #1d1d1f; } }
 @media (max-width: 1068px) { .pub { grid-template-columns: 208px 1fr; gap: 22px; } }
 @media (max-width: 734px) { .pub { grid-template-columns: 176px 1fr; gap: 18px; padding: 14px; } }
 @media (max-width: 520px) { .pub { grid-template-columns: 1fr; gap: 14px; padding: 14px 14px 18px; } }
