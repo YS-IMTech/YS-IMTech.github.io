@@ -3,7 +3,7 @@
       and the handwritten name, written after the opener
    2. Scroll reveals, active nav section, mobile menu
    3. Publication previews play only while visible
-   4. Historical ClustrMaps visitor statistics in the footer */
+   4. Pageview counter restored from the verified historical baseline */
 (() => {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -198,15 +198,27 @@
     vids.forEach(v => io.observe(v));
   }
 
-  // ------------------------------------------------------------ 4. historical visitor statistics
-  // Keep the original ClustrMaps site and map identifiers so the historical record is reused.
-  // If the image is blocked or unavailable, the link to the original statistics remains visible.
+  // ------------------------------------------------------------ 4. restored pageview counter
+  // The counter was initialized once, server-side, to the archived ClustrMaps total of 6,457.
+  // Count each live homepage load. Local previews only read it; never add the baseline again.
   function visits() {
-    const image = document.querySelector(".visitor-stats img");
-    if (!image) return;
-    const hideUnavailable = () => { image.hidden = true; };
-    image.addEventListener("error", hideUnavailable);
-    if (image.complete && image.naturalWidth === 0) hideUnavailable();
+    const pill = document.querySelector(".visits");
+    const status = document.querySelector(".count-status");
+    if (!pill || !window.fetch) return;
+    const action = location.hostname === "ys-imtech.github.io" ? "hit" : "get";
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timeout = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    fetch(`https://abacus.jasoncameron.dev/${action}/ys-imtech.github.io/pageviews-restored-20261203`, {
+      cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(r => { if (!r.ok) throw new Error("Counter unavailable"); return r.json(); })
+      .then(d => {
+        if (!Number.isSafeInteger(d.value) || d.value < 6457) throw new Error("Invalid counter value");
+        pill.querySelector(".visit-count").textContent = d.value.toLocaleString("en-US");
+        pill.hidden = false;
+      })
+      .catch(() => { if (status) status.hidden = false; })
+      .finally(() => { if (timeout !== null) clearTimeout(timeout); });
   }
 
   function init() {

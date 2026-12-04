@@ -265,9 +265,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0a84ff; outline-offs
 .footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 30px; }
 .footer p { margin: 0; font: 400 12px/1.4 var(--font); color: var(--ink-3); letter-spacing: -.01em; }
 .visitor-stats { display: grid; justify-items: center; gap: 8px; max-width: 100%; color: var(--ink-2); font: 400 12px/1.4 var(--font); }
-.visitor-stats img { width: 225px; height: auto; max-width: 100%; border-radius: 8px; }
-.visitor-stats img[hidden] { display: none; }
-.visitor-stats:hover span { color: var(--ink); }
+.footer .visits {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border: 1px solid transparent; border-radius: 980px;
+  background: linear-gradient(var(--chip), var(--chip)) padding-box, var(--grad) border-box;
+  font: 400 13px/18px var(--font); letter-spacing: 0; color: var(--ink-3); white-space: nowrap;
+}
+.visits[hidden], .count-status[hidden] { display: none; }
+.visits svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.visit-count { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.history-source:hover { color: var(--ink); }
 @media (max-width: 734px) { .footer .wrap { flex-direction: column-reverse; justify-content: center; } }
 
 /* ============================================================ motion: scroll reveal */
