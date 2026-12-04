@@ -1,438 +1,286 @@
 <!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <title>Shuai YANG | Shanghai Jiao Tong University</title>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shuai Yang</title>
+  <meta name="description" content="Shuai Yang — Ph.D. student at Shanghai Jiao Tong University and research intern at Adobe Research, working on robotics and multimodal AI.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ys-imtech.github.io/">
+  <link rel="icon" href="./assets/img/favicon.ico" sizes="32x32">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta property="og:title" content="Shuai Yang">
+  <meta property="og:description" content="Robotics · Multimodal AI">
+  <meta property="og:image" content="https://ys-imtech.github.io/assets/img/social-preview.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script>
+    /* Decide before first paint whether the Hello opener and name write-on will run (prevents flashes). */
+    (function () {
+      var d = document.documentElement; d.classList.remove("no-js");
+      try {
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!still) d.classList.add("name-wait");
+        if (!still && !location.hash && sessionStorage.getItem("hello.seen") !== "1") d.classList.add("hello-pending");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
 
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.">
-    
-    <meta name="keywords" content="minimal light">
-    
-    
-    <link rel="canonical" href="https://ys-imtech.github.io/"/>
-    
-
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="./assets/img/icon.png" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="./assets/img/icon.png" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
-
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
-
-    
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        
-        
-        <a class="image avatar"><img src="./assets/img/profile.jpg" alt="avatar" /></a>
-        
-
-        <h1>Shuai Yang</h1>
-
-        
-        <position style="font-size:1.10rem;">Ph.D. Student</position>
-        <br>
-        
-        
-        <a href="" rel="noopener"><autocolor>Shanghai Jiao Tong University</autocolor></a>
-        <br>
-        
-        
-        <email>yang_shuai@sjtu.edu.cn</email>
-        
-
-        <br>
-        <br>
-        <div class="social-icons">
-        
-        <a style="margin: 0 5px 0 0" href="https://scholar.google.com/citations?hl=en&user=X8PhAqcAAAAJ">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        
-
-<!--         
-        <a style="margin: 0 5px 0 0" href="assets/files/curriculum_vitae.pdf">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-         -->
-
-        
-        <a style="margin: 0 5px 0 0" href="https://github.com/YS-IMTech">
-          <i class="fab fa-github"></i>
-        </a>
-        
-<!-- 
-        
-        <a style="margin: 0 5px 0 0" href="https://www.linkedin.com/">
-          <i class="fab fa-linkedin"></i>
-        </a>
-         -->
-
-        
-        <a style="margin: 0 0 0 0" href="https://x.com/yangshuai1227">
-          <i class="fab fa-twitter"></i>
-        </a>
-        
-        </div>
-        <br>
-
-      </header>
-      <section>
-
-      <h2 id="about-me">About Me</h2>
-
-<p>I am a third-year Ph.D. student at Shanghai Jiao Tong University & <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai AI Laboratory</a> 
-  ,co-supervised by Prof. <a href="http://dahua.me/" target="_blank" rel="noopener">Dahua Lin</a> and Prof. <a href="https://liuziwei7.github.io/" target="_blank" rel="noopener">Ziwei Liu</a>. 
-  I also works closely with Dr. <a href="https://wutong16.github.io/" target="_blank" rel="noopener">Tong Wu</a> in Stanford University. Now I am a research intern at the Shanghai Artificial Intelligence Laboratory. My research interests lie in GenAI, and I am currently dedicate to creating open VR interactive world model</p>
-
-<h2 id="research-interests">Research Interests</h2>
-
-<ul>
-  <li><strong>Robotics</strong> </li>
-  <li><strong>World Model</strong> </li>
-  <li><strong>3D Vision / Video generation</strong> </li>
-</ul>
-
-<h2 id="news">News</h2>
-
-<ul>
-  <li>[2026-09] One papers accepted to <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>.
-  <li>[2025-09] Two papers accepted to <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2025</a>.
-  <li>[2025-06] We release the spmem, a novel method that enhances long-term consistency in video world model via geometry-grounded spatial memory inspired by the human mind</a>.
-  <li>[2025-04] LayerPano3D accepted to <a href="https://asia.siggraph.org/2025/" target="_blank" rel="noopener">SIGGRAPH 2025</a>.
-  <li>[2024-12] We release the Imagine360, a novel method that converts standard video into dynamic 360° video with structured motion. </a>.
-  <li>[2024-08] We release the LayerPano3D, a novel method that generates full-view, explorable panoramic 3D scenes from a single text prompt. </a>.
-  <li>[2023-09] Start my journey in <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener">Shanghai Jiao Tong University</a>.
-  <li>[2023-08] HyperDreamer accepted to <a href="https://asia.siggraph.org/2023/" target="_blank" rel="noopener">SIGGRAPH Asia 2023</a>.
-  <li>[2023-06] Graduated from <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">Tongji University</a>.
-</ul>
-
-<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>
-
-<div class="publications">
-<ol class="bibliography">
-
-
-    <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/permavid.gif" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">NeurIPS</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/pdf/2306.00988.pdf" style="color: rgba(52, 99, 192, 0.92);">
-            PermaVid: Consistent Video Generation Across Edits via Disentangled Context Memory
-
-          </a>
-        </div>
-          <b>Shuai Yang*</b>, <a href="https://whynothaha.github.io/personal_page/">Bingjie Gao*</a>,  <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="https://myownskyw7.github.io/">Jiaqi Wang</a>, <a href="http://dahua.me/">Dahua Lin</a>, <a href="https://wutong16.github.io/">Tong Wu</a></em><br>
-
-          <div class="periodical"><em><strong>NeurIPS 2026</strong></em>
-          </div>
-        <div class="links">
-           
-          <a href="https://arxiv.org/abs/2606.16449" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://ys-imtech.github.io/projects/PermaVid/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-
-          <a href="https://github.com/YS-IMTech/PermaVid" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-
-
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-
-
-
-  <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/spmem.gif" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">NeurIPS</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/abs/2506.05284" style="color: rgba(52, 99, 192, 0.92);">
-            Video World Models with Long-term Spatial Memory
-          </a>
-        </div>
-          <a href="https://wutong16.github.io/">Tong Wu</a>*, <b>Shuai Yang*</b>,  <a href="https://ryanpo.com/">Ryan Po</a>,  <a href="https://justimyhxu.github.io/">Yinghao Xu</a>,  <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a>, <a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein</a></em><br>
-
-          <div class="periodical"><em><strong>NeurIPS 2025 (* equal contribution)</strong></em>
-          </div>
-        <div class="links">
-           
-          <a href="https://arxiv.org/abs/2506.05284" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://spmem.github.io/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-        <a href="https://github.com/spmem/spmem" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-    
-
-<li>
-<div class="pub-row">
-  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    <img src="./assets/img/imagine360.gif" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-            <abbr class="badge">NeurIPS</abbr>
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top">Shuai Yang</a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <ul id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#misc">Misc</a></li>
+      <li><a href="#service">Service</a></li>
+    </ul>
   </div>
-  <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-    <div class="title">
-      <a href="https://arxiv.org/pdf/2306.00988.pdf" style="color: rgba(52, 99, 192, 0.92);">
-        Imagine360: Immersive 360 Video Generation from Perspective Anchor
-      </a>
-    </div>
-      <a href="https://sparkstj.github.io/">Jing Tan</a>*, <b>Shuai Yang*</b>,  <a href="https://wutong16.github.io/">Tong Wu</a>,  <a href="https://scholar.google.com/citations?user=GUxrycUAAAAJ&hl=zh-CN">Jingwen He</a>,  <a href="https://guoyww.github.io/">Yuwei Guo</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></em><br>
+</nav>
 
-      <div class="periodical"><em><strong>NeurIPS 2025 (* equal contribution)</strong></em>
+<main id="top">
+
+  <!-- Intro: portrait · name · bio · links -->
+  <header class="intro" id="about">
+    <div class="wrap intro-grid">
+      <figure class="portrait" data-reveal>
+        <picture>
+          <source srcset="./assets/img/portrait.webp" type="image/webp">
+          <img src="./assets/img/portrait.jpg" alt="Shuai Yang at the Golden Gate Bridge" width="960" height="1200">
+        </picture>
+      </figure>
+      <div class="links" data-reveal>
+        <a class="icon-link" href="https://scholar.google.com/citations?hl=en&amp;user=X8PhAqcAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        <a class="icon-link" href="https://github.com/YS-IMTech" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a class="icon-link" href="https://x.com/yangshuai1227" target="_blank" rel="noopener" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+        <a class="icon-link" href="mailto:yang_shuai@sjtu.edu.cn" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.2 2.2v10.3h15.6V7.2l-7.24 5.43a.95.95 0 0 1-1.12 0zM5.6 6.5 12 11.3l6.4-4.8z"/></svg></a>
       </div>
-    <div class="links">
-       
-      <a href="https://arxiv.org/abs/2412.03552" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-      
-      <a href="https://ys-imtech.github.io/projects/Imagine360/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-       
-      <a href="https://github.com/YS-IMTech/Imagine360" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-      <img src="https://img.shields.io/github/stars/3DTopia/Imagine360?style=social">
+      <div class="intro-text" data-reveal>
+        <h1 class="name"><span class="sr-only">Shuai Yang</span>
+          <svg class="name-script" viewBox="0 0 376 106" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="name-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a84ff"/><stop offset=".34" stop-color="#5e5ce6"/><stop offset=".66" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>
+              <mask id="name-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="376" height="106">
+                <g transform="translate(8 70)" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 -43 C50 -63 19 -57 15 -41 C9 -23 39 -23 32 -4 C25 15 3 12 2 0 C1 -7 10 -11 12 -6 M15 10 Q29 13 43 0" transform="translate(0 0)" pathLength="1"/><path d="M0 0 C13 -10 29 -38 26 -50 C23 -64 10 -46 5 -24 Q1 -8 1 7 C6 -6 15 -19 22 -17 C28 -15 18 5 26 8 Q31 9 38 0" transform="translate(43 0)" pathLength="1"/><path d="M0 0 Q6 -9 10 -18 C6 -5 -5 12 6 9 Q17 8 29 -18 C25 -9 16 11 27 9 Q33 7 39 0" transform="translate(81 0)" pathLength="1"/><path d="M0 0 C6 -15 22 -24 24 -16 C17 -19 2 -7 3 4 C5 16 20 6 25 -10 L27.5 -17.5 C25 -9 21 2 25 6 Q29 10 37 0" transform="translate(120 0)" pathLength="1"/><path d="M0 0 Q6 -9 11 -18 C9 -8 -1 10 9 9 Q15 8 21 0" transform="translate(157 0)" pathLength="1"/><path d="M15 -29 l0.5 -1" transform="translate(157 0)" pathLength="1"/><path d="M0 -36 C3 -50 17 -51 15 -37 C13 -26 8 -15 15 -12 C24 -9 32 -31 37 -50 C33 -30 28 -2 23 15 C19 28 9 31 9 23 C9 14 28 5 47 0" transform="translate(202 0)" pathLength="1"/><path d="M0 0 C6 -15 22 -24 24 -16 C17 -19 2 -7 3 4 C5 16 20 6 25 -10 L27.5 -17.5 C25 -9 21 2 25 6 Q29 10 37 0" transform="translate(249 0)" pathLength="1"/><path d="M0 0 Q10 -15 12 -18 Q16 -18 7 7 C18 -8 24 -20 30 -18 C38 -13 17 11 28 9 Q32 8 37 0" transform="translate(286 0)" pathLength="1"/><path d="M0 0 C6 -15 22 -24 24 -16 C17 -19 2 -7 3 4 C5 16 20 6 25 -10 L27.5 -17.5 C25 -3 22 12 18 21 C14 31 4 30 6 22 C8 14 22 6 37 0" transform="translate(323 0)" pathLength="1"/></g>
+              </mask>
+            </defs>
+            <rect width="376" height="106" fill="url(#name-grad)" mask="url(#name-mask)"/>
+          </svg>
+        </h1>
+        <p class="bio">I am currently a Ph.D. student at <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener">Shanghai Jiao Tong University</a>, advised by Prof. <a href="http://dahua.me/" target="_blank" rel="noopener">Dahua Lin</a> and Prof. <a href="https://liuziwei7.github.io/" target="_blank" rel="noopener">Ziwei Liu</a>. I also work closely with Dr. <a href="https://wutong16.github.io/" target="_blank" rel="noopener">Tong Wu</a> at Stanford University. Now I am a research intern at <a href="https://research.adobe.com/" target="_blank" rel="noopener">Adobe Research</a> working with Dr. <a href="https://chongjiange.github.io/" target="_blank" rel="noopener">Chongjian Ge</a>. Previously, I was an intern at <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai AI Laboratory</a> from 2023 to 2025. My research centers on <strong>Robotics</strong>, <strong>Agent</strong> and <strong>Multimodal AI</strong>.</p>
+        <p class="seeking">I am currently looking for a <strong>full-time Research Scientist/intern position</strong>. Feel free to <a href="mailto:yang_shuai@sjtu.edu.cn">reach out</a> if you have relevant openings!</p>
+        <ul class="aff">
+          <li><img class="aff-logo seal" src="./assets/img/logos/sjtu.png" alt="" width="104" height="104" decoding="async"><span><b>Shanghai Jiao Tong University</b><small>Ph.D. Student</small></span></li>
+          <li><img class="aff-logo" src="./assets/img/logos/adobe.svg" alt="" width="113" height="100" decoding="async"><span><b>Adobe Research</b><small>Research Intern</small></span></li>
+          <li><img class="aff-logo lab" src="./assets/img/logos/shanghai-ai-lab.png" alt="" width="308" height="104" decoding="async"><span><b>Shanghai AI Lab</b><small>Research Intern</small></span></li>
+        </ul>
+      </div>
     </div>
+  </header>
+
+  <!-- Publications -->
+  <section class="section" id="publications">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="head-row"><p class="t-eyebrow grad-text">Publications</p><span class="t-caption">* Equal contribution</span></div>
+      </div>
+      <div class="pubs">
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/embodied-studio.mp4" poster="./assets/img/pubs/embodied-studio-poster.jpg" muted loop playsinline preload="none" aria-label="Embodied Studio film highlights"></video></div>
+          <div>
+            <span class="venue">Coming soon</span>
+            <h3>Embodied Studio: Benchmarking MLLM Robot Policies with Agent-Driven Task Generation</h3>
+            <p class="authors"><b>Shuai Yang</b>, Tianyu Wang, Jiuxiang Gu, Shaoteng Liu, Hanwen Jiang, Haodong Li, Xiangyan Liu, <a href="https://wutong16.github.io/">Tong Wu</a>, <a href="https://chongjiange.github.io/">Chongjian GE</a></p>
+            <div class="actions"><span class="soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span><em>(soon)</em></span><span class="soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span><em>(soon)</em></span><span class="soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span><em>(soon)</em></span></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/moraworld.mp4" poster="./assets/img/pubs/moraworld-poster.jpg" muted loop playsinline preload="none" aria-label="MoRA-World overview highlights"></video></div>
+          <div>
+            <span class="venue">Technical Report</span>
+            <h3><a href="https://morphi-ai.github.io/world-engine/" target="_blank" rel="noopener">MoRA-World: A World Robots Can Practice In</a></h3>
+            <p class="authors">Core Contributor in Pretraining</p>
+            <div class="actions"><span class="soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span><em>(soon)</em></span><a href="https://morphi-ai.github.io/world-engine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><span class="soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span><em>(soon)</em></span></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/gpt-policy.mp4" poster="./assets/img/pubs/gpt-policy-poster.jpg" muted loop playsinline preload="none" aria-label="GPT-Policy real-robot highlights"></video></div>
+          <div>
+            <span class="venue">arXiv 2026</span>
+            <h3><a href="https://arxiv.org/abs/2609.19138" target="_blank" rel="noopener">In-Context Robot Learning with VLM Agents</a></h3>
+            <p class="authors">Dongzhou Cheng, Taoran Yi, Ye Fang, Xingwu Zhang, Fan Feng, Yixuan Li, Gengxiong Zhuang, Rongze Wang, <b>Shuai Yang</b>, Wei Song, Weizhi Xue, Minyan Wu, Jie Gui, Jiaqi Wang, <a href="https://wutong16.github.io/">Tong Wu</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2609.19138" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://cheng-haha.github.io/GPT-Policy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/cheng-haha/GPT-Policy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/scoper.mp4" poster="./assets/img/pubs/scoper-poster.jpg" muted loop playsinline preload="none" aria-label="SCOPER episode highlights"></video></div>
+          <div>
+            <span class="venue">arXiv 2026</span>
+            <h3><a href="https://arxiv.org/abs/2610.17657" target="_blank" rel="noopener">Towards a Systematic Study of Embodied System 2 over Full Task Execution Cycles</a></h3>
+            <p class="authors">Yuxi Wei, Ye Fang, <b>Shuai Yang</b>, <a href="https://wutong16.github.io/">Tong Wu</a>, Tai Wang, Xiaojuan Qi</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2610.17657" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/permavid.mp4" poster="./assets/img/pubs/permavid-poster.jpg" muted loop playsinline preload="none" aria-label="PermaVid preview"></video></div>
+          <div>
+            <span class="venue">NeurIPS 2026</span>
+            <h3><a href="https://arxiv.org/abs/2606.16449" target="_blank" rel="noopener">PermaVid: Consistent Video Generation Across Edits via Disentangled Context Memory</a></h3>
+            <p class="authors"><b>Shuai Yang*</b>, <a href="https://whynothaha.github.io/personal_page/">Bingjie Gao*</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="https://myownskyw7.github.io/">Jiaqi Wang</a>, <a href="http://dahua.me/">Dahua Lin</a>, <a href="https://wutong16.github.io/">Tong Wu</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2606.16449" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="./projects/PermaVid/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/YS-IMTech/PermaVid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/spmem.mp4" poster="./assets/img/pubs/spmem-poster.jpg" muted loop playsinline preload="none" aria-label="Spatial memory preview"></video></div>
+          <div>
+            <span class="venue">NeurIPS 2025</span>
+            <h3><a href="https://arxiv.org/abs/2506.05284" target="_blank" rel="noopener">Video World Models with Long-term Spatial Memory</a></h3>
+            <p class="authors"><a href="https://wutong16.github.io/">Tong Wu*</a>, <b>Shuai Yang*</b>, <a href="https://ryanpo.com/">Ryan Po</a>, <a href="https://justimyhxu.github.io/">Yinghao Xu</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a>, <a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2506.05284" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://spmem.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/spmem/spmem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/imagine360.mp4" poster="./assets/img/pubs/imagine360-poster.jpg" muted loop playsinline preload="none" aria-label="Imagine360 preview"></video></div>
+          <div>
+            <span class="venue">NeurIPS 2025</span>
+            <h3><a href="https://arxiv.org/abs/2412.03552" target="_blank" rel="noopener">Imagine360: Immersive 360 Video Generation from Perspective Anchor</a></h3>
+            <p class="authors"><a href="https://sparkstj.github.io/">Jing Tan*</a>, <b>Shuai Yang*</b>, <a href="https://wutong16.github.io/">Tong Wu</a>, <a href="https://scholar.google.com/citations?user=GUxrycUAAAAJ&amp;hl=zh-CN">Jingwen He</a>, <a href="https://guoyww.github.io/">Yuwei Guo</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2412.03552" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="./projects/Imagine360/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/YS-IMTech/Imagine360" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><video src="./assets/img/pubs/layerpano3d.mp4" poster="./assets/img/pubs/layerpano3d-poster.jpg" muted loop playsinline preload="none" aria-label="LayerPano3D preview"></video></div>
+          <div>
+            <span class="venue">SIGGRAPH 2025</span>
+            <h3><a href="https://arxiv.org/abs/2408.13252" target="_blank" rel="noopener">LayerPano3D: Layered 3D Panorama for Hyper-Immersive Scene Generation</a></h3>
+            <p class="authors"><b>Shuai Yang*</b>, <a href="https://sparkstj.github.io/">Jing Tan*</a>, <a href="https://github.com/kszpxxzmc/">Mengchen Zhang</a>, <a href="https://wutong16.github.io/">Tong Wu</a>, <a href="https://yixuanli98.github.io/">Yixuan Li</a>, <a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2408.13252" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="./projects/LayerPano3D/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/YS-IMTech/LayerPano3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media"><img src="./assets/img/pubs/hyperdreamer.webp" alt="HyperDreamer teaser" loading="lazy" decoding="async"></div>
+          <div>
+            <span class="venue">SIGGRAPH Asia 2023</span>
+            <h3><a href="https://arxiv.org/abs/2312.04543" target="_blank" rel="noopener">HyperDreamer: Hyper-Realistic 3D Content Generation and Editing from a Single Image</a></h3>
+            <p class="authors"><a href="https://wutong16.github.io/">Tong Wu*</a>, <a href="https://github.com/Lizb6626">Zhibing Li*</a>, <b>Shuai Yang*</b>, <a href="https://panzhang0212.github.io/">Pan Zhang</a>, <a href="https://xingangpan.github.io/">Xingang Pan</a>, <a href="https://myownskyw7.github.io/">Jiaqi Wang</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2312.04543" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://ys-imtech.github.io/HyperDreamer/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a><a href="https://github.com/wutong16/HyperDreamer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media contain"><img src="./assets/img/pubs/rl-before-rl.webp" alt="RL Starts before RL, Figure 1" loading="lazy" decoding="async"></div>
+          <div>
+            <span class="venue">arXiv 2026</span>
+            <h3><a href="https://arxiv.org/abs/2609.28145" target="_blank" rel="noopener">RL Starts before RL: On Policy Distillation for Better Reinforcement Learning</a></h3>
+            <p class="authors">Shuai Dong, Yongfu Zhu, Yuqi Xu, Weichu Xie, Liuwenpu, Ziyue Wang, Kaiwen Tuo, Congcong Wang, Siyuan Wang, Wenqi Shao, <b>Shuai Yang</b>, Ji Zhao, Caoyuan Ma, Wenzheng Chang, Taiqiang Wu, Xinlei Yu, Hongrui Wu, Xiaoxuan He, Fangke Chen, Dianyi Wang, Kanghui Tian, Sirry Chen, Xingyu Liu, Xiangnan Wu, Jiawei Guo, Haowen Hou, LingHan Chen, Zhongyu Wei, Jiaqi Wang</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2609.28145" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media contain"><img src="./assets/img/pubs/3dtopia.webp" alt="3DTopia overview" loading="lazy" decoding="async"></div>
+          <div>
+            <span class="venue">Technical Report</span>
+            <h3><a href="https://arxiv.org/abs/2403.02234" target="_blank" rel="noopener">3DTopia: Large Text-to-3D Generation Model with Hybrid Diffusion Priors</a></h3>
+            <p class="authors"><a href="https://hongfz16.github.io/">Fangzhou Hong</a>, <a href="https://me.kiui.moe/">Jiaxiang Tang</a>, <a href="https://ziangcao0312.github.io/">Ziang Cao</a>, Min Shi, <a href="https://wutong16.github.io/">Tong Wu</a>, <a href="https://frozenburning.github.io/">Zhaoxi Chen</a>, <b>Shuai Yang</b>, <a href="https://tengfei-wang.github.io/">Tengfei Wang</a>, <a href="https://scholar.google.com/citations?user=lSDISOcAAAAJ&amp;hl=zh-CN">Liang Pan</a>, <a href="http://dahua.site/">Dahua Lin</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a></p>
+            <div class="actions"><a href="https://arxiv.org/abs/2403.02234" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://www.youtube.com/watch?v=yybCrfpquFI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M10.25 8.75v6.5l5.25-3.25z"/></svg><span>Demo</span></a><a href="https://github.com/3DTopia/3DTopia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media contain"><img src="./assets/img/pubs/animatescene.webp" alt="AnimateScene overview" loading="lazy" decoding="async"></div>
+          <div>
+            <span class="venue">ICASSP 2026</span>
+            <h3><a href="https://arxiv.org/abs/2508.05982" target="_blank" rel="noopener">AnimateScene: Camera-controllable Animation in Any Scene</a></h3>
+            <p class="authors">Qingyang Liu*, Bingjie Gao*, Weiheng Huang, Jun Zhang, Zhongqian Sun, Yang Wei, Fengrui Liu, Zelin Peng, Qianli Ma, <b>Shuai Yang</b>, Zhaohe Liao, Haonan Zhao, Li Niu</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2508.05982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://whynothaha.github.io/AnimateScene/AnimateScene.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.25 12h17.5M12 3.25c2.4 2.6 3.6 5.5 3.6 8.75S14.4 18.15 12 20.75C9.6 18.15 8.4 15.25 8.4 12S9.6 5.85 12 3.25z"/></svg><span>Project</span></a></div>
+          </div>
+        </article>
+
+        <article class="pub" data-reveal>
+          <div class="media contain"><img src="./assets/img/pubs/rapo-plus.webp" alt="RAPO++ overview" loading="lazy" decoding="async"></div>
+          <div>
+            <span class="venue">arXiv 2025</span>
+            <h3><a href="https://arxiv.org/abs/2510.20206" target="_blank" rel="noopener">RAPO++: Cross-Stage Prompt Optimization for Text-to-Video Generation via Data Alignment and Test-Time Scaling</a></h3>
+            <p class="authors">Bingjie Gao, Qianli Ma, Xiaoxue Wu, <b>Shuai Yang</b>, Guanzhou Lan, Haonan Zhao, Jiaxuan Chen, Qingyang Liu, Yu Qiao, Xinyuan Chen, Yaohui Wang, Li Niu</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2510.20206" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.75h7l4 4v14.5h-11z"/><path d="M13.5 2.75v4h4M9.5 12.5h5M9.5 16h5"/></svg><span>Paper</span></a><a href="https://github.com/Vchitect/RAPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.25 3.75 12l4.75 4.75M15.5 7.25 20.25 12l-4.75 4.75"/></svg><span>Code</span></a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Misc -->
+  <section class="section" id="misc">
+    <div class="wrap">
+      <p class="t-eyebrow grad-text" data-reveal>Misc</p>
+      <div class="minis">
+        <div class="mini" data-reveal>
+          <span class="mini-label">NBA</span>
+          <!-- Rose icon: Twemoji by Twitter, Inc. and other contributors, CC BY 4.0 (github.com/jdecked/twemoji) -->
+          <p class="mini-text"><span>Derrick Rose<img class="emblem" src="./assets/img/icons/rose.svg" alt="" width="22" height="22"></span><span><span class="amp">&amp;</span>LeBron James</span></p>
+        </div>
+        <div class="mini" data-reveal>
+          <span class="mini-label">Formula 1</span>
+          <p class="mini-text"><span>Forza Ferrari<img class="emblem" src="./assets/img/icons/ferrari-shield.svg" alt="Scuderia Ferrari" width="17" height="23"></span><span><span class="amp">&amp;</span>McLaren<img class="emblem speedmark" src="./assets/img/icons/mclaren-speedmark.svg" alt="McLaren" width="24" height="13"></span></p>
+        </div>
+      </div>
+      <div class="cats" data-reveal>
+        <h3 class="cats-title">Meet miemie and ongong.</h3>
+        <div class="triptych">
+          <figure>
+            <div class="frame"><picture><source srcset="./assets/img/cats/miemie.webp" type="image/webp"><img src="./assets/img/cats/miemie.jpg" alt="Miemie, a silver tabby American Shorthair kitten" loading="lazy" decoding="async" width="960" height="1280"></picture></div>
+            <figcaption>miemie</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><picture><source srcset="./assets/img/cats/miemie-ongong.webp" type="image/webp"><img src="./assets/img/cats/miemie-ongong.jpg" alt="Ongong and Miemie side by side on a cat tree" loading="lazy" decoding="async" width="960" height="1280"></picture></div>
+            <figcaption>ongong &amp; miemie</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><picture><source srcset="./assets/img/cats/ongong.webp" type="image/webp"><img src="./assets/img/cats/ongong.jpg" alt="Ongong, a blue-golden British Shorthair, wearing a banana hat" loading="lazy" decoding="async" width="960" height="1280"></picture></div>
+            <figcaption>ongong</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section class="section alt service-end" id="service">
+    <div class="wrap">
+      <p class="t-eyebrow grad-text" data-reveal>Service</p>
+      <dl class="spec" data-reveal>
+        <div class="spec-row"><dt>Conference Reviewer</dt><dd><span>CVPR</span><i></i><span>ICCV</span><i></i><span>ECCV</span><i></i><span>ICLR</span><i></i><span>NeurIPS</span><i></i><span>SIGGRAPH</span><i></i><span>SIGGRAPH Asia</span></dd></div>
+        <div class="spec-row"><dt>Journal Reviewer</dt><dd><span>TPAMI</span><i></i><span>TIP</span><i></i><span>TVCG</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Shuai Yang</p>
+    <p class="visits" title="Visits to ys-imtech.github.io" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18"/></svg><span class="odo" aria-hidden="true"></span><span class="sr-only"></span><span class="unit">visits</span></p>
   </div>
-</div>
-</li>
+</footer>
 
-<br />
-
-
-<li>
-  <div class="pub-row">
-    <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-      <img src="./assets/img/layerpano.gif" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-              <abbr class="badge">SIGGRAPH</abbr>
-    </div>
-    <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      <div class="title">
-        <a href="https://arxiv.org/abs/2408.13252" style="color: rgba(52, 99, 192, 0.92);">
-          LayerPano3D: Layered 3D Panorama for Hyper-Immersive Scene Generation
-        </a>
-      </div>
-      <b>Shuai Yang*</b>, <a href="https://sparkstj.github.io/">Jing Tan</a>*, <a href="https://github.com/kszpxxzmc/">Mengchen Zhang</a>, <a href="https://wutong16.github.io/">Tong Wu</a>,  <a href="https://yixuanli98.github.io/">Yixuan Li</a>,  <a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></em><br>
-  
-        <div class="periodical"><em><strong>SIGGRAPH</strong>, 2025. (* equal contribution)</em>
-        </div>
-      <div class="links">
-         
-        <a href="https://arxiv.org/abs/2408.13252" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-        
-        <a href="https://ys-imtech.github.io/projects/LayerPano3D/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-         
-        <a href="https://github.com/YS-IMTech/LayerPano3D" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-        <img src="https://img.shields.io/github/stars/3DTopia/LayerPano3D?style=social">
-      </div>
-    </div>
-  </div>
-  </li>
-  
-  <br />
-  
-
-  <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/hyperdreamer.png" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">SIGGRAPH Asia</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/abs/2312.04543" style="color: rgba(52, 99, 192, 0.92);">
-            HyperDreamer: Hyper-Realistic 3D Content Generation and Editing from a Single Image
-          </a>
-        </div>
-        <a href="https://wutong16.github.io/">Tong Wu</a>*, <a href="https://github.com/Lizb6626">Zhibing Li</a>*, <b>Shuai Yang*</b>, <a href="https://panzhang0212.github.io/">Pan Zhang</a>, <a href="https://xingangpan.github.io/">Xingang Pan</a>, <a href="https://myownskyw7.github.io/">Jiaqi Wang</a>, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>, <a href="http://dahua.me/">Dahua Lin</a></em><br>
-    
-          <div class="periodical"><em><strong>SIGGRAPH Asia</strong>, 2023. (* equal contribution)</em>
-          </div>
-        <div class="links">
-           
-          <a href="https://arxiv.org/abs/2312.04543" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://ys-imtech.github.io/HyperDreamer/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-           
-          <a href="https://github.com/wutong16/HyperDreamer" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-          <img src="https://img.shields.io/github/stars/wutong16/HyperDreamer?style=social">
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-
-  <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/3dtopia.png" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">Technical Report</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/pdf/2403.02234" style="color: rgba(52, 99, 192, 0.92);">
-            3DTopia: Large Text-to-3D Generation Model with Hybrid Diffusion Priors
-          </a>
-        </div>
-        <a href="https://hongfz16.github.io/" target="_blank">Fangzhou Hong</a>, <a href="https://me.kiui.moe/" target="_blank">Jiaxiang Tang</a>,  <a href="https://ziangcao0312.github.io/" target="_blank">Ziang Cao</a>, Min Shi,  <a href="https://wutong16.github.io/" target="_blank">Tong Wu</a>,  <a href="https://frozenburning.github.io/" target="_blank">Zhaoxi Chen</a>, <strong>Shuai Yang</strong> , <a href="https://tengfei-wang.github.io/" target="_blank">Tengfei Wang</a>,  <a href="https://scholar.google.com/citations?user=lSDISOcAAAAJ&amp;hl=zh-CN" target="_blank">Liang Pan</a>,  <a href="http://dahua.site/" target="_blank">Dahua Lin</a>,  <a href="https://liuziwei7.github.io/" target="_blank">Ziwei Liu</a>  
-          <div class="periodical"><em><strong>Technical Report</strong></em>
-          </div>
-
-        <div class="links">
-           
-          <a href="https://arxiv.org/pdf/2403.02234" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://www.youtube.com/watch?v=yybCrfpquFI" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Demo</a>
-           
-          <a href="https://github.com/3DTopia/3DTopia" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-          <img src="https://img.shields.io/github/stars/3DTopia/3DTopia?style=social">
-
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-
-
-  <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/overview_animatescene.png" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">ICASSP</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/abs/2508.05982" style="color: rgba(52, 99, 192, 0.92);">
-            AnimateScene: Camera-controllable Animation in Any Scene
-          </a>
-        </div>
-          Qingyang Liu*, Bingjie Gao*, Weiheng Huang, Jun Zhang, Zhongqian Sun, Yang Wei, Fengrui Liu, Zelin Peng, Qianli Ma, <b>Shuai Yang</b>, Zhaohe Liao, Haonan Zhao, Li Niu</em><br>
-
-          <div class="periodical"><em><strong>ICASSP 2026</strong></em>
-          </div>
-        <div class="links">
-           
-          <a href="https://arxiv.org/abs/2508.05982" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://whynothaha.github.io/AnimateScene/AnimateScene.html" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project page</a>
-           
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-
-  <li>
-    <div class="pub-row">
-      <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-        <img src="./assets/img/overview_rapo_plus.png" class="teaser img-fluid z-depth-1" style="width:300px; height:100%;" />
-                <abbr class="badge">Arxiv</abbr>
-      </div>
-      <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-        <div class="title">
-          <a href="https://arxiv.org/abs/2510.20206" style="color: rgba(52, 99, 192, 0.92);">
-            RAPO++: Cross-Stage Prompt Optimization for Text-to-Video Generation via Data Alignment and Test-Time Scaling
-          </a>
-        </div>
-          Bingjie Gao, Qianli Ma, Xiaoxue Wu, <b>Shuai Yang</b>, Guanzhou Lan, Haonan Zhao, Jiaxuan Chen, Qingyang Liu, Yu Qiao, Xinyuan Chen, Yaohui Wang, Li Niu</em><br>
-
-          <div class="periodical"><em><strong>Arxiv 2025</strong></em>
-          </div>
-        <div class="links">
-           
-          <a href="https://arxiv.org/abs/2510.20206" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper</a>
-          
-          <a href="https://github.com/Vchitect/RAPO" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-           
-        </div>
-      </div>
-    </div>
-    </li>
-    
-    <br />
-
-
-</ol>
-</div>
-
-
-<h2 id="about-me">Misc</h2>
-
-<p>I'm a die-hard NBA fan, and Chicago's own—Derrick Rose—is my all-time favorite. ❤️ The youngest MVP in history! I'm also a big LeBron James fan—you know, the man is a legend!</p>
-
-
-<!-- <h2 id="services">Services</h2>
-
-<h4 style="margin:0 10px 0;">Conference Reviewers</h4>
-
-<ul style="margin:0 0 5px;">
-  <li><a href="http://cvpr2023.thecvf.com/"><autocolor>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2021-2023</autocolor></a></li>
-  <li><a href="http://iccv2021.thecvf.com/"><autocolor>IEEE/CVF International Conference on Computer Vision (ICCV) 2021</autocolor></a></li>
-  <li><a href="https://eccv2022.ecva.net/"><autocolor>European Conference on Computer Vision (ECCV) 2022</autocolor></a></li>
-</ul>
-
-<h4 style="margin:0 10px 0;">Journal Reviewers</h4>
-
-<ul style="margin:0 0 20px;">
-  <li><a href="https://www.computer.org/csdl/journal/tp"><autocolor>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</autocolor></a></li>
-  <li><a href="https://www.springer.com/journal/11263"><autocolor>International Journal of Computer Vision (IJCV)</autocolor></a></li>
-</ul> -->
-
-
-
-<div class="row" style="text-align: center">
-  <a href='https://clustrmaps.com/site/1brcg'  title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=115f89&w=225&t=tt&d=jmzTia7z5WFzoQ0vxHPyJ5FEV7s9kQGeE0O1BZOAtNw&co=ffffff&ct=c96b6b'/></a>
-</div>
-
-
-      <br>
-
-      
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      
-
-      </section>
-      <footer>
-        
-      </footer>
-    </div>
-    <script src="/assets/js/scale.fix.js"></script>
-    
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', 'UA-111540567-4', 'auto');
-      ga('send', 'pageview');
-    </script>
-    
-  </body>
+<script src="./assets/js/site.js" defer></script>
+</body>
 </html>

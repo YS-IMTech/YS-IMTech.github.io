@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Shuai Yang</title>
+  <defs>
+    <clipPath id="cb"><path d="M36.36 10.07 L12.73 49.61 Q12.50 50.00 12.95 50.00 L61.05 50.00 Q61.50 50.00 61.27 49.61 L37.64 10.07 Q37.00 9.00 36.36 10.07 Z"/></clipPath>
+    <clipPath id="cf"><path d="M19.99 25.52 L5.63 49.61 Q5.40 50.00 5.85 50.00 L35.15 50.00 Q35.60 50.00 35.37 49.61 L21.01 25.52 Q20.50 24.66 19.99 25.52 Z"/></clipPath>
+    <!-- light from the upper left -->
+    <linearGradient id="bShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa5b4"/><stop offset="1" stop-color="#6f7c8e"/></linearGradient>
+    <linearGradient id="bLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d9e1"/><stop offset="1" stop-color="#a9b3c0"/></linearGradient>
+    <linearGradient id="snowLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+    <linearGradient id="snowShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e8ef"/><stop offset="1" stop-color="#c8d0db"/></linearGradient>
+    <linearGradient id="fShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6a7e"/><stop offset="1" stop-color="#3f4a5c"/></linearGradient>
+    <linearGradient id="fLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a96a8"/><stop offset="1" stop-color="#65728a"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="37.0" width="64" height="13" fill="url(#mirror)"/></mask>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".75"/></filter>
+  </defs>
+  <g transform="translate(0 2.6)">
+  <g id="peaks">
+    <g clip-path="url(#cb)">
+      <rect x="0" y="0" width="64" height="64" fill="url(#bShade)"/>
+      <path fill="url(#bLit)" d="M37.00 6.00 L9.50 53.00 L42.58 53.00 Z"/>
+      <g>
+        <path fill="url(#snowShade)" d="M37.00 7.00 L23.72 26.20 L26.72 26.20 L30.00 23.80 L33.20 28.60 L36.00 25.40 L39.61 29.60 L42.20 24.80 L44.60 27.60 L46.92 25.60 L49.92 25.60 Z"/>
+        <path fill="url(#snowLit)" d="M37.00 7.00 L23.72 26.20 L26.72 26.20 L30.00 23.80 L33.20 28.60 L36.00 25.40 L39.61 29.60 L42.20 24.80 L44.60 27.60 L46.92 25.60 L49.92 25.60 Z" clip-path="url(#cl)"/>
+      </g>
+    </g>
+    <g clip-path="url(#cb)"><path d="M19.99 25.52 L5.63 49.61 Q5.40 50.00 5.85 50.00 L35.15 50.00 Q35.60 50.00 35.37 49.61 L21.01 25.52 Q20.50 24.66 19.99 25.52 Z" fill="#1d2433" fill-opacity=".34" filter="url(#soft)" transform="translate(.9 .3)"/></g>
+    <g>
+      <g clip-path="url(#cf)">
+        <rect x="0" y="0" width="64" height="64" fill="url(#fShade)"/>
+        <path fill="url(#fLit)" d="M20.50 21.66 L2.40 53.00 L24.30 53.00 Z"/>
+      </g>
+    </g>
+  </g>
+  <clipPath id="cl"><path d="M37.00 6.00 L-10.00 -10.00 L-10.00 55.00 L42.83 55.00 Z"/></clipPath>
+  
+  </g>
+</svg>
