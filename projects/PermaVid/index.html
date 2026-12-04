@@ -670,6 +670,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const tocPanel = document.getElementById('toc-panel');
+            if (!tocPanel) return;
             const tocToggle = document.getElementById('toc-toggle');
             const tocLinks = tocPanel.querySelectorAll('a.toc-link');
             const sections = document.querySelectorAll('[data-toc-section]');
@@ -1236,6 +1237,7 @@
         // }
         function updateWorldCarousel() {
             const track = document.getElementById('world-track');
+            if (!track) return;
             const dots = document.querySelectorAll('.world-dot');
             
             // Update track position

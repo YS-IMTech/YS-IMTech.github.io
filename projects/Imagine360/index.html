@@ -253,6 +253,7 @@
                     <script>
                     document.addEventListener('DOMContentLoaded', function() {
                         var video = document.getElementById('myVideo');
+                        if (!video) return;
     
                         function isMobileDevice() {
                             return (typeof window.orientation !== "undefined") || (navigator.userAgent.indexOf('IEMobile') !== -1);
@@ -472,13 +473,19 @@
                               }
                           }
 
-                          document.querySelector("button#switchToVideo0").addEventListener("click", () => {
-                              switchVideo(0); 
-                          });
+                          const switchToVideo0 = document.querySelector("button#switchToVideo0");
+                          if (switchToVideo0) {
+                              switchToVideo0.addEventListener("click", () => {
+                                  switchVideo(0);
+                              });
+                          }
 
-                          document.querySelector("button#switchToVideo1").addEventListener("click", () => {
-                              switchVideo(1); 
-                          });
+                          const switchToVideo1 = document.querySelector("button#switchToVideo1");
+                          if (switchToVideo1) {
+                              switchToVideo1.addEventListener("click", () => {
+                                  switchVideo(1);
+                              });
+                          }
                   </script>
 
 
