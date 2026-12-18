@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概览 — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="get-started.html">快速开始</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../zh/index.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../zh/index.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="index.html" aria-current="page">概览</a></li><li><a href="get-started.html">快速开始</a></li><li><a href="installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="workflow/index.html">工作流程</a></li><li><a href="workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="workflow/build.html">第 1 步 · 构建</a></li><li><a href="workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · 推理</a></li><li><a href="robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="robocha-40/precision.html">P · 精细操作</a></li><li><a href="robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="gui.html">GUI 指南</a></li><li><a href="cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="reference/packages.html">任务包</a></li><li><a href="reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">文档</p>
+<h1>Embodied Studio</h1>
+<p class="actions"><a class="button" href="get-started.html">快速开始</a><a class="button secondary" href="gui.html#tutorial-video">观看教程</a></p>
+<figure>
+  <a class="demo-video" href="https://ys-imtech.github.io/projects/EmbodiedStudio/#demo"
+     aria-label="在项目官网观看 Embodied Studio 演示视频">
+    <img src="../assets/img/overview/demo-poster.webp" width="1920" height="1080"
+         alt="Embodied Studio 演示视频：两条 ARX X5 机械臂位于桌前，桌上是 R02 的数字块棋盘和目标显示屏。">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M1.5 1.2v11.6L11 7z" fill="currentColor"/></svg></span>
+  </a>
+  <figcaption>Embodied Studio 演示视频，在项目官网观看。</figcaption>
+</figure>
+
+<h2 id="the-workflow-at-a-glance">工作流程一览</h2>
+<ol class="flow">
+  <li><a href="workflow/specify.html"><img src="../assets/img/home/specify.webp" width="960" height="600" alt="" loading="lazy"><span><small>第 0 步</small><b>编写任务</b>在一个 <code>task.yaml</code> 中描述场景、机器人、目标和规则，并附上参考图。</span></a></li>
+  <li><a href="workflow/build.html"><img src="../assets/img/home/authoring-agent.webp" width="960" height="600" alt="" loading="lazy"><span><small>第 1 步</small><b>构建 Agent</b>构建场景、规则和评分，并在仿真器中进行检查。</span></a></li>
+  <li><a href="workflow/build.html#independent-critics"><img src="../assets/img/home/critics.webp" width="960" height="600" alt="" loading="lazy"><span><small>第 1 步</small><b>评审</b>两个独立评审分别审阅外观、行为和评分；Agent 修复它们发现的问题。</span></a></li>
+  <li><a href="workflow/review.html"><img src="../assets/img/home/task-package.webp" width="960" height="600" alt="" loading="lazy"><span><small>第 2–3 步</small><b>任务包</b>把一个版本保存为 Runtime 包和 Full 包。每次编辑都会生成一个新版本。</span></a></li>
+  <li><a href="workflow/evaluate.html"><img src="../assets/img/home/evaluate.webp" width="960" height="600" alt="" loading="lazy"><span><small>第 4–5 步</small><b>评测</b>在已保存的任务上运行 MLLM 策略，查看它基于评分细则的得分。</span></a></li>
+</ol>
+<table>
+  <thead><tr><th>步骤</th><th>在 Studio 中</th><th>得到的结果</th></tr></thead>
+  <tbody>
+    <tr><td><a href="workflow/specify.html">0 · 编写任务</a></td><td>任务输入（Task input）</td><td>通过校验的任务规格</td></tr>
+    <tr><td><a href="workflow/build.html">1 · 构建</a></td><td>01 构建 / 编辑（Build / Edit）</td><td>经两个评审审阅的仿真任务</td></tr>
+    <tr><td><a href="workflow/review.html">2 · 审阅与保存</a></td><td>02 审阅 / 定版（Review / Save）</td><td>一个已保存版本，以及 Runtime 包和 Full 包</td></tr>
+    <tr><td><a href="workflow/edit.html">3 · 编辑</a></td><td>01 构建 / 编辑</td><td>一个新版本；原版本保留不变</td></tr>
+    <tr><td><a href="workflow/evaluate.html">4 · 评测</a></td><td>03 策略评测（Evaluate）</td><td>一次 MLLM 策略评测</td></tr>
+    <tr><td><a href="workflow/results.html">5 · 结果</a></td><td>04 评测结果（Results）</td><td>得分、指标、回放、调用与用量</td></tr>
+  </tbody>
+</table>
+
+<h2 id="robocha-40">RoboCha-40</h2>
+<p>四十个用这套工作流程构建的已保存任务，涵盖推理、动态操作、精细操作和协作。一条命令即可下载，并可用来评测任何已连接的模型。</p>
+<div class="task-grid">
+  <figure><img src="../assets/img/robocha-40/R02.webp" width="560" height="460" loading="lazy" alt="R02：数字华容道"><figcaption><b>R02</b> 数字华容道</figcaption></figure>
+  <figure><img src="../assets/img/robocha-40/D10.webp" width="560" height="460" loading="lazy" alt="D10：转盘投球入杯"><figcaption><b>D10</b> 转盘投球入杯</figcaption></figure>
+  <figure><img src="../assets/img/robocha-40/P05.webp" width="560" height="460" loading="lazy" alt="P05：毛巾折叠与收纳"><figcaption><b>P05</b> 毛巾折叠与收纳</figcaption></figure>
+  <figure><img src="../assets/img/robocha-40/C01.webp" width="560" height="460" loading="lazy" alt="C01：协作托布运球"><figcaption><b>C01</b> 协作托布运球</figcaption></figure>
+</div>
+<p class="actions"><a class="button secondary" href="robocha-40.html">全部 40 个任务</a></p>
+
+<h2 id="where-to-go-next">接下来</h2>
+<ul class="cards">
+  <li><a class="card" href="get-started.html"><b>快速开始</b><span>安装并连接模型，然后构建并评测 R02。</span></a></li>
+  <li><a class="card" href="installation.html"><b>安装</b><span>系统要求、环境、工具和模型连接。</span></a></li>
+  <li><a class="card" href="gui.html"><b>GUI 指南</b><span>教程视频，以及每个面板的导览。</span></a></li>
+  <li><a class="card" href="cli.html"><b>CLI 参考</b><span>每条命令的 --help，并附端到端示例。</span></a></li>
+</ul>
+
+<nav class="next" aria-label="翻页">
+  <a class="forward" href="get-started.html"><small>下一页</small>快速开始</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档</footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

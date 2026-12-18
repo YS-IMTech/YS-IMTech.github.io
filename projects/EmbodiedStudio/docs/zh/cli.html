@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI 参考 — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="get-started.html">快速开始</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../cli.html" hreflang="en" lang="en">EN</a><a href="../zh/cli.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../cli.html" hreflang="en" lang="en">EN</a><a href="../zh/cli.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="index.html">概览</a></li><li><a href="get-started.html">快速开始</a></li><li><a href="installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="workflow/index.html">工作流程</a></li><li><a href="workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="workflow/build.html">第 1 步 · 构建</a></li><li><a href="workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · 推理</a></li><li><a href="robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="robocha-40/precision.html">P · 精细操作</a></li><li><a href="robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="gui.html">GUI 指南</a></li><li><a href="cli.html" aria-current="page">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="reference/packages.html">任务包</a></li><li><a href="reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">指南</p>
+<h1>CLI 参考</h1>
+<p class="lead">Studio 的工作流程也可以在 Studio 服务器上通过 <code>embodied-studio</code> 命令完成。CLI 和 GUI 调用相同的服务，写入相同的记录。</p>
+
+<h2 id="command-groups">命令组</h2>
+<table>
+  <thead><tr><th>命令组</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#studio"><code>studio</code></a></td><td>运行 Studio，管理项目和作业。</td></tr>
+    <tr><td><a href="#environment"><code>environment</code></a></td><td>配置、查看、检查和保存部署。</td></tr>
+    <tr><td><a href="#benchmark"><code>benchmark</code></a></td><td>安装和查看 RoboCha-40。</td></tr>
+    <tr><td><a href="#models"><code>models</code></a></td><td>模型连接、模型目录和模型服务。</td></tr>
+    <tr><td><a href="#task"><code>task</code></a></td><td>构建、审阅、保存、编辑、导入和导出任务。</td></tr>
+    <tr><td><a href="#eval"><code>eval</code></a></td><td>运行评测，或把评测加入队列。</td></tr>
+    <tr><td><a href="#results"><code>results</code></a></td><td>列出结果及其产物。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="common-options">通用选项</h2>
+<table>
+  <thead><tr><th>选项或变量</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><code>--state</code></td><td><code>runtime/studio</code></td><td>与 GUI 共用的 Studio 状态目录。</td></tr>
+    <tr><td><code>--profiles</code></td><td>—</td><td>由 <code>environment configure</code> 生成的部署配置。</td></tr>
+    <tr><td><code>EMBODIED_STUDIO_CONNECTIONS</code></td><td>由部署设置</td><td>已保存的模型连接所在的目录。</td></tr>
+    <tr><td><code>EMBODIED_STUDIO_ASSETS_ROOT</code></td><td>由部署设置</td><td>任务和包使用的共享机器人资源。</td></tr>
+    <tr><td><code>EMBODIED_STUDIO_BENCHMARKS</code></td><td><code>datasets/robocha-40</code></td><td>RoboCha-40 的安装目录。</td></tr>
+  </tbody>
+</table>
+<p>先运行 <code>source scripts/activate.sh</code>；它把 <code>embodied-studio</code> 和部署的路径载入当前 shell，不包含任何凭证。</p>
+
+<h2 id="end-to-end-example">端到端示例</h2>
+<p>在 Studio 服务器上、Studio 运行期间（<code>bash scripts/start_studio.sh</code>），让 R02 从任务输入一路走到结果：</p>
+<pre><code>source scripts/activate.sh
+embodied-studio task request validate --source examples/r02
+embodied-studio studio project "R02 · Sliding Number Puzzle"            # prints the project ID
+embodied-studio task build --project &lt;project&gt; --profiles deploy/profiles.json --source examples/r02 \
+  --connection chatgpt
+embodied-studio task state --project &lt;project&gt; --profiles deploy/profiles.json   # lists reviews
+embodied-studio task review --project &lt;project&gt; --profiles deploy/profiles.json --review &lt;review&gt;
+embodied-studio task save --project &lt;project&gt; --profiles deploy/profiles.json --review &lt;review&gt; \
+  --digest &lt;digest&gt; --confirm-rules
+embodied-studio eval submit --project &lt;project&gt; --profiles deploy/profiles.json --profile vlm \
+  --task-id R02 --version 0.1.0 --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high
+embodied-studio results list &lt;project&gt;</code></pre>
+
+<h2 id="commands">命令</h2>
+<p>根据每条命令的 <code>--help</code> 生成。</p>
+<h3 id="studio"><code>studio</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#studio-start"><code>studio start</code></a></td><td>Start Studio, its worker and the optional local model service</td></tr><tr><td><a href="#studio-web"><code>studio web</code></a></td><td>Open the loopback Studio service; run worker separately</td></tr><tr><td><a href="#studio-worker"><code>studio worker</code></a></td><td>Run the serial worker that executes queued Studio jobs</td></tr><tr><td><a href="#studio-project"><code>studio project</code></a></td><td>Create a Studio project, or import a Full ZIP into a new one</td></tr><tr><td><a href="#studio-projects"><code>studio projects</code></a></td><td>List Studio projects</td></tr><tr><td><a href="#studio-jobs"><code>studio jobs</code></a></td><td>List a project&#x27;s retained jobs</td></tr><tr><td><a href="#studio-status"><code>studio status</code></a></td><td>Show a job&#x27;s state and result</td></tr><tr><td><a href="#studio-cancel"><code>studio cancel</code></a></td><td>Cancel a queued job or request a running job to stop</td></tr><tr><td><a href="#studio-events"><code>studio events</code></a></td><td>List a job&#x27;s progress events</td></tr></tbody></table>
+<h4 id="studio-start"><code>embodied-studio studio start</code></h4>
+<pre><code>usage: embodied-studio studio start [-h] [--deployment DEPLOYMENT] [--state STATE] [--port PORT]
+                                    [--plan]
+
+Start Studio, its worker and the optional local model service
+
+options:
+  -h, --help            show this help message and exit
+  --deployment DEPLOYMENT
+                        Deployment profile directory from environment configure (default: deploy)
+  --state STATE         Studio state directory (default: runtime/studio)
+  --port PORT           Studio web port on 127.0.0.1 (default: 8080)
+  --plan                Print the service commands as JSON without starting them</code></pre>
+<h4 id="studio-web"><code>embodied-studio studio web</code></h4>
+<pre><code>usage: embodied-studio studio web [-h] --profiles PROFILES [--port PORT] [--state STATE]
+
+Open the loopback Studio service; run worker separately
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --port PORT          Web port on 127.0.0.1 (default: 8080)
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-worker"><code>embodied-studio studio worker</code></h4>
+<pre><code>usage: embodied-studio studio worker [-h] [--once] [--profiles PROFILES] [--state STATE]
+
+Run the serial worker that executes queued Studio jobs
+
+options:
+  -h, --help           show this help message and exit
+  --once               Run at most one queued job, then exit
+  --profiles PROFILES  Deployment profile (profiles.json); also run its authoring jobs
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-project"><code>embodied-studio studio project</code></h4>
+<pre><code>usage: embodied-studio studio project [-h] [--import FULL_ZIP] [--profiles PROFILES]
+                                      [--state STATE]
+                                      title
+
+Create a Studio project, or import a Full ZIP into a new one
+
+positional arguments:
+  title                Project title shown in Studio
+
+options:
+  -h, --help           show this help message and exit
+  --import FULL_ZIP    Full ZIP to open as the project&#x27;s editable draft, as Import Full ZIP does
+                       in Studio
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure; required
+                       with --import
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-projects"><code>embodied-studio studio projects</code></h4>
+<pre><code>usage: embodied-studio studio projects [-h] [--state STATE]
+
+List Studio projects
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-jobs"><code>embodied-studio studio jobs</code></h4>
+<pre><code>usage: embodied-studio studio jobs [-h] [--state STATE] project
+
+List a project&#x27;s retained jobs
+
+positional arguments:
+  project        Studio project ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-status"><code>embodied-studio studio status</code></h4>
+<pre><code>usage: embodied-studio studio status [-h] [--state STATE] job
+
+Show a job&#x27;s state and result
+
+positional arguments:
+  job            Job ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-cancel"><code>embodied-studio studio cancel</code></h4>
+<pre><code>usage: embodied-studio studio cancel [-h] [--state STATE] job
+
+Cancel a queued job or request a running job to stop
+
+positional arguments:
+  job            Job ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="studio-events"><code>embodied-studio studio events</code></h4>
+<pre><code>usage: embodied-studio studio events [-h] [--state STATE] job
+
+List a job&#x27;s progress events
+
+positional arguments:
+  job            Job ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h3 id="environment"><code>environment</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#environment-configure"><code>environment configure</code></a></td><td>Write a deployment profile for authoring and the selected policies</td></tr><tr><td><a href="#environment-show"><code>environment show</code></a></td><td>Show the environment defaults, host setup and last check</td></tr><tr><td><a href="#environment-check"><code>environment check</code></a></td><td>Check this host&#x27;s environment without saving or calling a model</td></tr><tr><td><a href="#environment-save"><code>environment save</code></a></td><td>Save environment defaults from --config for future jobs</td></tr></tbody></table>
+<h4 id="environment-configure"><code>embodied-studio environment configure</code></h4>
+<pre><code>usage: embodied-studio environment configure [-h] --output OUTPUT [--results-root RESULTS_ROOT]
+                                             [--write-root WRITE_ROOT]
+                                             [--agent-executable AGENT_EXECUTABLE]
+                                             [--blender BLENDER] [--sim-python SIM_PYTHON]
+                                             [--policy-python POLICY_PYTHON]
+                                             [--assets-root ASSETS_ROOT]
+                                             [--agent-backend AGENT_BACKEND]
+                                             [--policies {vlm,mobile-vlm,centralized} [{vlm,mobile-vlm,centralized} ...]]
+                                             [--author-only] [--no-authoring]
+                                             [--remote-model-service]
+                                             [--author-connection AUTHOR_CONNECTION]
+                                             [--policy-connection POLICY_CONNECTION]
+                                             [--author-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}]
+                                             [--policy-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}]
+                                             [--sim-gpu SIM_GPU] [--policy-host POLICY_HOST]
+                                             [--author-model AUTHOR_MODEL]
+                                             [--author-effort AUTHOR_EFFORT]
+                                             [--policy-model POLICY_MODEL]
+                                             [--policy-effort POLICY_EFFORT]
+                                             [--policy-port POLICY_PORT] [--timeout TIMEOUT]
+                                             [--build-timeout BUILD_TIMEOUT]
+                                             [--native-timeout NATIVE_TIMEOUT]
+
+Write a deployment profile for authoring and the selected policies
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT       New directory for the deployment profile
+  --results-root RESULTS_ROOT
+                        Evaluation results directory (default: results in Studio&#x27;s working
+                        directory)
+  --write-root WRITE_ROOT
+                        Writable deployment workspace; source installations must contain the
+                        checkout
+  --agent-executable AGENT_EXECUTABLE
+                        Agent runtime executable (default: the backend&#x27;s executable on PATH)
+  --blender BLENDER     Blender executable for scene builds
+  --sim-python SIM_PYTHON
+                        Python of the simulator environment
+  --policy-python POLICY_PYTHON
+                        Python that runs the local model service
+  --assets-root ASSETS_ROOT
+                        Shared robot assets, e.g. datasets/robocha-40/assets
+  --agent-backend AGENT_BACKEND
+                        Runtime of --agent-executable for the default authoring model (default:
+                        configs/agent.json)
+  --policies {vlm,mobile-vlm,centralized} [{vlm,mobile-vlm,centralized} ...]
+                        Policy profiles to create for evaluation (default: vlm)
+  --author-only         Generate authoring with no evaluation profiles
+  --no-authoring        Generate evaluation profiles only
+  --remote-model-service
+                        The model service runs on another host; no local model-service interpreter
+                        is needed
+  --author-connection AUTHOR_CONNECTION
+                        Default connection for the authoring agent and critics
+  --policy-connection POLICY_CONNECTION
+                        Default connection for the evaluated model
+  --author-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}
+                        Provider route of the author connection
+  --policy-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}
+                        Provider route of the policy connection
+  --sim-gpu SIM_GPU     GPU index for simulations (default: 0)
+  --policy-host POLICY_HOST
+                        Model service host (default: 127.0.0.1)
+  --author-model AUTHOR_MODEL
+                        Authoring agent model (default: configs/agent.json)
+  --author-effort AUTHOR_EFFORT
+                        Authoring agent thinking effort (default: configs/agent.json)
+  --policy-model POLICY_MODEL
+                        Evaluated model (default: configs/policies/gpt.json)
+  --policy-effort POLICY_EFFORT
+                        Evaluated model thinking effort (default: configs/policies/&lt;family&gt;.json)
+  --policy-port POLICY_PORT
+                        Model service port (default: 19001)
+  --timeout TIMEOUT     Seconds per authoring agent or critic turn (default: 600)
+  --build-timeout BUILD_TIMEOUT
+                        Seconds per Blender scene build (default: 180)
+  --native-timeout NATIVE_TIMEOUT
+                        Seconds per native simulator operation (default: 1800)</code></pre>
+<h4 id="environment-show"><code>embodied-studio environment show</code></h4>
+<pre><code>usage: embodied-studio environment show [-h] --profiles PROFILES [--state STATE]
+
+Show the environment defaults, host setup and last check
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="environment-check"><code>embodied-studio environment check</code></h4>
+<pre><code>usage: embodied-studio environment check [-h] --profiles PROFILES [--config CONFIG]
+                                         [--state STATE]
+
+Check this host&#x27;s environment without saving or calling a model
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --config CONFIG      Environment JSON as environment show prints it; edit its settings
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="environment-save"><code>embodied-studio environment save</code></h4>
+<pre><code>usage: embodied-studio environment save [-h] --profiles PROFILES --config CONFIG [--state STATE]
+
+Save environment defaults from --config for future jobs
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --config CONFIG      Environment JSON as environment show prints it; edit its settings
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h3 id="benchmark"><code>benchmark</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#benchmark-download"><code>benchmark download</code></a></td><td>Download and install RoboCha-40 task packages</td></tr><tr><td><a href="#benchmark-list"><code>benchmark list</code></a></td><td>List installed RoboCha-40 task packages</td></tr><tr><td><a href="#benchmark-status"><code>benchmark status</code></a></td><td>Report which RoboCha-40 tasks and assets are installed</td></tr></tbody></table>
+<h4 id="benchmark-download"><code>embodied-studio benchmark download</code></h4>
+<pre><code>usage: embodied-studio benchmark download [-h] [--source SOURCE] [--tasks TASKS]
+                                          [--profile {runtime,full}] [--root ROOT]
+                                          [--revision REVISION]
+
+Download and install RoboCha-40 task packages
+
+options:
+  -h, --help            show this help message and exit
+  --source SOURCE       Override the official RoboCha-40 source with a local collection, HTTPS
+                        collection or hf://owner/dataset
+  --tasks TASKS         all, one task ID, or comma-separated IDs (default: all)
+  --profile {runtime,full}
+                        Runtime packages for evaluation or Full editable ones (default: runtime)
+  --root ROOT           Benchmark installation directory (default: EMBODIED_STUDIO_BENCHMARKS or
+                        datasets/robocha-40)
+  --revision REVISION   Optional Hugging Face dataset revision</code></pre>
+<h4 id="benchmark-list"><code>embodied-studio benchmark list</code></h4>
+<pre><code>usage: embodied-studio benchmark list [-h] [--root ROOT]
+
+List installed RoboCha-40 task packages
+
+options:
+  -h, --help   show this help message and exit
+  --root ROOT  Benchmark installation directory (default: EMBODIED_STUDIO_BENCHMARKS or
+               datasets/robocha-40)</code></pre>
+<h4 id="benchmark-status"><code>embodied-studio benchmark status</code></h4>
+<pre><code>usage: embodied-studio benchmark status [-h] [--root ROOT]
+
+Report which RoboCha-40 tasks and assets are installed
+
+options:
+  -h, --help   show this help message and exit
+  --root ROOT  Benchmark installation directory (default: EMBODIED_STUDIO_BENCHMARKS or
+               datasets/robocha-40)</code></pre>
+<h3 id="models"><code>models</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#models-connections"><code>models connections</code></a></td><td>Create, sign in to and manage model connections</td></tr><tr><td><a href="#models-list"><code>models list</code></a></td><td>List a connection&#x27;s models with their status, or verify one model with one request</td></tr><tr><td><a href="#models-serve"><code>models serve</code></a></td><td>Start the model service that runs the evaluated model</td></tr><tr><td><a href="#models-services"><code>models services</code></a></td><td>List, register or check the same policy services as Studio</td></tr><tr><td><a href="#models-options"><code>models options</code></a></td><td>Match a saved task to platform policies and configured services</td></tr></tbody></table>
+<h4 id="models-connections"><code>embodied-studio models connections</code></h4>
+<pre><code>usage: embodied-studio models connections [-h] [--agent-executable AGENT_EXECUTABLE]
+                                          [--directory DIRECTORY]
+                                          {list,create,import-login,login,status,logout,cancel,models,enable,disable,refresh-models}
+                                          ...
+
+Create, sign in to and manage model connections
+
+positional arguments:
+  {list,create,import-login,login,status,logout,cancel,models,enable,disable,refresh-models}
+    list                List saved and discovered connections
+    create              Save a new model connection; nothing is signed in yet
+    import-login        Copy this host&#x27;s existing sign-in into a connection after confirming
+    login               Sign in an account connection and wait until it finishes
+    status              Show a connection&#x27;s sign-in or credential state
+    logout              Sign out an account connection, or disable a credential one
+    cancel              Cancel a pending sign-in
+    models              List the models a connection offers
+    enable              Enable a disabled connection that uses host credentials
+    disable             Disable a connection and sign out its account
+    refresh-models      Clear a connection&#x27;s cached model list and model verification results
+
+options:
+  -h, --help            show this help message and exit
+  --agent-executable AGENT_EXECUTABLE
+                        Agent runtime executable for account sign-in (default: deployment profile
+                        or PATH)
+  --directory DIRECTORY
+                        Saved connections directory (default: EMBODIED_STUDIO_CONNECTIONS or
+                        runtime/connections)
+
+Model connections shared by CLI, Studio and model services. Only connection identifiers enter
+task/evaluation configuration. Connections are either discovered on the host (official API keys in
+the environment, an AWS credential source with a region) or created explicitly. ChatGPT sign-in
+runs on Codex, whichever runtime authoring uses; it keeps tokens in a private per-connection
+directory outside task assets. A compatible endpoint names the client family that uses it. Model
+verification results stay in the same private directory, without credentials, and apply only while
+the connection keeps its definition.</code></pre>
+<h4 id="models-list"><code>embodied-studio models list</code></h4>
+<pre><code>usage: embodied-studio models list [-h] [--config CONFIG] [--policy-config POLICY_CONFIG]
+                                   [--vlm-connection MLLM_CONNECTION]
+                                   [--vlm-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}]
+                                   [--vlm-model MLLM_MODEL]
+                                   [--vlm-model-family {gpt,claude,kimi,gemini,grok}]
+                                   [--vlm-effort MLLM_EFFORT] [--compact-images COMPACT_IMAGES]
+                                   [--compact-tokens COMPACT_TOKENS]
+
+List a connection&#x27;s models with their status, or verify one model with one request
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       Optional config for live model-host capability discovery
+  --policy-config POLICY_CONFIG
+                        MLLM policy settings JSON, e.g. configs/policies/gpt.json
+  --vlm-connection MLLM_CONNECTION
+                        Connection ID from models connections list; prints its full catalogue
+  --vlm-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}
+                        Provider route of the connection
+  --vlm-model MLLM_MODEL
+                        Verify one model on the selected connection with one request and record
+                        the result
+  --vlm-model-family {gpt,claude,kimi,gemini,grok}
+                        Client family of a model the catalogue does not list (default: the
+                        connection&#x27;s)
+  --vlm-effort MLLM_EFFORT
+                        Thinking effort to verify (default: high)
+  --compact-images COMPACT_IMAGES
+                        Image threshold to verify (default: 100); null for native compaction
+  --compact-tokens COMPACT_TOKENS
+                        GPT token count</code></pre>
+<h4 id="models-serve"><code>embodied-studio models serve</code></h4>
+<pre><code>usage: embodied-studio models serve [-h] [--config CONFIG] [--compact-images COMPACT_IMAGES]
+                                    [--compact-tokens COMPACT_TOKENS] [--task TASKS]
+                                    [--policy-config POLICY_CONFIG] [--vlm-model MLLM_MODEL]
+                                    [--vlm-model-family MLLM_MODEL_FAMILY]
+                                    [--vlm-effort MLLM_EFFORT]
+                                    [--vlm-planning-mode MLLM_PLANNING_MODE]
+                                    [--vlm-connection MLLM_CONNECTION]
+                                    [--vlm-provider MLLM_PROVIDER] [--vlm-route MLLM_ROUTE]
+                                    [--vlm-endpoint MLLM_ENDPOINT] [--env-config ENV_CONFIG]
+                                    [--policy-host POLICY_HOST] [--sim-python SIM_PYTHON]
+                                    [--policy-python POLICY_PYTHON] [--sim-gpu SIM_GPU]
+                                    [--task-package TASK_PACKAGE] [--task-cache TASK_CACHE]
+                                    [--assets-root ASSETS_ROOT] [--results-root RESULTS_ROOT]
+                                    [--episodes EPISODES] [--seed SEED]
+                                    [--policy-port POLICY_PORT] [--dry-run]
+
+Start the model service that runs the evaluated model
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       Optional evaluation defaults
+  --compact-images COMPACT_IMAGES
+                        Compact the model&#x27;s history before a request exceeds this image count
+                        (default: 100); null for native compaction
+  --compact-tokens COMPACT_TOKENS
+                        GPT token count; omit for native auto
+  --task TASKS          Optional name check against the selected saved package
+  --policy-config POLICY_CONFIG
+                        MLLM policy settings JSON, e.g. configs/policies/gpt.json
+  --vlm-model MLLM_MODEL
+                        Evaluated model, e.g. gpt/gpt-6-astra
+  --vlm-model-family MLLM_MODEL_FAMILY
+                        Client family of the evaluated model: gpt, claude, kimi, grok or gemini
+                        (default: the connection&#x27;s)
+  --vlm-effort MLLM_EFFORT
+                        Thinking effort of the evaluated model
+  --vlm-planning-mode MLLM_PLANNING_MODE
+                        Robot motion mode: eef_step or curobo_continuous
+  --vlm-connection MLLM_CONNECTION
+                        Connection that runs the evaluated model
+  --vlm-provider MLLM_PROVIDER
+                        Provider route of that connection
+  --vlm-route MLLM_ROUTE
+                        Policy route, e.g. centralized; auto picks one from the task
+  --vlm-endpoint MLLM_ENDPOINT
+                        WebSocket URL of a running model service
+  --env-config ENV_CONFIG
+                        Simulation environment, e.g. arx_x5 or r1pro
+  --policy-host POLICY_HOST
+                        Model service host
+  --sim-python SIM_PYTHON
+                        Python of the simulator environment
+  --policy-python POLICY_PYTHON
+                        Python that runs the model service
+  --sim-gpu SIM_GPU     GPU index for the simulation
+  --task-package TASK_PACKAGE
+                        Saved task package: directory, ZIP archive or HTTPS URL
+  --task-cache TASK_CACHE
+                        Cache for task archives (default: ~/.cache/embodied-studio/tasks)
+  --assets-root ASSETS_ROOT
+                        Shared robot assets for the task package
+  --results-root RESULTS_ROOT
+                        Results directory (default without --config: ./results)
+  --episodes EPISODES   Episodes to run per task
+  --seed SEED           Simulation seed
+  --policy-port POLICY_PORT
+                        Model service port
+  --dry-run             Resolve commands without loading simulation/models</code></pre>
+<h4 id="models-services"><code>embodied-studio models services</code></h4>
+<pre><code>usage: embodied-studio models services [-h] --profiles PROFILES
+                                       [--register REGISTER | --check PROFILE] [--state STATE]
+
+List, register or check the same policy services as Studio
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --register REGISTER  JSON with revision, strategy and endpoint
+  --check PROFILE      Check the policy service of this profile ID
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="models-options"><code>embodied-studio models options</code></h4>
+<pre><code>usage: embodied-studio models options [-h] --profiles PROFILES --project PROJECT
+                                      (--package PACKAGE | --task-id TASK_ID | --catalog-version CATALOG_VERSION)
+                                      [--version VERSION] [--state STATE]
+
+Match a saved task to platform policies and configured services
+
+options:
+  -h, --help            show this help message and exit
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --project PROJECT     Studio project ID
+  --package PACKAGE     Saved task package directory or archive
+  --task-id TASK_ID     Task saved in this project; requires --version
+  --catalog-version CATALOG_VERSION
+                        Task in the Studio catalog, as id@version
+  --version VERSION     Saved task version; required with --task-id
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h3 id="task"><code>task</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#task-build"><code>task build</code></a></td><td>Queue a build of a task specification with the authoring agent</td></tr><tr><td><a href="#task-continue"><code>task continue</code></a></td><td>Continue a retained authoring conversation with your answer or edit</td></tr><tr><td><a href="#task-state"><code>task state</code></a></td><td>Inspect generated candidates and pending reviews</td></tr><tr><td><a href="#task-review"><code>task review</code></a></td><td>Read the exact rules, sources and checks before saving</td></tr><tr><td><a href="#task-save"><code>task save</code></a></td><td>Confirm the displayed review and save its fixed task privately</td></tr><tr><td><a href="#task-edit"><code>task edit</code></a></td><td>Derive an editable draft from a saved version without changing it</td></tr><tr><td><a href="#task-export"><code>task export</code></a></td><td>Export the confirmed task with editable sources and pinned resources</td></tr><tr><td><a href="#task-import"><code>task import</code></a></td><td>Create an editable draft from a Full or Runtime package</td></tr><tr><td><a href="#task-inspect"><code>task inspect</code></a></td><td>Verify a saved task package and print its manifest</td></tr><tr><td><a href="#task-register"><code>task register</code></a></td><td>Register a saved task package in a local task catalog</td></tr><tr><td><a href="#task-pack"><code>task pack</code></a></td><td>Bundle a task and its declared shared assets</td></tr><tr><td><a href="#task-fetch"><code>task fetch</code></a></td><td>Verify and cache a trusted local or HTTPS task bundle</td></tr><tr><td><a href="#task-request"><code>task request</code></a></td><td>Validate or import a task specification</td></tr><tr><td><a href="#task-tools"><code>task tools</code></a></td><td>Run the authoring agent&#x27;s tools directly on a scene workspace</td></tr></tbody></table>
+<h4 id="task-build"><code>embodied-studio task build</code></h4>
+<pre><code>usage: embodied-studio task build [-h] --project PROJECT --profiles PROFILES
+                                  [--appearance-critic | --no-appearance-critic]
+                                  [--author-self-review | --no-author-self-review]
+                                  [--construction-seconds CONSTRUCTION_SECONDS]
+                                  [--unlimited-quality-repairs]
+                                  [--quality-review | --no-quality-review]
+                                  [--quality-repair-rounds QUALITY_REPAIR_ROUNDS]
+                                  [--quality-seconds QUALITY_SECONDS]
+                                  [--physical-validation {basic,core,custom}]
+                                  [--physical-check PHYSICAL_CHECK]
+                                  [--quality-validation-rounds QUALITY_VALIDATION_ROUNDS]
+                                  [--quality-evidence-supplements QUALITY_EVIDENCE_SUPPLEMENTS]
+                                  [--connection CONNECTION] [--provider PROVIDER] [--model MODEL]
+                                  [--effort EFFORT] --source SOURCE
+                                  [--appearance-rounds {0,1,2,3,4,5}]
+                                  [--allow-early-finish | --no-allow-early-finish] [--state STATE]
+
+Queue a build of a task specification with the authoring agent
+
+options:
+  -h, --help            show this help message and exit
+  --project PROJECT     Studio project ID
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --appearance-critic, --no-appearance-critic
+                        Independent appearance critic review (default for new builds: enabled)
+  --author-self-review, --no-author-self-review
+                        One extra self-check by the authoring agent (default for new builds:
+                        disabled)
+  --construction-seconds CONSTRUCTION_SECONDS
+                        Time limit for the whole build in seconds (default for new builds: no
+                        limit)
+  --unlimited-quality-repairs
+                        Allow unlimited post-qualification repair rounds
+  --quality-review, --no-quality-review
+                        Independent task-quality review after basic qualification (default:
+                        enabled)
+  --quality-repair-rounds QUALITY_REPAIR_ROUNDS
+                        Maximum post-qualification repair rounds (default: 3)
+  --quality-seconds QUALITY_SECONDS
+                        Post-qualification time budget, excluding human wait (default: 7200)
+  --physical-validation {basic,core,custom}
+                        Physical proof scope (default: basic review, no new experiments)
+  --physical-check PHYSICAL_CHECK
+                        Selected check for custom mode; repeat for multiple checks
+  --quality-validation-rounds QUALITY_VALIDATION_ROUNDS
+                        Separate evidence-collection rounds within the review deadline (default:
+                        1)
+  --quality-evidence-supplements QUALITY_EVIDENCE_SUPPLEMENTS
+                        Optional platform evidence count cap (default: no count cap; time budget
+                        applies)
+  --connection CONNECTION
+                        Connection that runs the authoring agent and the critics (default: the
+                        deployment&#x27;s authoring connection)
+  --provider PROVIDER   Provider route of that connection
+  --model MODEL         Authoring agent model, e.g. gpt/gpt-6-astra or claude/opus-5.5; its family
+                        selects the agent runtime (default: the deployment&#x27;s)
+  --effort EFFORT       Thinking effort of the authoring agent, e.g. high
+  --source SOURCE       Task Input ZIP or directory
+  --appearance-rounds {0,1,2,3,4,5}
+                        Override appearance review rounds (package default: 3)
+  --allow-early-finish, --no-allow-early-finish
+                        Allow optional appearance work to end before all rounds (default: allowed)
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-continue"><code>embodied-studio task continue</code></h4>
+<pre><code>usage: embodied-studio task continue [-h] --project PROJECT --profiles PROFILES
+                                     [--appearance-critic | --no-appearance-critic]
+                                     [--author-self-review | --no-author-self-review]
+                                     [--construction-seconds CONSTRUCTION_SECONDS]
+                                     [--unlimited-quality-repairs]
+                                     [--quality-review | --no-quality-review]
+                                     [--quality-repair-rounds QUALITY_REPAIR_ROUNDS]
+                                     [--quality-seconds QUALITY_SECONDS]
+                                     [--physical-validation {basic,core,custom}]
+                                     [--physical-check PHYSICAL_CHECK]
+                                     [--quality-validation-rounds QUALITY_VALIDATION_ROUNDS]
+                                     [--quality-evidence-supplements QUALITY_EVIDENCE_SUPPLEMENTS]
+                                     [--connection CONNECTION] [--provider PROVIDER]
+                                     [--model MODEL] [--effort EFFORT] [--resume RESUME]
+                                     --prompt-file PROMPT_FILE [--edit-scene] [--state STATE]
+
+Continue a retained authoring conversation with your answer or edit
+
+options:
+  -h, --help            show this help message and exit
+  --project PROJECT     Studio project ID
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --appearance-critic, --no-appearance-critic
+                        Independent appearance critic review (default for new builds: enabled)
+  --author-self-review, --no-author-self-review
+                        One extra self-check by the authoring agent (default for new builds:
+                        disabled)
+  --construction-seconds CONSTRUCTION_SECONDS
+                        Time limit for the whole build in seconds (default for new builds: no
+                        limit)
+  --unlimited-quality-repairs
+                        Allow unlimited post-qualification repair rounds
+  --quality-review, --no-quality-review
+                        Independent task-quality review after basic qualification (default:
+                        enabled)
+  --quality-repair-rounds QUALITY_REPAIR_ROUNDS
+                        Maximum post-qualification repair rounds (default: 3)
+  --quality-seconds QUALITY_SECONDS
+                        Post-qualification time budget, excluding human wait (default: 7200)
+  --physical-validation {basic,core,custom}
+                        Physical proof scope (default: basic review, no new experiments)
+  --physical-check PHYSICAL_CHECK
+                        Selected check for custom mode; repeat for multiple checks
+  --quality-validation-rounds QUALITY_VALIDATION_ROUNDS
+                        Separate evidence-collection rounds within the review deadline (default:
+                        1)
+  --quality-evidence-supplements QUALITY_EVIDENCE_SUPPLEMENTS
+                        Optional platform evidence count cap (default: no count cap; time budget
+                        applies)
+  --connection CONNECTION
+                        Connection that runs the authoring agent and the critics (default: the
+                        deployment&#x27;s authoring connection)
+  --provider PROVIDER   Provider route of that connection
+  --model MODEL         Authoring agent model, e.g. gpt/gpt-6-astra or claude/opus-5.5; its family
+                        selects the agent runtime (default: the deployment&#x27;s)
+  --effort EFFORT       Thinking effort of the authoring agent, e.g. high
+  --resume RESUME       Retained author run id from job.result.id; omit it for the first change to
+                        a task edit draft
+  --prompt-file PROMPT_FILE
+                        Text file with your answer or requested change
+  --edit-scene          Allow the scene itself to change, not only the task&#x27;s rules and
+                        configuration
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-state"><code>embodied-studio task state</code></h4>
+<pre><code>usage: embodied-studio task state [-h] --project PROJECT --profiles PROFILES [--state STATE]
+
+Inspect generated candidates and pending reviews
+
+options:
+  -h, --help           show this help message and exit
+  --project PROJECT    Studio project ID
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-review"><code>embodied-studio task review</code></h4>
+<pre><code>usage: embodied-studio task review [-h] --project PROJECT --profiles PROFILES --review REVIEW
+                                   [--state STATE]
+
+Read the exact rules, sources and checks before saving
+
+options:
+  -h, --help           show this help message and exit
+  --project PROJECT    Studio project ID
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --review REVIEW      Review ID from task state
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-save"><code>embodied-studio task save</code></h4>
+<pre><code>usage: embodied-studio task save [-h] --project PROJECT --profiles PROFILES --review REVIEW
+                                 --digest DIGEST --confirm-rules [--state STATE]
+
+Confirm the displayed review and save its fixed task privately
+
+options:
+  -h, --help           show this help message and exit
+  --project PROJECT    Studio project ID
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --review REVIEW      Review ID from task state
+  --digest DIGEST      Review digest shown by task review
+  --confirm-rules      Confirm the displayed rules and task content
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-edit"><code>embodied-studio task edit</code></h4>
+<pre><code>usage: embodied-studio task edit [-h] --profiles PROFILES --project PROJECT --task-id TASK_ID
+                                 --version VERSION --expected-draft EXPECTED_DRAFT [--state STATE]
+
+Derive an editable draft from a saved version without changing it
+
+options:
+  -h, --help            show this help message and exit
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --project PROJECT     Studio project ID
+  --task-id TASK_ID     ID of the saved task
+  --version VERSION     Saved version to start from
+  --expected-draft EXPECTED_DRAFT
+                        Current active draft ID or null from task state
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-export"><code>embodied-studio task export</code></h4>
+<pre><code>usage: embodied-studio task export [-h] --project PROJECT --profiles PROFILES --review REVIEW
+                                   [--assets-root ASSETS_ROOT] [--state STATE]
+
+Export the confirmed task with editable sources and pinned resources
+
+options:
+  -h, --help            show this help message and exit
+  --project PROJECT     Studio project ID
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --review REVIEW       Review ID from task state
+  --assets-root ASSETS_ROOT
+                        Pinned resources; defaults to the common profile asset directory
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="task-import"><code>embodied-studio task import</code></h4>
+<pre><code>usage: embodied-studio task import [-h] --source SOURCE --output OUTPUT
+                                   [--assets-root ASSETS_ROOT] [--cache CACHE]
+
+Create an editable draft from a Full or Runtime package
+
+options:
+  -h, --help            show this help message and exit
+  --source SOURCE       Full or Runtime task package to import
+  --output OUTPUT       New directory for the editable draft
+  --assets-root ASSETS_ROOT
+                        Shared assets for a package that does not bundle them
+  --cache CACHE         Cache for task archives (default: ~/.cache/embodied-studio/tasks)</code></pre>
+<h4 id="task-inspect"><code>embodied-studio task inspect</code></h4>
+<pre><code>usage: embodied-studio task inspect [-h] --package PACKAGE
+
+Verify a saved task package and print its manifest
+
+options:
+  -h, --help         show this help message and exit
+  --package PACKAGE  Saved task package directory or task archive (.zip)</code></pre>
+<h4 id="task-register"><code>embodied-studio task register</code></h4>
+<pre><code>usage: embodied-studio task register [-h] --package PACKAGE --catalog CATALOG
+
+Register a saved task package in a local task catalog
+
+options:
+  -h, --help         show this help message and exit
+  --package PACKAGE  Saved task package directory
+  --catalog CATALOG  Task catalog JSON; created if missing</code></pre>
+<h4 id="task-pack"><code>embodied-studio task pack</code></h4>
+<pre><code>usage: embodied-studio task pack [-h] --package PACKAGE [--assets-root ASSETS_ROOT] --output
+                                 OUTPUT [--profile {saved,runtime,full}] [--cache CACHE]
+
+Bundle a task and its declared shared assets
+
+options:
+  -h, --help            show this help message and exit
+  --package PACKAGE     Saved task package, or an editable draft for full
+  --assets-root ASSETS_ROOT
+                        Shared assets declared by the task
+  --output OUTPUT       New ZIP archive path
+  --profile {saved,runtime,full}
+                        saved: the package as is; runtime: for evaluation; full: keeps the
+                        editable build project
+  --cache CACHE         Cache for source archives or draft snapshots</code></pre>
+<h4 id="task-fetch"><code>embodied-studio task fetch</code></h4>
+<pre><code>usage: embodied-studio task fetch [-h] --source SOURCE --cache CACHE
+
+Verify and cache a trusted local or HTTPS task bundle
+
+options:
+  -h, --help       show this help message and exit
+  --source SOURCE  Local archive path or HTTPS URL
+  --cache CACHE    Cache directory for the verified task</code></pre>
+<h4 id="task-request"><code>embodied-studio task request</code></h4>
+<pre><code>usage: embodied-studio task request [-h] {validate,import} ...
+
+Validate or import a task specification
+
+positional arguments:
+  {validate,import}
+    validate         Check a task specification without building it or calling a model
+    import           Copy a validated task specification into a scene workspace
+
+options:
+  -h, --help         show this help message and exit</code></pre>
+<h4 id="task-tools"><code>embodied-studio task tools</code></h4>
+<pre><code>usage: embodied-studio task tools [-h] --project PROJECT
+                                  {init,reference,build,inspect,inspect-native,check-motion,check-surface,check-actuated-liquid,check-contact,check-mechanism,check-slender,check-volume,check-liquid,task-source,verify-rules,prepare-task,confirm-task,export-task,native,check-rigid-interaction,check-robot,agent}
+                                  ...
+
+Run the authoring agent&#x27;s tools directly on a scene workspace
+
+positional arguments:
+  {init,reference,build,inspect,inspect-native,check-motion,check-surface,check-actuated-liquid,check-contact,check-mechanism,check-slender,check-volume,check-liquid,task-source,verify-rules,prepare-task,confirm-task,export-task,native,check-rigid-interaction,check-robot,agent}
+    init                Create a new scene workspace at --project
+    reference           Retain an image or timestamped video reference
+    build               Run a Blender scene script and retain the build
+    inspect             Verify a retained Blender build and print its record
+    inspect-native      Print the record of a retained native operation
+    check-motion        Check observed rigid motion against explicit diagnostic criteria
+    check-surface       Check observed development surface measurements
+    check-actuated-liquid
+                        Check native actuated liquid phases
+    check-contact       Check combined joint/deformable behavior
+    check-mechanism     Check measured native joint phase behavior
+    check-slender       Check native strand connection/motion measurements
+    check-volume        Check native volume/contact/element measurements
+    check-liquid        Check native liquid/contact/element measurements
+    task-source         Start an empty runtime draft from a trusted saved task
+    verify-rules        Run authored scoring behavior tests; no native/user acceptance
+    prepare-task        Prepare a review; does not confirm or register
+    confirm-task        User-only confirmation of reviewed rules and content
+    export-task         Export a confirmed task with its editable source
+    native              Run the native operations the authoring agent uses
+    check-rigid-interaction
+                        Check a mechanism probe&#x27;s free-body and contact observations
+    check-robot         Check a retained robot approach probe against criteria
+    agent               Developer scene authoring session
+
+options:
+  -h, --help            show this help message and exit
+  --project PROJECT     Scene workspace directory; init creates it</code></pre>
+<h3 id="eval"><code>eval</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#eval-run"><code>eval run</code></a></td><td>Evaluate an MLLM policy on a saved task or RoboCha-40 tasks</td></tr><tr><td><a href="#eval-submit"><code>eval submit</code></a></td><td>Queue an evaluation of a saved task with a policy profile</td></tr></tbody></table>
+<h4 id="eval-run"><code>embodied-studio eval run</code></h4>
+<pre><code>usage: embodied-studio eval run [-h] [--config CONFIG] [--compact-images COMPACT_IMAGES]
+                                [--compact-tokens COMPACT_TOKENS] [--task TASKS]
+                                [--policy-config POLICY_CONFIG] [--vlm-model MLLM_MODEL]
+                                [--vlm-model-family MLLM_MODEL_FAMILY] [--vlm-effort MLLM_EFFORT]
+                                [--vlm-planning-mode MLLM_PLANNING_MODE]
+                                [--vlm-connection MLLM_CONNECTION] [--vlm-provider MLLM_PROVIDER]
+                                [--vlm-route MLLM_ROUTE] [--vlm-endpoint MLLM_ENDPOINT]
+                                [--env-config ENV_CONFIG] [--policy-host POLICY_HOST]
+                                [--sim-python SIM_PYTHON] [--policy-python POLICY_PYTHON]
+                                [--sim-gpu SIM_GPU] [--task-package TASK_PACKAGE]
+                                [--task-cache TASK_CACHE] [--assets-root ASSETS_ROOT]
+                                [--results-root RESULTS_ROOT] [--episodes EPISODES] [--seed SEED]
+                                [--policy-port POLICY_PORT] [--dry-run] [--tasks BENCHMARK_TASKS]
+                                [--tasks-root TASKS_ROOT]
+                                [--vlm-allow-give-up | --no-vlm-allow-give-up] [--run-id RUN_ID]
+
+Evaluate an MLLM policy on a saved task or RoboCha-40 tasks
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       Optional evaluation defaults
+  --compact-images COMPACT_IMAGES
+                        Compact the model&#x27;s history before a request exceeds this image count
+                        (default: 100); null for native compaction
+  --compact-tokens COMPACT_TOKENS
+                        GPT token count; omit for native auto
+  --task TASKS          Optional name check against the selected saved package
+  --policy-config POLICY_CONFIG
+                        MLLM policy settings JSON, e.g. configs/policies/gpt.json
+  --vlm-model MLLM_MODEL
+                        Evaluated model, e.g. gpt/gpt-6-astra
+  --vlm-model-family MLLM_MODEL_FAMILY
+                        Client family of the evaluated model: gpt, claude, kimi, grok or gemini
+                        (default: the connection&#x27;s)
+  --vlm-effort MLLM_EFFORT
+                        Thinking effort of the evaluated model
+  --vlm-planning-mode MLLM_PLANNING_MODE
+                        Robot motion mode: eef_step or curobo_continuous
+  --vlm-connection MLLM_CONNECTION
+                        Connection that runs the evaluated model
+  --vlm-provider MLLM_PROVIDER
+                        Provider route of that connection
+  --vlm-route MLLM_ROUTE
+                        Policy route, e.g. centralized; auto picks one from the task
+  --vlm-endpoint MLLM_ENDPOINT
+                        WebSocket URL of a running model service
+  --env-config ENV_CONFIG
+                        Simulation environment, e.g. arx_x5 or r1pro
+  --policy-host POLICY_HOST
+                        Model service host
+  --sim-python SIM_PYTHON
+                        Python of the simulator environment
+  --policy-python POLICY_PYTHON
+                        Python that runs the model service
+  --sim-gpu SIM_GPU     GPU index for the simulation
+  --task-package TASK_PACKAGE
+                        Saved task package: directory, ZIP archive or HTTPS URL
+  --task-cache TASK_CACHE
+                        Cache for task archives (default: ~/.cache/embodied-studio/tasks)
+  --assets-root ASSETS_ROOT
+                        Shared robot assets for the task package
+  --results-root RESULTS_ROOT
+                        Results directory (default without --config: ./results)
+  --episodes EPISODES   Episodes to run per task
+  --seed SEED           Simulation seed
+  --policy-port POLICY_PORT
+                        Model service port
+  --dry-run             Resolve commands without loading simulation/models
+  --tasks BENCHMARK_TASKS
+                        RoboCha-40 tasks to evaluate: all, R01 or R01,D01,R02
+  --tasks-root TASKS_ROOT
+                        Benchmark installation directory (default: EMBODIED_STUDIO_BENCHMARKS or
+                        datasets/robocha-40)
+  --vlm-allow-give-up, --no-vlm-allow-give-up
+                        Allow the MLLM give_up tool for this evaluation (default: disabled)
+  --run-id RUN_ID       Unique identity for this evaluation; existing results are never reused</code></pre>
+<h4 id="eval-submit"><code>embodied-studio eval submit</code></h4>
+<pre><code>usage: embodied-studio eval submit [-h] --project PROJECT --profiles PROFILES --profile PROFILE
+                                   [--vlm-model MLLM_MODEL] [--vlm-model-family MLLM_MODEL_FAMILY]
+                                   [--vlm-effort MLLM_EFFORT]
+                                   [--vlm-planning-mode MLLM_PLANNING_MODE]
+                                   [--vlm-connection MLLM_CONNECTION]
+                                   [--vlm-provider MLLM_PROVIDER]
+                                   [--compact-images COMPACT_IMAGES]
+                                   [--vlm-allow-give-up | --no-vlm-allow-give-up]
+                                   [--results-root RESULTS_ROOT]
+                                   (--package PACKAGE | --task-id TASK_ID) [--version VERSION]
+                                   [--assets-root ASSETS_ROOT] [--state STATE]
+
+Queue an evaluation of a saved task with a policy profile
+
+options:
+  -h, --help            show this help message and exit
+  --project PROJECT     Studio project ID
+  --profiles PROFILES   Deployment profile (profiles.json) from environment configure
+  --profile PROFILE     Policy profile to run, e.g. vlm or centralized
+  --vlm-model MLLM_MODEL
+                        Evaluated model, e.g. gpt/gpt-6-astra
+  --vlm-model-family MLLM_MODEL_FAMILY
+                        Client family of the evaluated model: gpt, claude, kimi, grok or gemini
+                        (default: the connection&#x27;s)
+  --vlm-effort MLLM_EFFORT
+                        Thinking effort of the evaluated model
+  --vlm-planning-mode MLLM_PLANNING_MODE
+                        Robot motion mode: eef_step or curobo_continuous
+  --vlm-connection MLLM_CONNECTION
+                        Connection that runs the evaluated model
+  --vlm-provider MLLM_PROVIDER
+                        Provider route of that connection
+  --compact-images COMPACT_IMAGES
+                        Compact the model&#x27;s history before a request exceeds this image count
+                        (default: 100); null for native compaction
+  --vlm-allow-give-up, --no-vlm-allow-give-up
+                        Allow the MLLM give_up tool for this evaluation (default: disabled)
+  --results-root RESULTS_ROOT
+                        Result directory on the simulation server
+  --package PACKAGE     Saved task package to open
+  --task-id TASK_ID     A task privately saved in this project
+  --version VERSION     Required with --task-id
+  --assets-root ASSETS_ROOT
+                        Shared resources for --package
+  --state STATE         Studio state directory (default: runtime/studio)</code></pre>
+<h3 id="results"><code>results</code></h3>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#results-list"><code>results list</code></a></td><td>List a project&#x27;s retained jobs</td></tr><tr><td><a href="#results-show"><code>results show</code></a></td><td>Show a job&#x27;s state and result</td></tr><tr><td><a href="#results-artifacts"><code>results artifacts</code></a></td><td>List the output files of a build or evaluation job</td></tr></tbody></table>
+<h4 id="results-list"><code>embodied-studio results list</code></h4>
+<pre><code>usage: embodied-studio results list [-h] [--state STATE] project
+
+List a project&#x27;s retained jobs
+
+positional arguments:
+  project        Studio project ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="results-show"><code>embodied-studio results show</code></h4>
+<pre><code>usage: embodied-studio results show [-h] [--state STATE] job
+
+Show a job&#x27;s state and result
+
+positional arguments:
+  job            Job ID
+
+options:
+  -h, --help     show this help message and exit
+  --state STATE  Studio state directory (default: runtime/studio)</code></pre>
+<h4 id="results-artifacts"><code>embodied-studio results artifacts</code></h4>
+<pre><code>usage: embodied-studio results artifacts [-h] --profiles PROFILES [--state STATE] job
+
+List the output files of a build or evaluation job
+
+positional arguments:
+  job                  Job ID
+
+options:
+  -h, --help           show this help message and exit
+  --profiles PROFILES  Deployment profile (profiles.json) from environment configure
+  --state STATE        Studio state directory (default: runtime/studio)</code></pre>
+
+<nav class="next" aria-label="翻页">
+  <a href="gui.html"><small>上一页</small>GUI 指南</a>
+  <a class="forward" href="reference/packages.html"><small>下一页</small>任务包</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="index.html">概览</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · 动态操作 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/dynamic.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/dynamic.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/dynamic.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/dynamic.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html" aria-current="page">D · 动态操作</a><ul class="nav-sub"><li><a href="../robocha-40/d01.html">D01 双臂倾板滚球迷宫</a></li><li><a href="../robocha-40/d02.html">D02 动态抓球入碗</a></li><li><a href="../robocha-40/d03.html">D03 环形传送带分拣</a></li><li><a href="../robocha-40/d04.html">D04 双臂颗粒定量倾倒</a></li><li><a href="../robocha-40/d05.html">D05 持拍击球过门线</a></li><li><a href="../robocha-40/d06.html">D06 大小球分类入孔</a></li><li><a href="../robocha-40/d07.html">D07 持拍颠乒乓球</a></li><li><a href="../robocha-40/d08.html">D08 打地鼠</a></li><li><a href="../robocha-40/d09.html">D09 弹簧滑车定点停靠</a></li><li><a href="../robocha-40/d10.html">D10 转盘投球入杯</a></li></ul></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40</p>
+<h1>D · 动态操作</h1>
+<div class="task-list">
+<a class="task-row" href="d01.html"><img src="../../assets/img/robocha-40/D01.webp" width="560" height="460" loading="lazy" alt="D01：双臂倾板滚球迷宫"><span><b><span>D01</span> 双臂倾板滚球迷宫</b><small>L2 · 一台双臂 ARX X5</small>难点在于只能靠倾斜板面来控制自由滚动的小球，全程不能直接碰球。</span></a>
+<a class="task-row" href="d02.html"><img src="../../assets/img/robocha-40/D02.webp" width="560" height="460" loading="lazy" alt="D02：动态抓球入碗"><span><b><span>D02</span> 动态抓球入碗</b><small>L2 · 一台双臂 ARX X5，左右机械臂各负责一条轨道</small>考验的是对运动小球的抓取时机，先把球挡停再去抓就不算数。</span></a>
+<a class="task-row" href="d03.html"><img src="../../assets/img/robocha-40/D03.webp" width="560" height="460" loading="lazy" alt="D03：环形传送带分拣"><span><b><span>D03</span> 环形传送带分拣</b><small>L1 · 一台双臂 ARX X5</small>难点在于抓取传送带上不停移动的方块；没抓到的方块会转回来，可以再试一次。</span></a>
+<a class="task-row" href="d04.html"><img src="../../assets/img/robocha-40/D04.webp" width="560" height="460" loading="lazy" alt="D04：双臂颗粒定量倾倒"><span><b><span>D04</span> 双臂颗粒定量倾倒</b><small>L2 · 一台双臂 ARX X5</small>考验的是控制颗粒流，数量一到就及时停手，而且一颗都不能洒出来。</span></a>
+<a class="task-row" href="d05.html"><img src="../../assets/img/robocha-40/D05.webp" width="560" height="460" loading="lazy" alt="D05：持拍击球过门线"><span><b><span>D05</span> 持拍击球过门线</b><small>L3 · 一台双臂 ARX X5，两只夹爪各握一把球拍</small>考验的是拦截运动中的小球并改变它的方向；用拍子推着走、困住或带着球都不算。</span></a>
+<a class="task-row" href="d06.html"><img src="../../assets/img/robocha-40/D06.webp" width="560" height="460" loading="lazy" alt="D06：大小球分类入孔"><span><b><span>D06</span> 大小球分类入孔</b><small>L3 · 一台双臂 ARX X5</small>难点在于板面没有任何隔挡，只能靠移动板子同时控制八颗乱滚的球。</span></a>
+<a class="task-row" href="d07.html"><img src="../../assets/img/robocha-40/D07.webp" width="560" height="460" loading="lazy" alt="D07：持拍颠乒乓球"><span><b><span>D07</span> 持拍颠乒乓球</b><small>L3 · 一台双臂 ARX X5，两只夹爪各握一把椭圆形球拍</small>考验的是对运动中小球的击打时机，以及让球留在拍面上方，球只要掉落一次，episode 就结束了。</span></a>
+<a class="task-row" href="d08.html"><img src="../../assets/img/robocha-40/D08.webp" width="560" height="460" loading="lazy" alt="D08：打地鼠"><span><b><span>D08</span> 打地鼠</b><small>L1 · 一台双臂 ARX X5</small>考验的是看清升起的是哪个地鼠头，并在它的 2 秒窗口内碰到它；该轮开始时就已停在这个洞上方的夹爪不算数。</span></a>
+<a class="task-row" href="d09.html"><img src="../../assets/img/robocha-40/D09.webp" width="560" height="460" loading="lazy" alt="D09：弹簧滑车定点停靠"><span><b><span>D09</span> 弹簧滑车定点停靠</b><small>L2 · 一台双臂 ARX X5</small>难点在于拿捏拉动的距离，因为小车一旦发射，就不能再出手纠正。</span></a>
+<a class="task-row" href="d10.html"><img src="../../assets/img/robocha-40/D10.webp" width="560" height="460" loading="lazy" alt="D10：转盘投球入杯"><span><b><span>D10</span> 转盘投球入杯</b><small>L2 · 一台双臂 ARX X5</small>考验的是对运动目标的投放时机；夹着球直接放进杯里，或让杯子停下或减速后再放，都不算数。</span></a>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="r10.html"><small>上一页</small>R10 立方体展开图复原</a>
+  <a class="forward" href="d01.html"><small>下一页</small>D01 双臂倾板滚球迷宫</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

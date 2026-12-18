@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 0 · Specify — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/specify.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/specify.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/specify.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/specify.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html" aria-current="page">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 0</p>
+<h1>Specify</h1>
+<p class="lead">A task specification is one <code>task.yaml</code> and the reference images it names. It says what to build, what the robots see and do, and how the task is scored.</p>
+
+<h2 id="task-input">Task Input</h2>
+<p>Put <code>task.yaml</code> at the top of a ZIP (at most 64 MiB) together with its reference images and optional attachments. Studio accepts the ZIP under <strong>Task input</strong>; the CLI also accepts the directory, such as <code>examples/r02</code> in the repository.</p>
+<pre><code>R02.zip
+├── task.yaml
+└── references/
+    └── r02-puzzle.png</code></pre>
+
+<h2 id="example-r02">Example: R02</h2>
+<figure>
+  <img src="../assets/img/workflow/r02-reference.webp" width="1200" height="900"
+       alt="R02's reference image: a 4×4 board of numbered tiles in front of a goal display showing 1 to 15 in order.">
+  <figcaption><code>references/r02-puzzle.png</code>: the initial board and the rear goal display.</figcaption>
+</figure>
+<pre><code>task:
+  id: R02
+  title: Sliding Number Puzzle
+
+references:
+  - id: initial
+    file: references/r02-puzzle.png
+    description: Initial board arrangement and rear goal display.
+
+scene:
+  description: |-
+    Place a fixed 4×4 board on a 1.30 m × 1.10 m × 0.04 m table. …
+  interactions:
+    - id: physical_sliding
+      description: |-
+        Robot contact pushes tiles along the slots. …
+
+robots:
+  - preset: arx_x5
+    setup: |-
+      Use one canonical dual-arm ARX X5 with preset initial joints. …
+
+evaluation:
+  goal: The fifteen numbered tiles are settled in their target cells and the lower-right cell is empty.
+  rules: |-
+    Start from the fixed board with no randomization. The initial score is 0. …
+  scoring:
+    description: |-
+      Score = 100 × K / 15. K is the number of correctly numbered tiles that
+      are unambiguously in their target cells, supported by the deck and
+      settled, also while the robot touches it. …
+  episode:
+    max_action_steps: 2500
+    max_simulation_seconds: 100
+    max_decision_cycles: 2500
+    episode_wall_time_s: 86400
+    control_frequency_hz: 25
+    physics_frequency_hz: 250
+  policy_inputs:
+    instruction: >-
+      Slide the numbered tiles within the board to match the rear goal display: …</code></pre>
+
+<h2 id="writing-guide">Writing Guide</h2>
+<table>
+  <thead><tr><th>Section</th><th>What to write</th><th>R02 example</th><th>Tip</th></tr></thead>
+  <tbody>
+    <tr><td><code>task</code></td><td>A title; an ID if the task has one</td><td><code>R02</code>, Sliding Number Puzzle</td><td>IDs become package names.</td></tr>
+    <tr><td><code>references</code></td><td>Images or videos of the scene; one marks the initial state</td><td>One image of the initial board and goal display</td><td>Add detail views for parts that matter.</td></tr>
+    <tr><td><code>scene</code></td><td>Objects with sizes and positions; how they move</td><td>Board, tiles and slots with dimensions; tiles slide in guided slots</td><td>State numbers and units; the agent builds what you write.</td></tr>
+    <tr><td><code>robots</code></td><td>Preset, active arms and placement</td><td>One dual-arm ARX X5 at the standard bases</td><td>One or two robots: <code>arx_x5</code> or <code>r1pro</code>.</td></tr>
+    <tr><td><code>evaluation.goal</code></td><td>The end state, in one sentence</td><td>All fifteen tiles settled in their cells</td><td>Write it so a critic can check it.</td></tr>
+    <tr><td><code>evaluation.rules</code></td><td>What is allowed, what ends an episode</td><td>Any arm may push; ends on restoration, budget or stop</td><td>Say what does not end the episode, too.</td></tr>
+    <tr><td><code>evaluation.scoring</code></td><td>How the 0–100 score is computed</td><td>100 × K / 15 over settled tiles</td><td>Partial credit makes results comparable.</td></tr>
+    <tr><td><code>evaluation.episode</code></td><td>Budgets and control rates</td><td>2,500 actions, 100 s simulated, 25 Hz control</td><td>Omitted limits stay unlimited.</td></tr>
+    <tr><td><code>evaluation.policy_inputs</code></td><td>The instruction the evaluated model reads</td><td>Slide the numbered tiles within the board to match the rear goal display: …</td><td>Besides each robot's cameras and measured state, only this text and the selected references reach the model.</td></tr>
+    <tr><td><code>attachments</code></td><td>Other files the agent may read</td><td>—</td><td>Each needs a description.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="field-reference">Field Reference</h2>
+<p>From the validation in <code>tasks/task_input.py</code>. Unknown fields are rejected; defaults are filled in by Studio and shown by validation.</p>
+<table>
+  <thead><tr><th>Field</th><th>Required</th><th>Type</th><th>Meaning</th><th>Used by</th></tr></thead>
+  <tbody>
+    <tr><td><code>task.title</code></td><td>Yes</td><td>text</td><td>Task name</td><td>Studio, authoring agent</td></tr>
+    <tr><td><code>task.id</code></td><td>No (assigned)</td><td>identifier</td><td>Task identity and package name</td><td>Studio, packages</td></tr>
+    <tr><td><code>references[]</code></td><td>Yes, one or more</td><td>list</td><td>Scene media; one is the initial state</td><td>Authoring agent, critics</td></tr>
+    <tr><td><code>references[].file</code></td><td>Yes</td><td>path</td><td>Image or video in the ZIP</td><td>Authoring agent, critics</td></tr>
+    <tr><td><code>references[].id</code></td><td>With several references</td><td>identifier</td><td>Reference name; <code>initial</code> by default</td><td>Studio, <code>vlm_context</code></td></tr>
+    <tr><td><code>references[].role</code></td><td>No</td><td><code>initial</code> · <code>detail</code> · <code>goal</code> · <code>demonstration</code></td><td>What the reference shows</td><td>Authoring agent, critics</td></tr>
+    <tr><td><code>references[].frame_time_s</code></td><td>For an initial video</td><td>seconds</td><td>Frame that shows the initial state</td><td>Authoring agent</td></tr>
+    <tr><td><code>references[].description</code></td><td>No</td><td>text</td><td>What to look at</td><td>Authoring agent, critics</td></tr>
+    <tr><td><code>scene.description</code></td><td>Yes</td><td>text</td><td>Objects, sizes and placement</td><td>Authoring agent, appearance critic</td></tr>
+    <tr><td><code>scene.interactions[]</code></td><td>No</td><td>list of id, description</td><td>Mechanisms and physical behavior</td><td>Authoring agent, task-quality critic</td></tr>
+    <tr><td><code>robots[]</code></td><td>Yes, one or two</td><td>list</td><td>Robot roster</td><td>Platform, authoring agent</td></tr>
+    <tr><td><code>robots[].preset</code></td><td>Yes</td><td><code>arx_x5</code> · <code>r1pro</code></td><td>Robot model</td><td>Platform</td></tr>
+    <tr><td><code>robots[].id</code></td><td>No</td><td>identifier</td><td><code>robot0</code>, <code>robot1</code> by default</td><td>Platform, scoring</td></tr>
+    <tr><td><code>robots[].active_arms</code></td><td>No</td><td><code>left</code> · <code>right</code> · <code>both</code></td><td>Arms the policy controls; <code>both</code> by default</td><td>Platform, evaluated model</td></tr>
+    <tr><td><code>robots[].setup</code></td><td>No</td><td>text</td><td>Placement, initial joints, cameras</td><td>Authoring agent</td></tr>
+    <tr><td><code>evaluation.goal</code></td><td>Yes</td><td>text</td><td>Success condition</td><td>Authoring agent, critics</td></tr>
+    <tr><td><code>evaluation.rules</code></td><td>No</td><td>text</td><td>Allowed actions and termination</td><td>Authoring agent, task-quality critic</td></tr>
+    <tr><td><code>evaluation.scoring.description</code></td><td>No</td><td>text</td><td>Rubric for the 0–100 score; 100 on success otherwise</td><td>Authoring agent, task-quality critic</td></tr>
+    <tr><td><code>evaluation.episode.max_action_steps</code></td><td>Yes</td><td>integer</td><td>Executed control actions per episode</td><td>Platform budget</td></tr>
+    <tr><td><code>evaluation.episode.max_simulation_seconds</code></td><td>No</td><td>seconds</td><td>Simulated time limit</td><td>Platform budget</td></tr>
+    <tr><td><code>evaluation.episode.episode_wall_time_s</code></td><td>No</td><td>seconds</td><td>Wall-clock limit, model waits included</td><td>Platform budget</td></tr>
+    <tr><td><code>evaluation.episode.max_decision_cycles</code></td><td>No</td><td>integer</td><td>Model decisions per episode</td><td>Platform budget</td></tr>
+    <tr><td><code>evaluation.episode.control_frequency_hz</code></td><td>No</td><td>Hz</td><td>25 for ARX, 30 for R1 Pro by default</td><td>Platform</td></tr>
+    <tr><td><code>evaluation.episode.physics_frequency_hz</code></td><td>No</td><td>Hz</td><td>250 for ARX, 120 for R1 Pro; a multiple of control</td><td>Platform</td></tr>
+    <tr><td><code>evaluation.episode.vlm.max_calls</code></td><td>No</td><td>integer</td><td>Model calls per episode</td><td>Platform budget</td></tr>
+    <tr><td><code>evaluation.policy_inputs.instruction</code></td><td>Yes</td><td>text</td><td>Instruction shown to the evaluated model</td><td>Evaluated model</td></tr>
+    <tr><td><code>evaluation.policy_inputs.vlm_context.goal_reference_ids</code></td><td>No</td><td>reference ids</td><td>Goal images shown to the model</td><td>Evaluated model</td></tr>
+    <tr><td><code>evaluation.policy_inputs.vlm_context.demonstration_reference_ids</code></td><td>No</td><td>reference ids</td><td>Demonstrations shown to the model</td><td>Evaluated model</td></tr>
+    <tr><td><code>attachments[].file</code>, <code>.description</code></td><td>Both, if present</td><td>path, text</td><td>Supporting files</td><td>Authoring agent</td></tr>
+  </tbody>
+</table>
+
+<h2 id="validation">Validation</h2>
+<p>Validate a specification before building; nothing is built and no model is called.</p>
+<div class="cmd">
+<pre><code>embodied-studio task request validate --source examples/r02</code></pre>
+<p>Checks a task specification and shows the values Studio fills in. Nothing is built and no model is called.</p>
+<dl>
+  <dt><code>--source</code></dt><dd>Task Input ZIP or directory.</dd>
+</dl>
+</div>
+<p>The result lists the files with their SHA-256 and the resolved values, including those Studio filled in:</p>
+<pre><code>{
+  "task": {"id": "R02", "title": "Sliding Number Puzzle"},
+  "status": "input_validated",
+  "resolved_defaults": {
+    "max_action_steps": 2500, "max_simulation_seconds": 100, "max_decision_cycles": 2500,
+    "episode_wall_time_s": 86400, "vlm": {"max_calls": null},
+    "control_frequency_hz": 25, "physics_frequency_hz": 250, "physics_steps_per_action": 10,
+    "robot_roster": [{"preset": "arx_x5", "id": "robot0", "active_arms": "both", …}],
+    "scoring_source": "provided_requires_review", …
+  }, …
+}</code></pre>
+
+<nav class="next" aria-label="Next">
+  <a href="index.html"><small>Previous</small>Workflow</a>
+  <a class="forward" href="build.html"><small>Next</small>Step 1 · Build</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

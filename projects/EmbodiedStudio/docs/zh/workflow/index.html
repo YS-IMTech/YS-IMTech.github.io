@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作流程 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/index.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/index.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/index.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/index.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html" aria-current="page">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程</p>
+<h1>工作流程</h1>
+<p class="lead">从一份简短的任务规格到完成 MLLM 策略评测，共有六个步骤。每一步都对应 Studio 中的一个阶段和一组 CLI 命令，两者写入相同的项目记录。</p>
+
+<h2 id="six-steps">六个步骤与 GUI 阶段</h2>
+<table>
+  <thead><tr><th>步骤</th><th>Studio 阶段</th><th>你要做的</th><th>保存的内容</th></tr></thead>
+  <tbody>
+    <tr><td><a href="specify.html">0 · 编写任务</a></td><td>任务输入（Task input）</td><td>编写 <code>task.yaml</code> 并添加参考图</td><td>通过校验的任务输入</td></tr>
+    <tr><td><a href="build.html">1 · 构建</a></td><td>01 构建 / 编辑（Build / Edit）</td><td>选择构建 Agent 并开始构建</td><td>场景候选、构建证据、评审报告</td></tr>
+    <tr><td><a href="review.html">2 · 审阅与保存</a></td><td>02 审阅 / 定版（Review / Save）</td><td>阅读规格与评分，然后保存</td><td>一个任务版本，以及它的 Runtime 包和 Full 包</td></tr>
+    <tr><td><a href="edit.html">3 · 编辑</a></td><td>01 构建 / 编辑</td><td>描述对某个已保存版本的修改</td><td>一个新版本；之前的版本保持不变</td></tr>
+    <tr><td><a href="evaluate.html">4 · 评测</a></td><td>03 策略评测（Evaluate）</td><td>选择任务、策略配置和模型</td><td>一次评测运行</td></tr>
+    <tr><td><a href="results.html">5 · 结果</a></td><td>04 评测结果（Results）</td><td>查看得分和回放，检查调用与用量</td><td>结果包</td></tr>
+  </tbody>
+</table>
+
+<h2 id="the-example">示例：R02</h2>
+<p>每一页都围绕同一个任务展开：RoboCha-40 中的 <strong>R02 · 数字华容道</strong>。两条 ARX X5 机械臂在 4×4 棋盘上推动数字块，直到棋盘与目标显示屏一致。它的规格是一个 <code>task.yaml</code> 和一张参考图；得分为 100 × K / 15，其中 K 是稳定停在目标格中的数字块数量。</p>
+<figure>
+  <img src="../../assets/img/pipeline/critics.webp" width="960" height="600"
+       alt="R02：4×4 数字块棋盘、目标显示屏和两条 ARX X5 机械臂，图中标注了评分函数和机构。">
+  <figcaption>R02：棋盘、目标显示屏和两条机械臂。</figcaption>
+</figure>
+
+<h2 id="projects-and-versions">项目与版本</h2>
+<p>一个项目包含一个任务。每次保存都会生成一个固定版本；评测总会记下它所运行的确切版本。编辑已保存的版本会开启一个新草稿，因此早期版本的结果仍可相互比较。</p>
+
+<nav class="next" aria-label="翻页">
+  <a href="../installation.html"><small>上一页</small>安装</a>
+  <a class="forward" href="specify.html"><small>下一页</small>第 0 步 · 编写任务</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outputs — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../reference/outputs.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/reference/outputs.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../reference/outputs.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/reference/outputs.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html" aria-current="page">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Reference</p>
+<h1>Outputs</h1>
+<p class="lead">Where evaluations, builds and Studio keep their files, and what each record, recording and token count means.</p>
+
+<h2 id="results-directory">Results Directory</h2>
+<p>Each evaluation writes one new run directory below the results root. <code>--results-root</code> of <code>eval run</code> or <code>eval submit</code>, or the results directory entered for one Studio evaluation or RoboCha-40 batch, comes first; then, for Studio jobs, the Environment setting <strong>Results directory · optional</strong>; then the profile's <code>results_root</code>. Without any of them, it is <code>results/</code> in the directory where you started the command or Studio.</p>
+<pre><code>results/
+├── robocha-40/&lt;task_name&gt;/&lt;environment&gt;/&lt;seed&gt;/&lt;run-id&gt;/
+│   ├── experiment.json            configuration, plan, status, task identity
+│   ├── _result.json               score and per-episode details
+│   ├── evaluation-summary.json    shareable report of the run
+│   ├── policy.json                model settings used
+│   ├── execution-budget.json      limits in force
+│   ├── simulator.log
+│   ├── simulator-failure.txt      traceback, after a simulator failure
+│   ├── task/                      copy of the evaluated task
+│   ├── assets/                    run-local view of its shared assets
+│   ├── policy/                    model requests, decisions, usage and receipt.json
+│   ├── _actions/                  execution trace, one JSONL per episode
+│   ├── _terminal/                 confirmed episode outcomes
+│   ├── _live/                     latest camera frames, for the live view
+│   ├── _scene3d/                  scene snapshots, for the 3D view
+│   ├── _stream/                   videos while they record
+│   ├── episode_0000000_cam_head_success.mp4   one video per camera, ending _success or _fail
+│   └── partial-recordings/        fragments kept after a cancel or crash
+├── batches/&lt;batch-id&gt;/             eval run --tasks: batch.json, one JSON per task
+└── .task-locks/                    eval run --tasks: one lock per task, model and effort</code></pre>
+<p>The <code>robocha-40</code> segment is the same for every task, your own included; <code>&lt;task_name&gt;</code> comes from the manifest (R02: <code>sliding_number_puzzle</code>). <code>eval run</code> names a run by UTC time and a random suffix, such as <code>20261201T200640Z-473a3ce8b540</code>, and each task of <code>eval run --tasks</code> <code>&lt;batch-id&gt;-&lt;ID&gt;</code>; Studio uses the job ID, also for each task of a RoboCha-40 batch. An existing run directory is never reused.</p>
+<h3 id="studio-state">Studio State</h3>
+<p>Studio keeps projects and jobs in its state directory (<code>--state</code>, default <code>runtime/studio</code>); evaluation runs stay in the results root.</p>
+<pre><code>runtime/studio/
+├── studio.sqlite3                 projects, jobs and their events
+├── environment.json               saved Environment settings
+├── environment-check.json         last Check setup
+├── projects/&lt;project-id&gt;/
+│   ├── scene/                     authoring workspace
+│   ├── reviews/&lt;review-id&gt;/       prepared reviews and their evidence
+│   ├── tasks/&lt;id&gt;/&lt;version&gt;/      saved versions
+│   ├── bundles/                   Full and Runtime ZIPs of saved versions
+│   └── token-accounting.sqlite3   build usage ledger
+├── jobs/&lt;job-id&gt;/                 request, logs and reports of one job
+└── service-logs/                  web.log, worker.log, vlm.log of studio start</code></pre>
+<table>
+  <thead><tr><th>In <code>jobs/&lt;job-id&gt;/</code></th><th>Job</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>authoring.json</code>, <code>result.json</code></td><td>Build</td><td>Request and outcome</td></tr>
+    <tr><td><code>token-accounting.json</code></td><td>Build</td><td>Usage report of the build</td></tr>
+    <tr><td><code>evaluation.json</code>, <code>policy.json</code></td><td>Evaluation</td><td>Resolved config and model settings</td></tr>
+    <tr><td><code>result-directories.json</code>, <code>worker.log</code></td><td>Evaluation</td><td>Its run directory; the evaluator's output</td></tr>
+    <tr><td><code>result-summary.json</code></td><td>Evaluation</td><td>The report, once the job has ended</td></tr>
+    <tr><td><code>evaluation-&lt;job-id&gt;.zip</code></td><td>Evaluation</td><td>The result bundle</td></tr>
+  </tbody>
+</table>
+<div class="cmd">
+<pre><code>embodied-studio results artifacts --profiles deploy/profiles.json &lt;job-id&gt;</code></pre>
+<p>Lists the output files of a build or evaluation job; for an evaluation, <code>_result.json</code>, the videos and the action traces.</p>
+<dl>
+  <dt><code>&lt;job-id&gt;</code></dt><dd>From <code>results list &lt;project-id&gt;</code>.</dd>
+</dl>
+</div>
+
+<h2 id="records">Records</h2>
+<table>
+  <thead><tr><th>Record</th><th>Written</th><th>Holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>experiment.json</code></td><td>Before and after the run</td><td><code>config</code>, <code>plan</code>, <code>status</code>, <code>task_identity</code>, <code>result</code> or <code>error</code></td></tr>
+    <tr><td><code>_result.json</code></td><td>After every episode</td><td><code>score</code> (0–100), <code>success_rate</code>, <code>eval_time</code> (episodes), <code>details</code></td></tr>
+    <tr><td><code>evaluation-summary.json</code></td><td>When the run ends</td><td><code>summary</code>, <code>episodes</code>, <code>calls</code>, <code>warnings</code>, <code>definitions</code></td></tr>
+    <tr><td><code>_actions/layout_&lt;n&gt;_&lt;id&gt;.jsonl</code></td><td>After every action</td><td>Requested action, controller sequence, robot state and score</td></tr>
+    <tr><td><code>_terminal/episode-&lt;n&gt;.json</code></td><td>When an episode ends</td><td>The outcome, kept even if videos fail later</td></tr>
+  </tbody>
+</table>
+<p><code>status</code> in <code>experiment.json</code> is <code>running</code>, <code>completed</code>, <code>failed</code>, <code>interrupted</code> or <code>cancelled</code>. Each entry of <code>details</code> in <code>_result.json</code>:</p>
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>layout_id</code></td><td>Fixed layout of the episode.</td></tr>
+    <tr><td><code>success</code>, <code>score</code></td><td>Task completed; score as a fraction from 0 to 1.</td></tr>
+    <tr><td><code>executed_actions</code></td><td>Control actions executed.</td></tr>
+    <tr><td><code>termination_reason</code></td><td><code>success</code>, <code>action_budget</code>, <code>simulation_time_budget</code>, <code>decision_cycle_budget</code>, <code>model_call_budget</code>, <code>policy_budget</code>, <code>wall_guard</code>, <code>give_up</code>, <code>policy_error</code>, <code>task_or_policy_stop</code>, or the task's own reason.</td></tr>
+    <tr><td><code>episode_guard</code></td><td>Wall time and decision cycles used, with their limits.</td></tr>
+    <tr><td><code>recordings</code>, <code>execution_trace</code></td><td>Their files with sizes and counts.</td></tr>
+    <tr><td><code>task_metrics</code></td><td>What the task's <code>episode_metrics</code> returned.</td></tr>
+  </tbody>
+</table>
+<p>The summary counts each of these separately; <code>null</code> means not recorded, never zero:</p>
+<table>
+  <thead><tr><th>Metric</th><th>Counts</th></tr></thead>
+  <tbody>
+    <tr><td><code>actions</code></td><td>Executed control intervals; not decisions or physics steps.</td></tr>
+    <tr><td><code>physical_steps</code></td><td>Native physics steps of those actions.</td></tr>
+    <tr><td><code>decision_cycles</code></td><td>Observation and decision rounds of the model.</td></tr>
+    <tr><td><code>model_calls</code></td><td>Model request attempts, retries included.</td></tr>
+    <tr><td><code>policy_calls</code></td><td>Calls charged to the budget; HTTP 429 rejections are not.</td></tr>
+    <tr><td><code>score</code></td><td>Mean over episodes with a confirmed outcome, 0–100.</td></tr>
+  </tbody>
+</table>
+<p>In Studio, <strong>Download result bundle</strong> packs a stopped run into one ZIP: <code>report.html</code> (an offline report), <code>README.md</code> (what each file holds), <code>summary.json</code>, <code>episodes.csv</code>, <code>decisions.jsonl</code>, <code>configuration.json</code>, <code>execution-budgets.json</code>, <code>diagnostics.json</code>, <code>manifest.json</code> with every file's size, and per episode <code>videos/&lt;camera&gt;.mp4</code>, <code>actions.jsonl</code>, <code>scoring.json</code> and <code>terminal.json</code>. Recognizable credentials and host paths are removed; the task itself is not included.</p>
+
+<h2 id="recordings">Recordings</h2>
+<p>Every configured camera is recorded in every episode, as an H.264 MP4 written by <code>ffmpeg</code>.</p>
+<table>
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>File</td><td><code>episode_&lt;n&gt;_&lt;camera&gt;_&lt;success|fail&gt;.mp4</code> in the run directory</td></tr>
+    <tr><td>Frame rate</td><td>The task's control frequency, 25 fps for R02</td></tr>
+    <tr><td>Timing</td><td>One frame per control interval; model waits add no frames</td></tr>
+    <tr><td>Record</td><td>Camera, frames, size and frame rate in <code>_result.json</code></td></tr>
+    <tr><td>R02 cameras</td><td><code>cam_head</code>, <code>cam_left_wrist</code>, <code>cam_right_wrist</code></td></tr>
+  </tbody>
+</table>
+<p>A saved task must record every configured camera; a failed encoder fails the run. After a cancel or a crash, readable fragments move to <code>partial-recordings/</code> and are marked <code>"partial": true</code>; they may cover only part of the episode. <code>_live/</code> and <code>_scene3d/</code> hold the latest camera images and 3D scene for Studio's live view; they are not recordings.</p>
+
+<h2 id="token-accounting">Token Accounting</h2>
+<p>Studio records the usage that providers report for every model request: the evaluated model's during an evaluation, the authoring agent's and critics' during a build. Usage is a record, never a budget.</p>
+<table>
+  <thead><tr><th>Counter</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>input</code>, <code>output</code>, <code>total</code></td><td>As reported; <code>total</code> defaults to input plus output.</td></tr>
+    <tr><td><code>cached_input</code>, <code>cache_write_input</code></td><td>Input read from and written to the provider's cache.</td></tr>
+    <tr><td><code>reasoning_output</code></td><td>Output spent on reasoning.</td></tr>
+  </tbody>
+</table>
+<p class="note">Cache and reasoning tokens are already part of <code>input</code> and <code>output</code>; never add them to <code>total</code>.</p>
+<table>
+  <thead><tr><th><code>status</code></th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>complete</code></td><td>Every request reported its usage.</td></tr>
+    <tr><td><code>partial</code></td><td>Some did not; totals are a lower bound.</td></tr>
+    <tr><td><code>unavailable</code></td><td>No usage was recorded.</td></tr>
+  </tbody>
+</table>
+<p><code>unknown_requests</code> counts requests without usage, failed ones included. For an evaluation, each call in <code>decisions.jsonl</code> carries its tokens, and the summary adds them per episode and per run. For a build, the project's ledger <code>token-accounting.sqlite3</code> keeps every request, and <strong>Build usage</strong> (<a href="../workflow/review.html#critic-reports">Review &amp; Save</a>) reports it:</p>
+<table>
+  <thead><tr><th>Line</th><th>Report key</th><th>Covers</th></tr></thead>
+  <tbody>
+    <tr><td>Build lifetime</td><td><code>total</code></td><td>All builds of the project, failed and unselected attempts included</td></tr>
+    <tr><td>Stage A</td><td><code>stage_a</code></td><td>The build before the task-quality review</td></tr>
+    <tr><td>Stage B cumulative</td><td><code>stage_b</code></td><td>The task-quality review and its repairs</td></tr>
+    <tr><td>Platform evidence supplements</td><td><code>evidence_delivery</code></td><td>Evidence Studio supplied to the critic, part of Stage B</td></tr>
+    <tr><td>Initial critics · all cycles</td><td><code>first_critic</code></td><td>The first task-quality critic of each review cycle</td></tr>
+  </tbody>
+</table>
+<p>The same report for one build is saved as <code>jobs/&lt;job-id&gt;/token-accounting.json</code>. R02's build used 30.5 million tokens (<a href="../workflow/build.html#running-a-build">Build</a>).</p>
+
+<nav class="next" aria-label="Next">
+  <a href="packages.html"><small>Previous</small>Task Packages</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

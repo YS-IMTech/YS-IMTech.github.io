@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 步 · 审阅与保存 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/review.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/review.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/review.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/review.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html" aria-current="page">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 2 步</p>
+<h1>审阅与保存</h1>
+<p class="lead">阅读构建 Agent 构建的任务及其评分方式，查看评审发现的问题，然后保存一个可用于评测和分享的版本。</p>
+
+<figure>
+  <img src="../../assets/img/workflow/review-summary.webp" width="1620" height="540" data-full="../../assets/img/workflow/review-full.webp"
+       alt="任务质量审阅完成：已通过 5 项——加载、控制、相机与重置；Policy 输入是否符合权限；预算、共享计步频率与终止；评分执行与重置；任务包来源与运行依赖。">
+  <figcaption>构建完成后的 R02：五组检查全部通过。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>打开 <strong>02 审阅 / 定版</strong>（Review / Save）。摘要列出已通过的检查组，以及评审保留的警告。</li>
+  <li>阅读<strong>任务规格与评分</strong>（Task specification &amp; scoring）；展开<strong>评分细则</strong>（Scoring details）查看其中的阈值。</li>
+  <li>展开<strong>查看审阅证据</strong>（Inspect review evidence）阅读评审报告，展开<strong>构建用量</strong>（Build usage）查看 token 用量。</li>
+  <li>勾选<strong>我已核对任务规格和评分。</strong>（I reviewed the specification and scoring.），然后点击<strong>保存任务版本</strong>（Save task version）。</li>
+  <li>下载 <strong>Full</strong> 或 <strong>Runtime ZIP</strong>，或点击<strong>配置评测</strong>（Set up evaluation）。</li>
+</ol>
+
+<h2 id="task-specification-and-scoring">任务规格与评分</h2>
+<p>第一段是被评测的 MLLM 策略读到的指令。<strong>评分</strong>（Scoring）是任务在每一步计算的基于评分细则的得分，范围为 0 到 100。<strong>评分细则</strong>列出 Agent 为让评分规则可以度量而选定的阈值；请确认它们符合你的本意。</p>
+<figure>
+  <img src="../../assets/img/workflow/review-spec.webp" width="1620" height="506" data-full="../../assets/img/workflow/review-full.webp"
+       alt="R02 的任务规格与评分：策略指令；评分：当前得分等于 100 × K / 15；以及评分细则（4）。">
+  <figcaption>策略读到的指令，以及基于评分细则的得分。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>R02</th><th>实际构建</th></tr></thead>
+  <tbody>
+    <tr><td>指令</td><td>Slide the numbered tiles within the board to match the rear goal display: 1-15 in row-major order, with the blank in the lower-right corner. Push a tile adjacent to the blank, or a straight contiguous chain with the blank at its end, one cell toward the blank. Finish with all fifteen tiles correctly positioned and settled.</td></tr>
+    <tr><td>得分</td><td>100 × K / 15。数字块一旦移位，立即失去它的得分；不保留历史最佳得分。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="critic-reports">评审报告</h2>
+<figure>
+  <img src="../../assets/img/workflow/review-evidence.webp" width="1492" height="932" data-full="../../assets/img/workflow/review-evidence-full.webp"
+       alt="查看审阅证据：基础运行与接口已对绑定的版本通过；任务能力与质量：0 个未解决问题；平台资料交付与基础缺陷。">
+  <figcaption>R02 的审阅证据：经过 67 次证据补充、没有返修，不存在未解决的问题。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p><strong>基础运行与接口</strong>（Basic runtime and interfaces）由 Studio 自己在原生仿真器上、针对图中所示的确切版本进行检查。这些检查不要求策略能完成任务。</p>
+<table>
+  <thead><tr><th>检查</th><th>通过的内容</th></tr></thead>
+  <tbody>
+    <tr><td>加载、控制、相机与重置（Loading, controls, cameras and reset）</td><td>任务能够加载，声明的每个机器人部件都能运动，相机能输出图像，场景能够重置。</td></tr>
+    <tr><td>Policy 输入是否符合权限（Permitted policy inputs）</td><td>策略只接收指令、选定的参考和机器人的观察。</td></tr>
+    <tr><td>预算、共享计步频率与终止（Budgets, shared cadence and termination）</td><td>声明的限制、共享的控制频率以及 episode 的结束方式都得到遵守。</td></tr>
+    <tr><td>评分执行与重置（Scoring execution and reset）</td><td>成功、失败和违规检查都能运行，得分随场景一起重置。</td></tr>
+    <tr><td>任务包来源与运行依赖（Package sources and runtime dependencies）</td><td>可编辑的源文件、平台依赖和包文件都绑定到此版本。</td></tr>
+  </tbody>
+</table>
+<p><strong>任务能力与质量</strong>（Task capability and quality）收录任务质量审阅的发现，<strong>平台资料交付与基础缺陷</strong>（Platform delivery and basic defects）收录 Studio 未能交付的证据和基础缺陷。评审无法定论的问题会作为警告保留显示；是否保存仍由你决定。每份报告只适用于它所标明的版本。</p>
+<p><strong>构建用量</strong>汇总本项目所有构建和修改的 token，包括失败的尝试和未被选中的尝试。项目运行过构建后才会显示。</p>
+<figure>
+  <img src="../../assets/img/workflow/review-usage.webp" width="1620" height="506" data-full="../../assets/img/workflow/review-usage-full.webp"
+       alt="构建用量：构建历史累计输入 29,958,894、输出 278,437，合计 30,480,675 个 token。">
+  <figcaption>R02 的构建使用了 3050 万个 token。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+
+<h2 id="saving-a-version">保存版本</h2>
+<figure>
+  <img src="../../assets/img/workflow/review-saved.webp" width="1260" height="788" data-full="../../assets/img/workflow/review-full.webp"
+       alt="当前任务 R02 0.1.0 已保存：配置评测、下载 Full ZIP、下载 Runtime ZIP 和基于此版本继续编辑。">
+  <figcaption>R02 0.1.0 已保存。已保存版本永远不会改变；编辑会成为一个新版本。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p>保存会以任务 ID 和版本号把审阅过的版本保留在项目中，不会发布任何内容。<strong>历史版本</strong>（Version history）列出项目的已保存版本；<strong>基于此版本继续编辑</strong>（Edit from this version）会开始下一个版本（<a href="edit.html">第 3 步</a>）。</p>
+
+<h2 id="task-packages">任务包</h2>
+<table>
+  <thead><tr><th>包</th><th>内容</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td>Runtime ZIP</td><td><code>task/</code>（清单、任务代码、配置、场景、评分及其测试）和 <code>assets/</code>（任务用到的机器人文件）</td><td>在任意 Studio 主机上评测该任务</td></tr>
+    <tr><td>Full ZIP</td><td>Runtime 的全部内容，加上 <code>editable/project/</code>，即 Agent 的构建脚本和数据</td><td>导入、编辑并保存新版本</td></tr>
+  </tbody>
+</table>
+<p>R02 的 Runtime ZIP 为 13.1 MB，Full ZIP 为 14.9 MB。从 Studio 下载的包自带机器人文件；RoboCha-40 的包则从集合的共享资源中获取。格式见<a href="../reference/packages.html">任务包</a>。</p>
+
+<h2 id="export">导出</h2>
+<p>版本保存后会出现<strong>下载 Full ZIP</strong>（Download Full ZIP）和<strong>下载 Runtime ZIP</strong>（Download Runtime ZIP）。在另一台主机上，可以用<strong>导入 Full ZIP</strong>（Import Full ZIP）打开 Full ZIP，或用<strong>选择本地 Runtime ZIP</strong>（Choose local Runtime ZIP）评测 Runtime ZIP。</p>
+
+<h2 id="cli">CLI</h2>
+<p>审阅 ID 和摘要来自 <code>task state</code>（<a href="build.html#cli">第 1 步</a>）。</p>
+<div class="cmd">
+<pre><code>embodied-studio task review --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt;</code></pre>
+<p>输出某个已准备审阅的确切规则、来源和检查。</p>
+<dl>
+  <dt><code>--review</code></dt><dd>要读取的审阅，来自 <code>task state</code>。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task save --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt; --digest &lt;digest&gt; --confirm-rules</code></pre>
+<p>把审阅过的任务保存为项目的一个版本。</p>
+<dl>
+  <dt><code>--digest</code></dt><dd>你所阅读的审阅的摘要；如果审阅已改变，保存会失败。</dd>
+  <dt><code>--confirm-rules</code></dt><dd>表明你已核对规格和评分。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task export --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt;</code></pre>
+<p>写出已保存版本的 Full 包，并输出其路径。</p>
+<dl>
+  <dt><code>--assets-root</code></dt><dd>要包含的机器人文件（默认使用部署配置中的资源）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task pack --package &lt;saved-task&gt; --profile runtime --output R02-runtime.zip</code></pre>
+<p>把已保存的任务打包为 Runtime ZIP。</p>
+<dl>
+  <dt><code>--package</code></dt><dd>已保存任务的目录。</dd>
+  <dt><code>--profile</code></dt><dd><code>runtime</code> 用于评测。<code>full</code> 用于打包 <code>task import</code> 得到的可编辑草稿；已保存的版本请用 <code>task export</code> 生成 Full 包。</dd>
+  <dt><code>--assets-root</code></dt><dd>任务声明的共享机器人文件（默认取部署设置的 <code>EMBODIED_STUDIO_ASSETS_ROOT</code>）。</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="build.html"><small>上一页</small>第 1 步 · 构建</a>
+  <a class="forward" href="edit.html"><small>下一页</small>第 3 步 · 编辑</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

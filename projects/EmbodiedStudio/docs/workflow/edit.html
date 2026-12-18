@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3 · Edit — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/edit.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/edit.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/edit.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/edit.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html" aria-current="page">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 3</p>
+<h1>Edit</h1>
+<p class="lead">Describe a change in plain language. The authoring agent edits the task, the critics review it again, and you save it as a new version; the version you started from stays as it is.</p>
+
+<figure>
+  <img src="../assets/img/workflow/edit-request.webp" width="1638" height="512"
+       alt="What would you like to change? A request to make the digits on the tiles about 10 percent larger, with Continue selected scene conversation and Apply change.">
+  <figcaption>An edit request for R02 under the scene preview.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>In <strong>02 Review / Save</strong>, select <strong>Edit from this version</strong>. To edit a downloaded task, use <strong>Import Full ZIP</strong>: it opens the task in a new project, and its receipt names the imported version and the draft, for example R02 @ 0.1.0 and R02 @ 0.1.1. Review and save the draft to evaluate it.</li>
+  <li>Studio opens <strong>01 Build / Edit</strong> with a draft of the next version, for example 0.1.1 after 0.1.0.</li>
+  <li>Under <strong>What would you like to change?</strong>, describe the change and select <strong>Apply change</strong>.</li>
+  <li>The authoring agent edits the task and the critics review it. Review and save it as in <a href="review.html">Step 2</a>.</li>
+</ol>
+
+<h2 id="versions">Versions</h2>
+<p>A saved version never changes. Starting an edit derives a draft numbered with the next patch version, and saving it adds that version to <strong>Version history</strong>. Every earlier version can still be evaluated, downloaded or edited again. An edit starts only when no run of the project is active.</p>
+
+<h2 id="edit-requests">Edit Requests</h2>
+<ul>
+  <li>Say what to change and what must stay the same: the goal, the rules, the scoring, the robots.</li>
+  <li>Make one change per request, and give numbers with units where they matter.</li>
+  <li>Name objects as <strong>Object properties</strong> lists them.</li>
+  <li><strong>Continue selected scene conversation</strong> keeps the agent's context of the build; the agent may ask before it acts (<a href="build.html#clarifications">Clarifications</a>).</li>
+</ul>
+
+<h2 id="object-properties">Object Properties</h2>
+<p><strong>Object properties</strong>, above the scene preview, lists each mesh of the latest scene build with its materials, world position and dimensions in metres. Use these names and values to say exactly what should change. You can also change a mesh's position and dimensions there and select <strong>Apply with Authoring Agent</strong>.</p>
+
+<h2 id="examples">Examples</h2>
+<p>Each example is saved as a new version, and the version it started from stays unchanged.</p>
+<table>
+  <thead><tr><th>Task</th><th>Request</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>R02</td><td>“Make the digits on the tiles about 10% larger. Keep everything else unchanged.”</td><td>R02 0.1.1 with larger digits</td></tr>
+    <tr><td>R02</td><td>“Start from a harder arrangement whose shortest solution takes more moves. Keep the goal, the board and the scoring.”</td><td>A harder initial layout with the same goal</td></tr>
+    <tr><td>D10</td><td>“Turn the turntable 1.25 times as fast.” Then, from that version, “1.5 times the original speed.”</td><td>Two new versions at 1.25× and 1.5×; the 1× task stays as it was</td></tr>
+  </tbody>
+</table>
+
+<h2 id="cli">CLI</h2>
+<p>The ID and version of each saved version are in <code>saved_versions</code> of <code>task state</code>, the current draft in <code>active_draft</code> (<a href="build.html#cli">Step 1</a>).</p>
+<div class="cmd">
+<pre><code>embodied-studio task edit --project &lt;project-id&gt; --profiles deploy/profiles.json --task-id R02 --version 0.1.0 --expected-draft null</code></pre>
+<p>Derives an editable draft of the next version from a saved version, without changing it.</p>
+<dl>
+  <dt><code>--task-id</code>, <code>--version</code></dt><dd>The saved version to start from.</dd>
+  <dt><code>--expected-draft</code></dt><dd>The ID of the current active draft (<code>active_draft.id</code> in <code>task state</code>), or <code>null</code>.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task continue --project &lt;project-id&gt; --profiles deploy/profiles.json --prompt-file change.txt --edit-scene</code></pre>
+<p>Sends the change request to the authoring agent; the critics review the result again.</p>
+<dl>
+  <dt><code>--resume</code></dt><dd>Omit it for the first change to a draft from <code>task edit</code> or an import. To continue that run later, pass the <code>result.id</code> of its job.</dd>
+  <dt><code>--prompt-file</code></dt><dd>Text file with the change request.</dd>
+  <dt><code>--edit-scene</code></dt><dd>Allows the scene itself to change, not only the task's rules and configuration.</dd>
+  <dt><code>--model</code>, <code>--effort</code></dt><dd>Another model or thinking effort for this turn. With <code>--resume</code>, the run keeps its connection and model family.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio studio project "R02 edit" --import R02-0.1.0-full.zip --profiles deploy/profiles.json</code></pre>
+<p>Imports a Full ZIP into a new project as an editable draft of the next version, as <strong>Import Full ZIP</strong> does.</p>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task import --source R02-0.1.0-full.zip --output R02-draft</code></pre>
+<p>Creates an editable draft from a Full or Runtime package.</p>
+<dl>
+  <dt><code>--source</code></dt><dd>Package to import.</dd>
+  <dt><code>--output</code></dt><dd>New directory for the draft.</dd>
+</dl>
+</div>
+<p>Save the version edited with <code>task continue</code> through <code>task save</code>, as in <a href="review.html#cli">Step 2</a>. A draft from <code>task import</code> stays outside Studio: pass its directory to <code>eval run --task-package</code> to evaluate it as it is (<a href="../reference/packages.html#runtime-and-full-profiles">Task Packages</a>). To edit a Full ZIP in Studio, import it with <code>studio project --import</code>.</p>
+
+<nav class="next" aria-label="Next">
+  <a href="review.html"><small>Previous</small>Step 2 · Review &amp; Save</a>
+  <a class="forward" href="evaluate.html"><small>Next</small>Step 4 · Evaluate</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

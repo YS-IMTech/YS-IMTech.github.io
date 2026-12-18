@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R04 Balancing a Scale — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/r04.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/r04.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/r04.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/r04.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a><ul class="nav-sub"><li><a href="../robocha-40/r01.html">R01 Cup Shuffling and Ordered Reveal</a></li><li><a href="../robocha-40/r02.html">R02 Sliding Number Puzzle</a></li><li><a href="../robocha-40/r03.html">R03 Mirror-Guided Object Retrieval</a></li><li><a href="../robocha-40/r04.html" aria-current="page">R04 Balancing a Scale</a></li><li><a href="../robocha-40/r05.html">R05 Three-View Object Selection and Placement</a></li><li><a href="../robocha-40/r06.html">R06 Tangram Silhouette Reconstruction</a></li><li><a href="../robocha-40/r07.html">R07 Three-View Block Reconstruction</a></li><li><a href="../robocha-40/r08.html">R08 4×4 Sudoku Completion</a></li><li><a href="../robocha-40/r09.html">R09 Ball Track Construction</a></li><li><a href="../robocha-40/r10.html">R10 Cube Net Reconstruction</a></li></ul></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · R · Reasoning</p>
+<h1 class="task-title"><span>R04</span> Balancing a Scale</h1>
+<div class="task-hero">
+<img src="../assets/img/robocha-40/R04.webp" width="560" height="460" alt="R04: Balancing a Scale">
+<dl class="task-facts">
+  <dt>Dimension</dt><dd><a href="reasoning.html">R · Reasoning</a></dd>
+  <dt>Difficulty</dt><dd>L2</dd>
+  <dt>Robots</dt><dd>One dual-arm ARX X5</dd>
+  <dt>Budget</dt><dd>1,500 action steps · 60 s simulated · 25 Hz control</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">Scene</h2>
+<p>A balance scale has a box of unknown mass fixed to its left pan, and its right pan is empty. Labeled 20, 40, 80, 160 and 320 g weights lie nearby.</p>
+
+<h2 id="goal">Goal</h2>
+<p>Put weights on the right pan until they balance the box, then let go and withdraw, leaving the scale level on its own.</p>
+
+<h2 id="challenge">Challenge</h2>
+<p>Inferring a hidden mass from feedback: the box&#x27;s look gives no clue, so only the scale&#x27;s tilt shows which combination is right.</p>
+
+<h2 id="instruction">Instruction</h2>
+<blockquote class="instruction" lang="en"><p>Use feedback from the scale to select weights for the right pan and balance the unknown load on the left. Finish with all selected weights released and supported only by the right pan, no added weights on the left pan, both arms withdrawn, and the scale independently settled and remaining level.</p></blockquote>
+
+<h2 id="scoring">Scoring</h2>
+<table class="score-table">
+  <thead><tr><th>Score</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td>100</td><td>The weights released on the right pan match the box&#x27;s mass, both arms are withdrawn and the scale stays level and still on its own</td></tr>
+    <tr><td>0</td><td>Any other combination of weights, including an empty right pan</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>Only the matching combination scores: it is within 10 g of the box, and every other combination is at least 20 g off.</li><li>Only the final state counts: a held weight, a weight on the left pan, an arm on the scale or a moving scale scores 0.</li><li>A scale resting tilted on its stops scores 0; 100 needs the beam within 0.57° of level and still for 0.3 s.</li></ul>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="r03.html"><small>Previous</small>R03 Mirror-Guided Object Retrieval</a>
+  <a class="forward" href="r05.html"><small>Next</small>R05 Three-View Object Selection and Placement</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C08 协作旋盖取物 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c08.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c08.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c08.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c08.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a><ul class="nav-sub"><li><a href="../robocha-40/c01.html">C01 协作托布运球</a></li><li><a href="../robocha-40/c02.html">C02 协作装杯与篮筐运送</a></li><li><a href="../robocha-40/c03.html">C03 协作床单折叠与入篮</a></li><li><a href="../robocha-40/c04.html">C04 协作折叠与搬运桌体</a></li><li><a href="../robocha-40/c05.html">C05 协作扶门与箱体搬运</a></li><li><a href="../robocha-40/c06.html">C06 协作组装玩具汉堡</a></li><li><a href="../robocha-40/c07.html">C07 协作拼接长杆</a></li><li><a href="../robocha-40/c08.html" aria-current="page">C08 协作旋盖取物</a></li><li><a href="../robocha-40/c09.html">C09 协作操控手轮定位滑块</a></li><li><a href="../robocha-40/c10.html">C10 协作操控道岔运送小车</a></li></ul></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · C · 协作</p>
+<h1 class="task-title"><span>C08</span> 协作旋盖取物</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/C08.webp" width="560" height="460" alt="C08：协作旋盖取物">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="cooperation.html">C · 协作</a></dd>
+  <dt>难度等级</dt><dd>L2</dd>
+  <dt>机器人配置</dt><dd>两台固定的双臂 ARX X5 隔桌相对：一台扶稳罐身，一台拧盖子（可以互换角色）</dd>
+  <dt>预算</dt><dd>2,000 个动作步 · 仿真 80 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>桌上有一个拧紧盖子的螺口罐，罐里装着一个 30×30×90 mm 的物体，旁边放着一个空托盘。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>一台机器人扶稳罐身，另一台拧下盖子并移开；随后任一台机器人把物体取出，放进托盘。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>盖子要用力拧才转得动，所以必须一台机器人握住罐子、另一台拧盖。罐子不能由一台机器人单独打开，物体也必须抓着取出来，不能靠倒或晃出来。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Use both robots to unscrew and remove the jar lid. During unscrewing, one robot must grasp and steady the jar body while the other grasps and turns the lid; you may exchange roles. After fully disengaging the threads, move the lid clear of the opening. Grasp and lift the object completely out of the jar, then place it entirely inside the front tray, supported by its bottom. Either robot may retrieve and place the object. Table-supported set-downs, regrasping, and reversing to retry are allowed. Do not wedge the jar into the surroundings to replace the other robot&#x27;s support. You may keep holding the object in the tray; the lid need not be replaced.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>30</td><td>一台机器人握住罐子、另一台把盖子完全拧开，并移离罐口</td></tr>
+    <tr><td>60</td><td>再把整个物体抓起，完全取出罐外</td></tr>
+    <tr><td>100</td><td>物体完全放进托盘，由托盘底部托住，罐口仍然敞开</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>两台机器人共用一个团队分数，按当前所处的阶段计分。</li><li>拧盖的转动至少 80% 要在一台夹住罐子、另一台夹住盖子时完成；轻轻碰到不算夹住。</li><li>重新盖住罐口或把物体放回罐中会降分；把物体晃出来或倒出来不算取出。</li><li>任何物品掉到地上、由一台机器人单独打开罐子、把罐子卡在周围物体上代替另一台扶罐，或不拧而把盖子从螺纹上硬拔下来，episode 立即结束。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="c07.html"><small>上一页</small>C07 协作拼接长杆</a>
+  <a class="forward" href="c09.html"><small>下一页</small>C09 协作操控手轮定位滑块</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

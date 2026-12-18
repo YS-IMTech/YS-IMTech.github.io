@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D05 持拍击球过门线 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d05.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d05.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d05.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d05.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a><ul class="nav-sub"><li><a href="../robocha-40/d01.html">D01 双臂倾板滚球迷宫</a></li><li><a href="../robocha-40/d02.html">D02 动态抓球入碗</a></li><li><a href="../robocha-40/d03.html">D03 环形传送带分拣</a></li><li><a href="../robocha-40/d04.html">D04 双臂颗粒定量倾倒</a></li><li><a href="../robocha-40/d05.html" aria-current="page">D05 持拍击球过门线</a></li><li><a href="../robocha-40/d06.html">D06 大小球分类入孔</a></li><li><a href="../robocha-40/d07.html">D07 持拍颠乒乓球</a></li><li><a href="../robocha-40/d08.html">D08 打地鼠</a></li><li><a href="../robocha-40/d09.html">D09 弹簧滑车定点停靠</a></li><li><a href="../robocha-40/d10.html">D10 转盘投球入杯</a></li></ul></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · D · 动态操作</p>
+<h1 class="task-title"><span>D05</span> 持拍击球过门线</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/D05.webp" width="560" height="460" alt="D05：持拍击球过门线">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="dynamic.html">D · 动态操作</a></dd>
+  <dt>难度等级</dt><dd>L3</dd>
+  <dt>机器人配置</dt><dd>一台双臂 ARX X5，两只夹爪各握一把球拍</dd>
+  <dt>预算</dt><dd>750 个动作步 · 仿真 30 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>远端左侧的发球器依次让四颗 4.4 cm 小球滚过平板球台，朝机器人而来：它直接设定每颗球的位置和速度，推杆不做功。发出之前，第一颗球停在发球点，其余三颗停在各自的托盘上，都保持静止。球门在远端右侧，宽 20 cm。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>用任一球拍短促击球，需要时可以多次击打，把每颗球完整送过球门线、进入接球区。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>考验的是拦截运动中的小球并改变它的方向；用拍子推着走、困住或带着球都不算。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Use the held paddles to strike each of four incoming balls fully across the goal line into the receiving area with brief paddle-face impacts. The launcher sends the balls one at a time: the first 2 s after the start, and each next one 1 s after the previous ball is resolved and removed. Either paddle may strike a moving ball repeatedly. Do not push continuously, trap or carry a ball, or touch it directly with an arm or gripper. A ball fails if it touches a paddle's edge or handle, stays in contact with a paddle for 0.12 s, touches an arm or gripper, leaves the board, or rests on the board below 1 cm/s for 0.6 s. A failed ball is not relaunched. The simulation pauses while you decide, and each action lasts 40 ms.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>每颗 +25</td><td>球经球拍正常击打后，完整越过球门线进入接球区</td></tr>
+    <tr><td>100</td><td>四颗球全部打进</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>进球一经计入就会保留；没打进的球不会重发。</li><li>用拍子推着走、困住或带着球（球拍接触持续 0.12 秒或更久），用拍沿或拍柄、夹爪、机械臂碰球，让球离开球台，或让球在球台上以低于 1 cm/s 的速度停留 0.6 秒，这颗球就结束、不得分。</li><li>第一颗球在开局 2 秒后发出，之后每颗在上一颗判定后 1 秒发出；判定完的球立即移出赛场，停放在桌下。</li><li>模型思考时仿真暂停；每个动作持续 40 ms。</li><li>本任务的碰撞从 0.1 m/s 起就会反弹（PhysX 反弹阈值，平台默认 0.5 m/s），所以慢速击球也会把球从拍面弹开，而不是托着球走。</li><li>球拍掉下桌面时 episode 结束，已进的球照样计分。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="d04.html"><small>上一页</small>D04 双臂颗粒定量倾倒</a>
+  <a class="forward" href="d06.html"><small>下一页</small>D06 大小球分类入孔</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

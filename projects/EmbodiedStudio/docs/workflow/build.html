@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 · Build — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/build.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/build.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/build.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/build.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html" aria-current="page">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 1</p>
+<h1>Build</h1>
+<p class="lead">The authoring agent turns your task specification into a simulated task, and two independent critics review it before you do.</p>
+
+<figure>
+  <img src="../assets/img/workflow/build-preview.webp" width="1624" height="856" data-full="../assets/img/workflow/build-full.webp"
+       alt="Scene preview of R02: the native render from the robot's head camera shows the tile board, the goal display and both grippers; Scene, Reference and Clay views below.">
+  <figcaption>R02's scene preview: the native render from the robot's head camera. Select the image for the whole Studio window.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Open a project and stay on <strong>01 Build / Edit</strong>. Under <strong>Task input</strong>, choose the Task Input ZIP: <code>task.yaml</code> and its reference images (<a href="specify.html">Step 0</a>).</li>
+  <li>Under <strong>Authoring Agent</strong>, choose a connection, a model and a thinking effort.</li>
+  <li>Under <strong>Independent Critics</strong>, keep both critics on, or turn one off.</li>
+  <li>Select <strong>Build task</strong>. You can close the page; the build continues on the server.</li>
+</ol>
+
+<h2 id="authoring-agent">Authoring Agent</h2>
+<p>The authoring agent writes the scene in Blender, runs it in the native simulator, writes the rules and the scoring, and repairs what its own checks find. It runs on the connection you choose, through the agent runtime of the selected model's family: Codex for GPT models, the Claude Agent SDK for Claude models.</p>
+<figure>
+  <img src="../assets/img/workflow/build-agent.webp" width="1352" height="846" data-full="../assets/img/workflow/build-agent-full.webp"
+       alt="Authoring Agent: agent runtime Codex, connection Amazon Bedrock, model GPT-6 Astra marked Verified, thinking effort high, and the Verify model button.">
+  <figcaption>The authoring agent for R02: Amazon Bedrock, GPT-6 Astra, high thinking effort. Select the image for the whole Studio window.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Connection</td><td>Your last choice in this browser, else the deployment's author connection, else the first usable one</td><td>Account that runs the authoring agent and the critics.</td></tr>
+    <tr><td>Model</td><td>GPT-6 Astra</td><td>Model that builds and repairs the task.</td></tr>
+    <tr><td>Thinking effort</td><td>high</td><td>Reasoning depth of every agent turn.</td></tr>
+  </tbody>
+</table>
+<p>Every GPT and Claude model the connection lists can be selected (<a href="../installation.html#supported-agents">Supported Agents</a>). Studio keeps your last model and thinking effort for each connection, starting from <code>configs/agent.json</code>; the build selected in Run history, also when the page opens, shows the ones it ran with. Each option shows its status: <strong>Verified</strong>, <strong>Not yet verified</strong> or <strong>No image input</strong>, which cannot be selected. <strong>Verify model</strong> sends one request with the selected model and thinking effort; a build checks a model that is not yet verified before it starts. The selection is saved with the build and reused when you continue it; a build continues with a model of the same family, and the critics run on the same runtime.</p>
+
+<h2 id="independent-critics">Independent Critics</h2>
+<p>Each critic runs in its own session, separate from the authoring agent, and reports what it finds; the agent then repairs the task. The <strong>Appearance Critic</strong> compares the scene with the specification and the reference images. The <strong>Task-Quality Critic</strong> checks behavior, rules, scoring and execution.</p>
+<figure>
+  <img src="../assets/img/workflow/build-critics.webp" width="1012" height="632" data-full="../assets/img/workflow/build-critics-full.webp"
+       alt="Independent Critics: Appearance Critic and Task-Quality Critic both on; physical validation set to Core physical verification.">
+  <figcaption>Both critics on, with Core physical verification. Select the image for the whole Studio window.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Appearance Critic</td><td>On</td><td>Compares the scene with the specification and images.</td></tr>
+    <tr><td>Task-Quality Critic</td><td>On</td><td>Checks task behavior, scoring and execution.</td></tr>
+    <tr><td>Physical validation</td><td>Basic review</td><td>Proof of physical behavior: none new, core mechanisms, or listed checks.</td></tr>
+    <tr><td>Maximum validation rounds</td><td>1</td><td>Evidence-collection rounds within the review time.</td></tr>
+    <tr><td>Maximum repair rounds</td><td>3</td><td>Repairs after the task first qualifies.</td></tr>
+    <tr><td>Review time budget</td><td>7,200 s</td><td>Review and repair time, excluding waits for you.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Basic review</strong> judges the evidence the build already has. <strong>Core physical verification</strong> also requires proof that the main mechanisms work, and the build is delivered only once that proof exists. For R02, the build had to show in the simulator a single tile and a row of tiles pushed along the slots, every tile supported by the deck, and the pushed tiles staying put after the gripper withdrew.</p>
+
+<h2 id="build-limits">Build Limits</h2>
+<p>Open <strong>Build limits &amp; self-review</strong>, or <strong>Appearance refinement</strong> and check <strong>Customize for this build</strong>, to change these for one build. A running build keeps the settings it started with.</p>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Extra author self-review</td><td>Off</td><td>One more self-check by the authoring agent.</td></tr>
+    <tr><td>Total build time</td><td>No limit</td><td>Caps building, checks and repairs together.</td></tr>
+    <tr><td>Appearance refinement · Extra rounds</td><td>3</td><td>Visual polish after the requirements are met.</td></tr>
+    <tr><td>Appearance refinement · Allow early finish</td><td>On</td><td>Lets the agent end refinement before all rounds.</td></tr>
+    <tr><td>Appearance refinement · Total budget</td><td>600 s</td><td>Time for all refinement rounds.</td></tr>
+  </tbody>
+</table>
+<p>The deployment also bounds single steps; set them with <code>environment configure</code>:</p>
+<table>
+  <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--timeout</code></td><td>600 s</td><td>One authoring-agent or critic turn, excluding tool time.</td></tr>
+    <tr><td><code>--build-timeout</code></td><td>180 s</td><td>One Blender scene build.</td></tr>
+    <tr><td><code>--native-timeout</code></td><td>1,800 s</td><td>One native simulator check.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="running-a-build">Running a Build</h2>
+<figure>
+  <img src="../assets/img/workflow/build-input.webp" width="1618" height="634" data-full="../assets/img/workflow/build-input-full.webp"
+       alt="Task input: Import a task specification, Task Input ZIP R02.zip selected, Use a server directory, and Build task.">
+  <figcaption>R02.zip chosen as the Task Input ZIP; Build task starts the build. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p>While the build runs, the run toolbar shows its state and <strong>Cancel run</strong>; <strong>Run history</strong> in the sidebar lists the build with its model. The agent works in turns: it builds the scene, checks it natively, and continues until the task is ready for review. The critics then review it, and the agent repairs what they report.</p>
+<p class="note">R02 (this example) took <strong>75 minutes</strong> and <strong>30.5 million tokens</strong> with GPT-6 Astra on Amazon Bedrock, two thirds of them cached input. With Core physical verification, the task-quality review took 54 of those minutes.</p>
+
+<h2 id="scene-preview">Scene Preview</h2>
+<p><strong>Scene</strong> shows the latest native render, <strong>Reference</strong> your reference images, <strong>Clay</strong> the geometry without materials, and <strong>3D</strong> an interactive view you can rotate. <strong>Other views &amp; earlier previews</strong> keeps every earlier render of this build.</p>
+
+<h2 id="build-evidence">Build Evidence</h2>
+<p><strong>Build evidence</strong> collects what the build produced: native checks, rule checks, critic reports and the scene candidates the critics reviewed. <strong>Run events &amp; logs</strong> shows the agent's turns and tool calls as they happen.</p>
+
+<h2 id="clarifications">Clarifications</h2>
+<p>If the specification leaves a choice open, the agent asks. The question appears above the stage with the options it offers; choose one, or describe a change in the box below the preview and select <strong>Apply change</strong>. The build continues in the same conversation, with the same model.</p>
+
+<h2 id="cli">CLI</h2>
+<p>The same build from a terminal on the Studio server. The commands queue work for the running Studio (<code>studio start</code>) and print JSON.</p>
+<div class="cmd">
+<pre><code>embodied-studio studio project "R02 · Sliding Number Puzzle"</code></pre>
+<p>Creates a Studio project and prints its ID.</p>
+<dl>
+  <dt><code>title</code></dt><dd>Project name shown in Studio.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task build --project &lt;project-id&gt; --profiles deploy/profiles.json --source examples/r02 --connection chatgpt --model gpt/gpt-6-astra --effort high</code></pre>
+<p>Queues a build of the task specification with the authoring agent and both critics.</p>
+<dl>
+  <dt><code>--project</code></dt><dd>Studio project that keeps the build and its versions.</dd>
+  <dt><code>--profiles</code></dt><dd>Deployment profile written by <code>environment configure</code>.</dd>
+  <dt><code>--source</code></dt><dd>Task Input ZIP or directory (<a href="specify.html">Step 0</a>).</dd>
+  <dt><code>--connection</code>, <code>--model</code>, <code>--effort</code></dt><dd>The authoring agent's connection, model and thinking effort, as in the Authoring Agent panel (default: the deployment's).</dd>
+  <dt><code>--physical-validation</code></dt><dd><code>basic</code> (default), <code>core</code> or <code>custom</code> with <code>--physical-check</code>.</dd>
+  <dt><code>--no-appearance-critic</code>, <code>--no-quality-review</code></dt><dd>Turn a critic off.</dd>
+  <dt><code>--quality-repair-rounds</code>, <code>--quality-seconds</code></dt><dd>Repair rounds (default 3) and review time (default 7,200 s).</dd>
+  <dt><code>--construction-seconds</code></dt><dd>Total build time limit (default: none).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task state --project &lt;project-id&gt; --profiles deploy/profiles.json</code></pre>
+<p>Shows the project's scene candidates, prepared reviews and saved versions.</p>
+<dl>
+  <dt><code>--project</code>, <code>--profiles</code></dt><dd>As above.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task continue --project &lt;project-id&gt; --profiles deploy/profiles.json --resume &lt;run-id&gt; --prompt-file answer.txt</code></pre>
+<p>Continues the same authoring conversation with your answer to a question, or with a change.</p>
+<dl>
+  <dt><code>--resume</code></dt><dd>Authoring run to continue: <code>result.id</code> of the build job.</dd>
+  <dt><code>--prompt-file</code></dt><dd>Text file with your answer or change.</dd>
+  <dt><code>--edit-scene</code></dt><dd>Allows the scene itself to change, not only the task's rules and configuration.</dd>
+</dl>
+</div>
+<p>Every option is listed in the <a href="../cli.html#task">CLI Reference</a>.</p>
+
+<nav class="next" aria-label="Next">
+  <a href="specify.html"><small>Previous</small>Step 0 · Specify</a>
+  <a class="forward" href="review.html"><small>Next</small>Step 2 · Review &amp; Save</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

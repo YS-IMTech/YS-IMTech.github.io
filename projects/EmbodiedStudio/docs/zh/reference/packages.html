@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务包 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../reference/packages.html" hreflang="en" lang="en">EN</a><a href="../../zh/reference/packages.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../reference/packages.html" hreflang="en" lang="en">EN</a><a href="../../zh/reference/packages.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html" aria-current="page">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">参考</p>
+<h1>任务包</h1>
+<p class="lead">已保存的任务是一个包含任务代码、配置和场景的目录，由它的 ID 和版本标识，以 Runtime ZIP 或 Full ZIP 的形式分发。</p>
+
+<h2 id="task-package-anatomy">任务包结构</h2>
+<p>RoboCha-40 分发的 R02，即其 Runtime ZIP 中的 <code>task/</code> 目录：</p>
+<pre><code>task/
+├── task.json             manifest: identity, files, shared assets
+├── task.py               class sliding_number_puzzle
+├── score.py              scorer installed by task.py
+├── passive_xy_drag.py    helper imported by task.py, with passive_xy_drag.json
+├── task.yml              scene asset, instruction, budgets, detector settings
+├── task_index.yml        robot, camera and scene configs of the task
+├── rules.json            the rules in words, shown in review
+├── env_cfg/              arx_x5.yml and the sim/, scene/, robot/, camera/ configs it selects
+├── layouts/              sliding_number_puzzle_0.json, the fixed initial layout
+└── assets/scene/         scene.usdc, its physics.yml and textures/</code></pre>
+<table>
+  <thead><tr><th>文件</th><th>必需</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td><code>task.json</code></td><td>是</td><td><a href="#manifests">清单</a>。</td></tr>
+    <tr><td><code>task.py</code></td><td>是</td><td>名为 <code>task_name</code> 的任务类（<a href="#task-api">任务 API</a>）。</td></tr>
+    <tr><td><code>task.yml</code></td><td>是</td><td>场景资源、评测设置和任务选项。</td></tr>
+    <tr><td><code>task_index.yml</code></td><td>是</td><td><code>task_name</code> 的机器人、相机和场景配置。</td></tr>
+    <tr><td><code>env_cfg/&lt;environment&gt;.yml</code></td><td>是</td><td>它选择的各项配置和观察频率。</td></tr>
+    <tr><td><code>layouts/&lt;task_name&gt;_&lt;n&gt;.json</code></td><td>一个或多个</td><td>固定的初始布局；每个 episode 使用其中一个。</td></tr>
+    <tr><td><code>rules.json</code></td><td>否</td><td>其中的 <code>instruction</code> 必须与任务的指令一致。</td></tr>
+    <tr><td><code>policy_context.json</code>、<code>policy_context/</code></td><td>否</td><td>为模型选定的目标或演示参考。</td></tr>
+    <tr><td><code>assets/</code></td><td>否</td><td>任务本地的资源，例如场景。</td></tr>
+  </tbody>
+</table>
+<p>校验会核对声明的文件列表，并拒绝符号链接、未声明或缺失的文件，以及清单未列出的布局文件；它从不运行任务代码。评测则会运行包中的 Python，因此请只使用来源可信的包。</p>
+
+<h2 id="runtime-and-full-profiles">Runtime 与 Full 包类型</h2>
+<table>
+  <thead><tr><th>ZIP 条目</th><th>Runtime</th><th>Full</th></tr></thead>
+  <tbody>
+    <tr><td><code>task/</code></td><td>已保存的任务</td><td>完全相同的字节</td></tr>
+    <tr><td>共享资源</td><td><code>assets/</code>，要么全部附带，要么都不附带</td><td><code>resources/</code>，要么全部附带，要么都不附带</td></tr>
+    <tr><td><code>bundle.json</code></td><td>—</td><td>格式、目录布局和文件列表</td></tr>
+    <tr><td><code>editable/project/</code></td><td>—</td><td>构建脚本、<code>task-input/</code>、<code>rebuild/</code></td></tr>
+  </tbody>
+</table>
+<p>只有 <code>task/</code> 会被评测。可编辑项目包含构建脚本（即入口）、构建该任务所用的任务输入，以及带有物理和机器人布局文件的 <code>rebuild/recipe.json</code>。<code>bundle.json</code> 写明格式（<code>embodied-studio.task-full.editable</code>）、根目录 <code>task</code>、<code>resources</code> 和 <code>editable/project</code>、入口（R02：<code>scene.py</code>）以及 ZIP 中的其他所有文件。</p>
+<div class="cmd">
+<pre><code>embodied-studio task pack --package versions/R02/0.1.0 --assets-root datasets/robocha-40/assets --output R02-runtime.zip</code></pre>
+<p>把已保存的任务连同它声明的全部共享资源打包为 Runtime ZIP。</p>
+<dl>
+  <dt><code>--profile</code></dt><dd><code>runtime</code>（默认）；<code>full</code> 从可编辑草稿打包；<code>saved</code> 按目录原样打包。</dd>
+  <dt><code>--assets-root</code></dt><dd>声明的共享资源所在的位置。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task import --source R02-full.zip --output drafts/R02</code></pre>
+<p>创建一个新的可编辑草稿：<code>task/</code>、其共享资源的副本、Full ZIP 中的可编辑项目，以及 <code>.embodied-draft.json</code>。</p>
+<dl>
+  <dt><code>--assets-root</code></dt><dd>为不附带共享资源的包提供共享资源。</dd>
+</dl>
+</div>
+<p>草稿中的编辑不会经过校验。把草稿目录传给 <code>eval run --task-package</code> 可按原样评测。要保存为新版本，请改为把 Full ZIP 导入 Studio 项目：使用<strong>导入 Full ZIP</strong>（Import Full ZIP）或 <code>studio project --import</code>（<a href="../workflow/edit.html#cli">编辑</a>）。要从 Web 服务器获取 ZIP，<code>task fetch --source &lt;https-url&gt; --cache &lt;dir&gt;</code> 会校验它，并按合集、版本、任务和包类型缓存其中的任务，整个过程不运行任务（<a href="../cli.html#task-fetch">CLI 参考</a>）。</p>
+<h3 id="robocha-40-collection">RoboCha-40 集合</h3>
+<p>发布的集合与安装目录使用不同的布局：<code>benchmark download</code> 校验前者并写出后者。集合中的包不附带机器人文件。</p>
+<table>
+  <thead><tr><th>位置</th><th>路径</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>集合</td><td><code>index.json</code></td><td><code>embodied-studio.benchmark-collection</code>：归档名称和大小、机器人文件组</td></tr>
+    <tr><td>集合</td><td><code>input/</code>、<code>runtime/</code>、<code>full/</code></td><td>每个任务的 <code>&lt;ID&gt;.zip</code></td></tr>
+    <tr><td>集合</td><td><code>shared-assets/Robots/</code></td><td>机器人文件，只存一份</td></tr>
+    <tr><td>安装目录</td><td><code>registry.json</code></td><td><code>embodied-studio.benchmark-installation</code>：已安装的包类型和大小</td></tr>
+    <tr><td>安装目录</td><td><code>&lt;ID&gt;/runtime/&lt;ID&gt;.zip</code>、<code>&lt;ID&gt;/full/&lt;ID&gt;.zip</code></td><td>已校验的归档</td></tr>
+    <tr><td>安装目录</td><td><code>assets/Robots/</code></td><td>已校验的机器人文件；即应使用的 <code>--assets-root</code></td></tr>
+    <tr><td>安装目录</td><td><code>.cache/</code></td><td><code>eval run --tasks</code> 使用的已解包任务</td></tr>
+  </tbody>
+</table>
+
+<h2 id="manifests">清单</h2>
+<p>R02 的 <code>task.json</code> 只列出路径：</p>
+<pre><code>{
+  "id": "R02",
+  "version": "0.0.0",
+  "task_name": "sliding_number_puzzle",
+  "environment": "arx_x5",
+  "seed": 0,
+  "action_types": ["joint"],
+  "layouts": ["layouts/sliding_number_puzzle_0.json"],
+  "compatibility": {"task_api": 1},
+  "files": ["assets/scene/physics.yml", "assets/scene/scene.usdc", "…", "task_index.yml"],
+  "shared_assets": ["Robots/x5/ARX.usd", "Robots/x5/X5A.urdf", "…", "Robots/x5/robot_config.yml"]
+}</code></pre>
+<table>
+  <thead><tr><th>字段</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code>、<code>version</code></td><td>任务标识；已保存的版本永不改变。</td></tr>
+    <tr><td><code>task_name</code></td><td>Python 标识符；即 <code>task.py</code> 中的类名。</td></tr>
+    <tr><td><code>environment</code></td><td>指定 <code>env_cfg/&lt;environment&gt;.yml</code>，例如 <code>arx_x5</code>。</td></tr>
+    <tr><td><code>seed</code></td><td>每次评测使用的仿真随机种子。</td></tr>
+    <tr><td><code>action_types</code></td><td>必须为 <code>["joint"]</code>。</td></tr>
+    <tr><td><code>layouts</code></td><td>固定的初始布局。</td></tr>
+    <tr><td><code>compatibility</code></td><td>必填；必须为 <code>{"task_api": 1}</code>。</td></tr>
+    <tr><td><code>files</code></td><td>包中的其他所有文件；保存时添加。</td></tr>
+    <tr><td><code>shared_assets</code></td><td>共享资源根目录下的路径。</td></tr>
+    <tr><td><code>evaluation_allowed</code></td><td>可选；<code>false</code> 会禁止评测。</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>标识</th><th>计算依据</th><th>显示位置</th></tr></thead>
+  <tbody>
+    <tr><td>任务标识</td><td>任务 ID 和版本</td><td><code>experiment.json</code> 中的 <code>task_identity</code>、缓存目录名</td></tr>
+    <tr><td>审阅摘要</td><td>Studio 准备的审阅</td><td><code>task review</code>、<code>task save --digest</code></td></tr>
+  </tbody>
+</table>
+<p>如果暂存的副本不是所选版本或与其清单不一致、某个机器人文件与锁定的大小不符，或保存的动作上限、控制频率或物理频率与加载的仿真不一致，评测会停止。保存审阅过的版本时，会把审阅摘要和该版本的文件清单记录在 Studio 项目的 <code>tasks/&lt;id&gt;/.confirmations/&lt;version&gt;.json</code> 中。</p>
+<div class="cmd">
+<pre><code>embodied-studio task inspect --package R02/task</code></pre>
+<p>校验已保存的任务，并输出它的清单。</p>
+<dl>
+  <dt><code>--package</code></dt><dd>已保存任务的目录，例如解包后 ZIP 中的 <code>task/</code>；也可以是 ZIP 解包出的文件夹，或 ZIP 本身。</dd>
+</dl>
+</div>
+
+<h2 id="shared-assets-and-pins">共享资源与锁定</h2>
+<p>机器人文件属于共享资源：清单按共享资源根目录下的路径列出它们，例如 <code>Robots/x5/ARX.usd</code>；<code>configs/resources.json</code> 则锁定它们的大小，文件取自官方发布的 RoboCha-40 中 <code>configs/robocha-40.json</code> 所设的版本。</p>
+<table>
+  <thead><tr><th>锁定组</th><th>路径</th><th>文件数</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>arx</code></td><td><code>Robots/x5/</code></td><td>15</td><td>ARX X5 的 USD、URDF、网格和规划器预设</td></tr>
+    <tr><td><code>r1pro</code></td><td><code>Robots/r1pro/</code></td><td>82</td><td>R1 Pro 的 USD、配置、网格、纹理和规划器描述</td></tr>
+    <tr><td><code>tools-linux-x64</code></td><td>—</td><td>1</td><td>Blender 4.5.3 的归档</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>一个包要么附带它声明的全部共享资源，要么一个都不附带。RoboCha-40 的包都不附带；从 Studio 下载的包全部附带。</li>
+  <li>不附带共享资源的 ZIP 从 <code>--assets-root</code> 获取它们，否则从策略配置中的 <code>assets_root</code>，再否则从 <code>EMBODIED_STUDIO_ASSETS_ROOT</code> 获取，并且其机器人文件必须与锁定值一致。已保存的目录从 <code>--assets-root</code> 或策略配置中的 <code>assets_root</code> 获取。</li>
+  <li>每次评测都只把声明的文件和任务自己的 <code>assets/</code> 复制到运行目录的 <code>assets/</code> 中。未声明的文件从不使用；同一个名称同时出现在两处会报错。</li>
+</ul>
+<div class="cmd">
+<pre><code>python scripts/setup/fetch_resources.py --group arx --destination datasets/robocha-40/assets --verify-only</code></pre>
+<p>按锁定的 ARX 文件检查一个资源根目录（R1 Pro 使用 <code>--group r1pro</code>），不下载任何内容。</p>
+</div>
+
+<h2 id="task-api">任务 API</h2>
+<p>这些文件由构建 Agent 编写，以下是它们遵循的约定。<code>task.py</code> 定义一个类，名称与 <code>task_name</code> 完全一致，并继承 <code>FrozenPhysicsTask</code>。平台负责加载已保存的场景、重置场景、驱动机器人和相机、执行预算并记录 episode；任务则把计算其基于评分细则的得分的评分器安装为 <code>reward_manager</code>。一个最小的评分器：</p>
+<pre><code>import numpy as np
+from embodied_studio.simulation.tasks.frozen_task import FrozenPhysicsTask
+
+class lift_cube(FrozenPhysicsTask):            # task_name in task.json
+    def __init__(self, config, app, **kwargs):
+        super().__init__(config, app, **kwargs)
+        self.reward_manager = LiftScore(self)
+
+class LiftScore:
+    def __init__(self, task):
+        self.task, self.points = task, 0.0
+    def init_state(self):
+        self.points = 0.0
+    def step(self, env_idx_list=None):
+        cube = self.task.read_task_state()["rigid"]["/Scene/Cube"]
+        self.points = 100.0 if cube["pose_xyzw"][2] &gt; 0.90 else 0.0
+    def get_reward(self, final_check=False):
+        return np.array([self.points == 100.0])
+    def get_score(self):
+        return np.array([self.points])</code></pre>
+<table>
+  <thead><tr><th>评分器方法</th><th>调用时机</th><th>返回值</th></tr></thead>
+  <tbody>
+    <tr><td><code>init_state()</code></td><td>每次重置之后、第一次观察之前</td><td>—</td></tr>
+    <tr><td><code>step(env_idx_list=...)</code></td><td>每执行完一个控制动作之后</td><td>—</td></tr>
+    <tr><td><code>get_reward(final_check=...)</code></td><td>每次检查 episode 是否结束时</td><td>每个环境一个值；为 1 时以成功结束</td></tr>
+    <tr><td><code>get_score()</code></td><td>每次检查时，以及记录动作轨迹时</td><td>每个环境 0–100 的分数；为 100 时以成功结束</td></tr>
+  </tbody>
+</table>
+<p>一个任务只运行一个环境，因此每个数组只有一个值。可选的任务方法：<code>episode_termination_reason(env_idx)</code> 返回任务的停止原因或 <code>None</code>（记录为 <code>termination_reason</code>）；<code>episode_metrics(env_idx)</code> 返回一个 JSON 对象（记录为 <code>task_metrics</code>）。继承来的 <code>read_task_state()</code> 返回刚体的位姿和速度、关节、可变形体节点、液体以及已配置的接触，且不推进物理仿真；这些信息都不会传给策略。<code>from .score import …</code> 这样的相对导入会从包中加载辅助模块。</p>
+<table>
+  <thead><tr><th><code>task.yml</code> 键</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>scene_asset</code></td><td><code>assets/scene/scene.usdc</code>；<code>physics.yml</code> 与它放在一起。</td></tr>
+    <tr><td><code>evaluation.instruction</code></td><td>被评测模型读到的文字。</td></tr>
+    <tr><td><code>evaluation.max_action_steps</code></td><td>必填，正数的动作预算。</td></tr>
+    <tr><td><code>evaluation.max_simulation_seconds</code>、<code>episode_wall_time_s</code>、<code>max_decision_cycles</code>、<code>vlm.max_calls</code></td><td>可选的限制；<code>null</code> 表示不限。</td></tr>
+    <tr><td><code>evaluation.vlm.max_motion_seconds</code></td><td>可选，单次运动的时长上限。</td></tr>
+    <tr><td><code>evaluation.vlm.max_wait_steps</code></td><td>可选，单次等待的控制步数上限；默认 25，不能超过 <code>max_action_steps</code>。</td></tr>
+    <tr><td><code>contact_observations</code></td><td>用于接触力的具名 <code>sensor</code> 和 <code>targets</code> 组。</td></tr>
+    <tr><td><code>scene_lighting</code></td><td>默认是强度 600 的白色穹顶光；<code>{type: none}</code> 保留场景自身的灯光。</td></tr>
+  </tbody>
+</table>
+<p><code>physics.yml</code> 声明场景的刚体、碰撞体、材质和机构。构建时把它写进 <code>scene.usdc</code>；评测在加载时和每次复位后，按它核对加载场景里的物体和关节。以下字段可选：</p>
+<table>
+  <thead><tr><th><code>physics.yml</code> 字段</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>joints.&lt;path&gt;.friction</code></td><td>机构活动关节的静摩擦和动摩擦，单位 N 或 N·m：<code>static_effort</code>、<code>dynamic_effort</code>。</td></tr>
+    <tr><td><code>joints.&lt;path&gt;.drive.preload_effort</code></td><td>停在一个关节限位上、仍以这个力或力矩压向限位的弹簧，例如闭门器。</td></tr>
+    <tr><td><code>implicit_spheres</code></td><td>刚体上的真球形碰撞体：半径、球心、接触偏移、静止偏移和材质。刚体的网格仍是它的显示几何。</td></tr>
+    <tr><td><code>runtime_constraints</code></td><td>任务代码在运行时于指定物体之间创建关节的作用域，例如卡扣焊接。每次复位先删掉这些关节，再恢复初始状态。</td></tr>
+  </tbody>
+</table>
+<p>要在 Python 中把手写的草稿保存为固定版本并检查它：</p>
+<pre><code>from embodied_studio.tasks import save_task, inspect_task
+manifest = save_task("drafts/lift_cube/task", "versions/lift_cube/0.1.0")
+inspect_task("versions/lift_cube/0.1.0")</code></pre>
+<p class="note">保存从不覆盖已有版本，也从不注册它。用这种方式保存的版本没有通过原生运行检查；Studio 会先让任务通过运行检查，然后才提供<strong>保存任务版本</strong>（Save task version）。</p>
+
+<nav class="next" aria-label="翻页">
+  <a href="../cli.html"><small>上一页</small>CLI 参考</a>
+  <a class="forward" href="outputs.html"><small>下一页</small>输出</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

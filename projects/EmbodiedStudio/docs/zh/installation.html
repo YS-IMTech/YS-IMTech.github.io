@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装 — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="get-started.html">快速开始</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../installation.html" hreflang="en" lang="en">EN</a><a href="../zh/installation.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../installation.html" hreflang="en" lang="en">EN</a><a href="../zh/installation.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="index.html">概览</a></li><li><a href="get-started.html">快速开始</a></li><li><a href="installation.html" aria-current="page">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="workflow/index.html">工作流程</a></li><li><a href="workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="workflow/build.html">第 1 步 · 构建</a></li><li><a href="workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · 推理</a></li><li><a href="robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="robocha-40/precision.html">P · 精细操作</a></li><li><a href="robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="gui.html">GUI 指南</a></li><li><a href="cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="reference/packages.html">任务包</a></li><li><a href="reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">开始</p>
+<h1>安装</h1>
+<p class="lead">用四个脚本在一台 Linux GPU 主机上安装 Studio、仿真器、各项工具和 RoboCha-40，连接一个模型，并在首次构建前检查环境配置。</p>
+
+<h2 id="system-requirements">系统要求</h2>
+<table>
+  <thead><tr><th>条目</th><th>要求</th></tr></thead>
+  <tbody>
+    <tr><td>操作系统</td><td>Linux x86_64（已测试：Ubuntu 24.04，NVIDIA 驱动 580）</td></tr>
+    <tr><td>GPU</td><td>支持 RTX 的 NVIDIA GPU，并安装较新的驱动（已测试：A10G 24 GB、T4 16 GB）</td></tr>
+    <tr><td>Python</td><td>3.11，需包含 <code>venv</code></td></tr>
+    <tr><td>系统软件包</td><td><code>git</code>、<code>ffmpeg</code>、<code>libglu1-mesa</code>、<code>libxt6</code>（在 24.04 上为 <code>libxt6t64</code>）；用 Claude 模型构建时还需要 <code>bubblewrap</code> 和 <code>socat</code></td></tr>
+    <tr><td>磁盘</td><td>安装仿真环境时需要 35 GiB 可用空间（安装后占用 21 GB）；工具 2 GB；RoboCha-40 0.3 GB</td></tr>
+    <tr><td>浏览器</td><td>任意较新的浏览器；可以通过 SSH 隧道在另一台电脑上使用</td></tr>
+  </tbody>
+</table>
+
+<h2 id="install">安装</h2>
+<p>四个脚本把所有内容都装在代码目录内：环境和工具在 <code>runtime/</code>，RoboCha-40 在 <code>datasets/robocha-40/</code>，部署配置在 <code>deploy/</code>。</p>
+<div class="cmd">
+<pre><code>git clone --recurse-submodules https://github.com/YS-IMTech/EmbodiedStudio.git embodied-studio</code></pre>
+<p>获取代码及其锁定版本的子模块（Isaac Lab、cuRobo）。后续脚本都在 <code>embodied-studio/</code> 中运行。</p>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_studio.sh</code></pre>
+<p>在 <code>runtime/control-env</code> 中创建 Studio 环境，包含 Studio、CLI 和 Claude Agent SDK。随后把 Blender 4.5.3 和验证范围内最新的 Codex Agent 运行时（见<a href="#supported-agents">支持的 Agent</a>）下载到 <code>runtime/tools</code>，并在不登录、不调用模型的情况下检查 Agent 运行时及其 Linux 沙箱。</p>
+<dl>
+  <dt><code>PYTHON</code></dt><dd>环境变量：要使用的 Python 3.11 解释器（默认 <code>python3.11</code>）。</dd>
+  <dt><code>--no-model-clients</code></dt><dd>不安装 Claude Agent SDK；只有评测 Claude 模型或用 Claude 模型构建时才需要它。</dd>
+  <dt><code>--editable</code></dt><dd>以可编辑模式安装代码，用于开发。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_simulator.sh</code></pre>
+<p>在 <code>runtime/native-env</code> 中创建仿真环境：按锁定版本安装 Isaac Sim 5.1、Isaac Lab 和 cuRobo；发布版的补丁应用在一份暂存副本上，子模块本身保持不变。安装前它会显示 NVIDIA Omniverse 许可协议的链接，并询问一次你是否接受；Isaac Sim 会记住你的答复。</p>
+<dl>
+  <dt><code>PYTHON</code></dt><dd>环境变量：用来创建环境的 Python 3.11 解释器，与 <code>install_studio.sh</code> 相同。</dd>
+  <dt><code>--accept-eula</code></dt><dd>不经询问直接接受许可，用于没有终端的运行环境。请先阅读许可协议再使用。</dd>
+  <dt><code>--skip-library-check</code></dt><dd>即使无法加载 <code>libGLU.so.1</code> 或 <code>libXt.so.6</code> 也继续安装，适用于通过其他方式提供这些库的主机。</dd>
+</dl>
+</div>
+<p class="note">Isaac Sim 需要 <code>libGLU.so.1</code> 和 <code>libXt.so.6</code>。请用包管理器安装 <code>libglu1-mesa</code> 和 <code>libxt6</code>（在 Ubuntu 24.04 上为 <code>libxt6t64</code>）。<code>install_simulator.sh</code> 会在安装任何内容之前检查这两个库，并列出缺少的库。没有 root 权限时，把这些库放进 <code>LD_LIBRARY_PATH</code> 中的某个目录。</p>
+<div class="cmd">
+<pre><code>bash scripts/download_robocha40.sh</code></pre>
+<p>从官方发布的 <code>https://huggingface.co/datasets/ysmikey/RoboCha-40</code>（版本见 <code>configs/robocha-40.json</code>）把 RoboCha-40 的 40 个 Runtime 包及其使用的机器人文件安装到 <code>datasets/robocha-40/</code>（或 <code>EMBODIED_STUDIO_BENCHMARKS</code>），并逐一校验文件大小。</p>
+<dl>
+  <dt><code>--profile</code></dt><dd><code>runtime</code>（默认），或用 <code>full</code> 安装可编辑的包。</dd>
+  <dt><code>--tasks</code></dt><dd><code>all</code>（默认）、一个任务 ID，或用逗号分隔的多个 ID。</dd>
+  <dt><code>--source</code></dt><dd>用本地副本、HTTPS 集合或 <code>hf://owner/dataset</code> 代替官方发布的 RoboCha-40。</dd>
+  <dt><code>--revision</code></dt><dd>要安装的 Hugging Face 仓库版本（revision；官方发布默认用 <code>configs/robocha-40.json</code> 中的版本，其他 Hugging Face 来源默认为 <code>main</code>）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/start_studio.sh</code></pre>
+<p>在 <code>http://127.0.0.1:8080</code> 启动 Studio、它的 worker 和模型服务；请保持其运行。首次运行时会写入部署配置，并需要 <code>download_robocha40.sh</code> 安装好的机器人文件。</p>
+<dl>
+  <dt><code>--port</code></dt><dd><code>127.0.0.1</code> 上的 Web 端口（默认 8080）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>source scripts/activate.sh</code></pre>
+<p>把 <code>embodied-studio</code>、部署的路径和已安装的 Codex 客户端载入当前 shell，供 CLI 使用。</p>
+</div>
+
+<h2 id="deployment-profile">部署配置</h2>
+<p><code>start_studio.sh</code> 首次运行时把部署配置写入 <code>deploy/</code>：工具、环境和资源的路径。Studio 和 CLI 都会读取它；其中不包含任何凭证。如需修改默认值，删除 <code>deploy/</code> 后用 <a href="cli.html#environment-configure"><code>environment configure</code></a> 重新写入，例如使用以下选项：</p>
+<table>
+  <thead><tr><th>选项</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><code>--author-connection</code>、<code>--policy-connection</code></td><td>无</td><td>构建和评测的默认连接。</td></tr>
+    <tr><td><code>--author-model</code>、<code>--author-effort</code></td><td>GPT-6 Astra · high</td><td>默认的构建 Agent（<code>configs/agent.json</code>）。</td></tr>
+    <tr><td><code>--policy-model</code>、<code>--policy-effort</code></td><td>GPT-6 Astra · high</td><td>默认的被评测模型（<code>configs/policies/</code>）。</td></tr>
+    <tr><td><code>--sim-gpu</code></td><td><code>0</code></td><td>仿真使用的 GPU。</td></tr>
+    <tr><td><code>--results-root</code></td><td><code>./results</code></td><td>评测结果的写入位置。</td></tr>
+    <tr><td><code>--no-authoring</code>、<code>--author-only</code></td><td>两种角色都配置</td><td>只配置评测，或只配置构建。</td></tr>
+    <tr><td><code>--remote-model-service</code></td><td>关闭</td><td>被评测模型在另一台主机上运行。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="model-connections">模型连接</h2>
+<h3 id="model-roles">模型角色</h3>
+<p>Studio 以两种角色使用模型。<strong>构建 Agent</strong> 及其评审负责构建任务。<strong>被评测模型</strong>是控制机器人的 MLLM 策略。每种角色各自选择连接、模型和思考强度。</p>
+<h3 id="connection-types">连接类型</h3>
+<table>
+  <thead><tr><th>连接</th><th>出现方式</th></tr></thead>
+  <tbody>
+    <tr><td>ChatGPT</td><td>登录一次（设备码或浏览器）</td></tr>
+    <tr><td>官方&nbsp;API&nbsp;key</td><td>从 <code>OPENAI_API_KEY</code>、<code>ANTHROPIC_API_KEY</code>、<code>MOONSHOT_API_KEY</code>、<code>XAI_API_KEY</code> 或 <code>GEMINI_API_KEY</code> 自动发现</td></tr>
+    <tr><td>兼容端点</td><td>用基础 URL、存放 key 的环境变量名和使用它的客户端创建</td></tr>
+    <tr><td>Amazon&nbsp;Bedrock</td><td>主机上有 AWS 凭证和区域时自动发现</td></tr>
+  </tbody>
+</table>
+<p>在终端中登录 ChatGPT，或使用<strong>账号 → 添加 ChatGPT 账号</strong>（Accounts → Add ChatGPT account）：</p>
+<div class="cmd">
+<pre><code>embodied-studio models connections create chatgpt --label ChatGPT --provider chatgpt</code></pre>
+<p>为 ChatGPT 账号保存一个名为 <code>chatgpt</code> 的连接；此时还没有登录。</p>
+<dl>
+  <dt><code>chatgpt</code></dt><dd>Studio 和 CLI 使用的连接 ID。</dd>
+  <dt><code>--label</code></dt><dd>在 Studio 中显示的名称。</dd>
+  <dt><code>--provider</code></dt><dd>接入路线：<code>chatgpt</code>（默认）、<code>amazon-bedrock</code> 或 <code>openai-compatible</code>；官方 API 使用 <code>--preset</code>。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models connections login chatgpt --method device</code></pre>
+<p>登录该连接，并一直等到你完成登录；按 Ctrl+C 可取消。Studio 只在本主机上保存会话。</p>
+<dl>
+  <dt><code>--method</code></dt><dd><code>device</code> 显示一个设备码，可在任意浏览器中输入；<code>browser</code> 打开登录页面。</dd>
+</dl>
+</div>
+<h3 id="supported-agents">支持的 Agent</h3>
+<p>Studio 通过每个模型系列各自的原生 Agent 客户端运行该系列的模型。客户端可以使用你的连接列出的该系列全部模型，因此提供方一推出新模型，它就会出现在列表中。</p>
+<table>
+  <thead><tr><th>模型系列</th><th>Agent 客户端</th><th>已验证版本</th><th>接入路线</th></tr></thead>
+  <tbody>
+    <tr><td>GPT</td><td>Codex</td><td>0.167.2</td><td>ChatGPT、Amazon Bedrock、OpenAI API、兼容端点</td></tr>
+    <tr><td>Claude</td><td>Claude Agent SDK</td><td>0.2.169 至 0.2.190</td><td>Amazon Bedrock、Anthropic API、兼容端点</td></tr>
+    <tr><td>Kimi</td><td>Kimi Code CLI</td><td>2.0.1 至 2.5.3</td><td>Moonshot API、Amazon Bedrock、兼容端点</td></tr>
+    <tr><td>Grok</td><td>Grok CLI</td><td>1.0.65 至 1.0.105</td><td>xAI API、Amazon Bedrock、兼容端点</td></tr>
+    <tr><td>Gemini</td><td>Antigravity CLI（<code>agy</code>）</td><td>1.5.25</td><td>Google API、兼容端点</td></tr>
+  </tbody>
+</table>
+<h3 id="compatible-endpoints">兼容端点</h3>
+<p>兼容端点是提供某个客户端原生 API 的网关，例如统一接入多家提供方的公司代理。每个客户端只调用一种 API：Responses（GPT、Grok）、Chat Completions（Kimi）、Anthropic Messages（Claude）或 generateContent（Gemini）。每个连接指定使用它的客户端，端点列出的每个模型都由该客户端运行。一个网关同时提供多个模型系列时，为每个系列各建一个连接，使用相同的基础 URL 和 key 变量。</p>
+<p>连接只记录存放 key 的环境变量名。请在启动 Studio 的 shell 中导出该变量；使用远程模型服务时，在模型服务所在主机上导出。Studio 在启动时读取它。</p>
+<p>在 Studio 中，打开<strong>账号 → 添加 API 连接</strong>（Accounts → Add API connection），选择<strong>兼容端点（高级）</strong>，然后填写连接名称、客户端、端点和凭证环境变量。除非端点单次请求接受的图片少于模型系列上限，否则图片上限留空。在终端中：</p>
+<div class="cmd">
+<pre><code>embodied-studio models connections create gateway-claude --label "Gateway · Claude" --provider openai-compatible --base-url https://gateway.example.com/v1 --env-key GATEWAY_API_KEY --model-family claude</code></pre>
+<p>为 Claude 模型保存一个兼容端点连接。Studio 会根据基础 URL 推出各客户端的请求路径，因此所有模型系列使用同一个 URL。</p>
+<dl>
+  <dt><code>--base-url</code></dt><dd>端点的 HTTPS 基础 URL，以 <code>/v1</code> 结尾。</dd>
+  <dt><code>--env-key</code></dt><dd>保存该端点 API key 的环境变量。</dd>
+  <dt><code>--model-family</code></dt><dd>使用该端点的客户端：<code>gpt</code>（Codex）、<code>claude</code>（Claude Agent SDK）、<code>kimi</code>（Kimi Code CLI）、<code>grok</code>（Grok CLI）或 <code>gemini</code>（Antigravity CLI）。</dd>
+  <dt><code>--native-image-limit</code></dt><dd>选填：单次请求最多可带的图片数，仅在低于模型系列上限时填写。不填时，<strong>验证模型</strong>会实测该上限；端点因图片过多拒绝请求时，也会记下这个上限。</dd>
+</dl>
+</div>
+<p>然后在 Studio 中验证新连接的一个模型，或按<a href="#selecting-a-model">选择模型</a>中的方法使用 <code>models list</code>。</p>
+<h3 id="models-used-for-robocha-40">RoboCha-40 使用的模型</h3>
+<p>构建 Agent 使用 GPT-6 Astra 构建了 RoboCha-40。基准结果评测了以下模型：</p>
+<table>
+  <thead><tr><th>模型系列</th><th>模型</th></tr></thead>
+  <tbody>
+    <tr><td>GPT</td><td>GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Astra</td></tr>
+    <tr><td>Claude</td><td>Claude Fable 5.2、Claude Opus 5.5</td></tr>
+    <tr><td>Gemini</td><td>Gemini 4 Neon</td></tr>
+    <tr><td>Grok</td><td>Grok 4.7</td></tr>
+    <tr><td>Kimi</td><td>Kimi K3.1</td></tr>
+  </tbody>
+</table>
+<h3 id="automatic-discovery">自动发现</h3>
+<p>来自主机环境的连接会直接列出，不会被保存，它们的 key 也从不离开主机。<code>embodied-studio models connections list</code> 显示本主机上可用的全部连接。如果主机上已有 Codex 的 ChatGPT 登录，Studio 会提示导入；只有在你确认后才会复制。</p>
+<h3 id="selecting-a-model">选择模型</h3>
+<p>在<a href="workflow/build.html#authoring-agent">构建</a>和<a href="workflow/evaluate.html#model-selection">评测</a>中选择连接、模型和思考强度。在 CLI 中，向 <code>models list</code> 和 <code>eval run</code> 传入 <code>--vlm-connection</code>、<code>--vlm-model</code> 和 <code>--vlm-effort</code>。</p>
+<div class="cmd">
+<pre><code>embodied-studio models list --vlm-connection chatgpt</code></pre>
+<p>以 JSON 输出该连接列出的每个模型，包括其模型系列、思考档位和状态。不调用任何模型。</p>
+<dl>
+  <dt><code>--vlm-connection</code></dt><dd>来自 <code>models connections list</code> 的连接 ID。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models list --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>用一次真实请求检查一个模型，并为该连接记录结果；如果该模型无法使用，命令会以错误退出。</p>
+<dl>
+  <dt><code>--vlm-model</code></dt><dd>连接列出的模型 ID，或 <code>gpt/gpt-6-astra</code> 这样的选择器。</dd>
+  <dt><code>--vlm-effort</code></dt><dd>要检查的思考强度（默认 <code>high</code>）。</dd>
+  <dt><code>--vlm-model-family</code></dt><dd>当连接没有列出该 ID 时，指定所用客户端的模型系列：<code>gpt</code>、<code>claude</code>、<code>kimi</code>、<code>grok</code> 或 <code>gemini</code>。</dd>
+</dl>
+</div>
+
+<h2 id="starting-studio">启动 Studio</h2>
+<div class="cmd">
+<pre><code>bash scripts/start_studio.sh</code></pre>
+<p>启动 Studio、它的 worker 和模型服务；请保持其运行。</p>
+<dl>
+  <dt><code>--port</code></dt><dd><code>127.0.0.1</code> 上的 Web 端口（默认 8080）。</dd>
+</dl>
+</div>
+<p>Studio 监听 GPU 主机上的 <code>http://127.0.0.1:8080</code>。从另一台电脑访问时，先转发端口，再在那台电脑上打开同一地址：</p>
+<div class="cmd">
+<pre><code>ssh -N -L 8080:127.0.0.1:8080 &lt;gpu-host&gt;</code></pre>
+<p>把 Studio 转发到你自己电脑上的同一地址。</p>
+</div>
+<p>请保持启动器运行；对于耗时较长的构建，请在可保持运行的终端会话中启动它。</p>
+
+<h2 id="environment-check">环境检查</h2>
+<figure>
+  <img src="../assets/img/install/environment-runtime.webp" width="1682" height="1052" data-full="../assets/img/install/environment-runtime-full.webp"
+       alt="运行环境 · 运行主机：当前服务器 gpu-host（Linux）、仿真 GPU 0（Tesla T4）、项目目录，以及可选的评测结果目录。">
+  <figcaption>运行环境 → 运行主机（Environment → Runtime）：服务器、它的仿真 GPU，以及项目的保存位置。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p>打开<strong>运行环境 → 检查与保存</strong>（Environment → Check &amp; save），然后点击<strong>检查配置</strong>（Check setup）。这些检查在仿真服务器上运行，不调用任何模型。</p>
+<figure>
+  <img src="../assets/img/install/environment-check.webp" width="1658" height="1036" data-full="../assets/img/install/environment-check-full.webp"
+       alt="运行环境 · 检查与保存：服务器和策略服务、「检查配置」按钮，以及已通过的检查：仿真 GPU、项目目录、Blender 和任务构建 Agent 运行时。">
+  <figcaption>在 GPU 主机上检查配置：全部检查均已通过。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<div class="cmd">
+<pre><code>embodied-studio environment check --profiles deploy/profiles.json</code></pre>
+<p>在本主机上运行与「检查配置」（<code>Check setup</code>）相同的检查，不调用任何模型。</p>
+<dl>
+  <dt><code>--profiles</code></dt><dd>由 <code>start_studio.sh</code> 写入的部署配置。</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="get-started.html"><small>上一页</small>快速开始</a>
+  <a class="forward" href="workflow/index.html"><small>下一页</small>工作流程</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="index.html">概览</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

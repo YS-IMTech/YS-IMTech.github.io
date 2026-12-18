@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速开始 — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="get-started.html">快速开始</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../get-started.html" hreflang="en" lang="en">EN</a><a href="../zh/get-started.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../get-started.html" hreflang="en" lang="en">EN</a><a href="../zh/get-started.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="index.html">概览</a></li><li><a href="get-started.html" aria-current="page">快速开始</a></li><li><a href="installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="workflow/index.html">工作流程</a></li><li><a href="workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="workflow/build.html">第 1 步 · 构建</a></li><li><a href="workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · 推理</a></li><li><a href="robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="robocha-40/precision.html">P · 精细操作</a></li><li><a href="robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="gui.html">GUI 指南</a></li><li><a href="cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="reference/packages.html">任务包</a></li><li><a href="reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">开始</p>
+<h1>快速开始</h1>
+<p class="lead">在 Linux GPU 主机上安装 Studio 并连接模型，然后根据 R02 的任务规格构建它，并在其上评测一个模型。</p>
+
+<h2 id="before-you-begin">准备工作</h2>
+<p>你需要准备：</p>
+<ul>
+  <li><strong>一台 GPU 主机：</strong>Linux x86_64，NVIDIA RTX GPU，Python 3.11（<a href="installation.html#system-requirements">系统要求</a>）。</li>
+  <li><strong>一个模型连接：</strong>ChatGPT 账号、Amazon Bedrock 凭证，或官方 API key。</li>
+  <li><strong>R02 的任务输入：</strong>仓库里的 <code>examples/r02</code>。</li>
+</ul>
+<p>Studio 接收 ZIP 格式的任务输入。克隆仓库后（见<a href="#install">安装</a>），在仓库根目录生成 <code>R02.zip</code>：</p>
+<div class="cmd">
+<pre><code>cd examples/r02 &amp;&amp; python3 -m zipfile -c ../../R02.zip task.yaml references &amp;&amp; cd ../..</code></pre>
+<p>把 <code>task.yaml</code> 和 <code>references/</code> 打包为 <code>R02.zip</code>，然后回到仓库根目录。</p>
+</div>
+
+<h2 id="install">安装</h2>
+<div class="cmd">
+<pre><code>git clone --recurse-submodules https://github.com/YS-IMTech/EmbodiedStudio.git embodied-studio</code></pre>
+<p>获取代码及其锁定版本的子模块（Isaac Lab、cuRobo）。后续脚本都在 <code>embodied-studio/</code> 中运行。</p>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_studio.sh</code></pre>
+<p>安装 Studio、CLI 和 Claude Agent SDK，再安装锁定版本的 Blender 和已验证范围内最新的 Codex Agent 运行时，并在不调用模型的情况下检查该运行时。</p>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_simulator.sh</code></pre>
+<p>按锁定版本安装 Isaac Sim 5.1、Isaac Lab 和 cuRobo，并询问一次你是否接受 NVIDIA Omniverse 许可协议。</p>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/download_robocha40.sh</code></pre>
+<p>安装 RoboCha-40 的 40 个 Runtime 包及其使用的机器人文件，全部校验文件大小。</p>
+</div>
+<p>各脚本的主要选项见<a href="installation.html#install">安装</a>。</p>
+
+<h2 id="open-studio">打开 Studio</h2>
+<div class="cmd">
+<pre><code>bash scripts/start_studio.sh</code></pre>
+<p>启动 Studio、它的 worker 和模型服务；请保持其运行。首次运行时会把部署配置写入 <code>deploy/</code>。</p>
+<dl>
+  <dt><code>--port</code></dt><dd><code>127.0.0.1</code> 上的网页端口（默认 8080）。</dd>
+</dl>
+</div>
+<p>打开 <code>http://127.0.0.1:8080</code>（从另一台电脑访问时通过 SSH 隧道），检查<strong>运行环境</strong>（Environment），然后创建一个项目。</p>
+<figure>
+  <img src="../assets/img/start/welcome-full.webp" width="1920" height="1080"
+       alt="新工作区的完整 Studio 窗口：「创建你的第一个项目」，带有项目名称输入框和「创建项目」按钮。">
+  <figcaption>全新的 Studio：为项目命名即可开始。</figcaption>
+</figure>
+
+<h2 id="connect-a-model">连接模型</h2>
+<p>在<strong>账号</strong>（Accounts）中选择<strong>添加 ChatGPT 账号</strong>并登录。主机上的 Amazon Bedrock 凭证和官方 API key 会被自动发现。如需改用 CLI 登录，请在另一个 shell 中运行：</p>
+<div class="cmd">
+<pre><code>source scripts/activate.sh</code></pre>
+<p>把 <code>embodied-studio</code> 和部署的路径载入当前 shell。</p>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models connections create chatgpt --label ChatGPT --provider chatgpt</code></pre>
+<p>为 ChatGPT 账号保存一个名为 <code>chatgpt</code> 的连接；此时还没有登录。</p>
+<dl>
+  <dt><code>chatgpt</code></dt><dd>Studio 和 CLI 使用的连接 ID。</dd>
+  <dt><code>--label</code></dt><dd>在 Studio 中显示的名称。</dd>
+  <dt><code>--provider</code></dt><dd>接入路线：<code>chatgpt</code>（默认）、<code>amazon-bedrock</code> 或 <code>openai-compatible</code>；官方 API 使用 <code>--preset</code>。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models connections login chatgpt --method device</code></pre>
+<p>登录该连接，并一直等到你完成登录；按 Ctrl+C 可取消。Studio 只在本主机上保存会话。</p>
+<dl>
+  <dt><code>--method</code></dt><dd><code>device</code> 显示一个设备码，可在任意浏览器中输入；<code>browser</code> 打开登录页面。</dd>
+</dl>
+</div>
+
+<h2 id="build-and-evaluate-r02">构建并评测 R02</h2>
+<ol class="steps">
+  <li>在 <strong>01 构建 / 编辑</strong>（Build / Edit）中，选择 <code>R02.zip</code> 作为 Task Input ZIP，保留「任务构建 Agent」（Authoring Agent）的默认设置，然后点击<strong>构建任务</strong>（Build task）开始构建（<a href="workflow/build.html">第 1 步</a>）。</li>
+  <li>在 <strong>02 审阅 / 定版</strong>（Review / Save）中，阅读任务规格与评分，确认后保存该版本（<a href="workflow/review.html">第 2 步</a>）。</li>
+  <li>在 <strong>03 策略评测</strong>（Evaluate）中，选择已保存的任务、MLLM 策略配置和一个模型，然后运行（<a href="workflow/evaluate.html">第 4 步</a>）。</li>
+  <li>在 <strong>04 评测结果</strong>（Results）中，查看得分、回放 episode，并检查模型调用（<a href="workflow/results.html">第 5 步</a>）。</li>
+</ol>
+
+<h2 id="next-steps">后续步骤</h2>
+<ul>
+  <li><a href="workflow/specify.html">编写你自己的任务规格</a>。</li>
+  <li><a href="robocha-40.html#evaluation">在整个 RoboCha-40 上评测一个模型</a>。</li>
+  <li><a href="cli.html#end-to-end-example">用 CLI 运行同样的工作流程</a>。</li>
+</ul>
+
+<nav class="next" aria-label="翻页">
+  <a href="index.html"><small>上一页</small>概览</a>
+  <a class="forward" href="installation.html"><small>下一页</small>安装</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="index.html">概览</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R02 数字华容道 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/r02.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/r02.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/r02.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/r02.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a><ul class="nav-sub"><li><a href="../robocha-40/r01.html">R01 多杯换位与按序揭杯</a></li><li><a href="../robocha-40/r02.html" aria-current="page">R02 数字华容道</a></li><li><a href="../robocha-40/r03.html">R03 镜面引导取物</a></li><li><a href="../robocha-40/r04.html">R04 天平配重</a></li><li><a href="../robocha-40/r05.html">R05 三视图选物与摆放</a></li><li><a href="../robocha-40/r06.html">R06 七巧板轮廓复原</a></li><li><a href="../robocha-40/r07.html">R07 三视图积木结构复原</a></li><li><a href="../robocha-40/r08.html">R08 4×4 数独补全</a></li><li><a href="../robocha-40/r09.html">R09 滚球轨道搭建</a></li><li><a href="../robocha-40/r10.html">R10 立方体展开图复原</a></li></ul></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · R · 推理</p>
+<h1 class="task-title"><span>R02</span> 数字华容道</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/R02.webp" width="560" height="460" alt="R02：数字华容道">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="reasoning.html">R · 推理</a></dd>
+  <dt>难度等级</dt><dd>L3</dd>
+  <dt>机器人配置</dt><dd>一台双臂 ARX X5</dd>
+  <dt>预算</dt><dd>2,500 个动作步 · 仿真 100 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>固定的 4×4 棋盘上有 15 个可沿滑槽滑动的数字块和一个空格，棋盘后方的显示屏给出目标排列。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>每次把一个数字块，或同一行（列）上相连的一串数字块，朝空格推动一格，直到 1–15 依次排好、空格落在右下角。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>多步规划加精准推动：停在两格之间的数字块不得分。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Slide the numbered tiles within the board to match the rear goal display: 1-15 in row-major order, with the blank in the lower-right corner. Push a tile adjacent to the blank, or a straight contiguous chain with the blank at its end, one cell toward the blank. Finish with all fifteen tiles correctly positioned and settled.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>100 × K / 15</td><td>K 为稳稳停在目标格中的数字块数</td></tr>
+    <tr><td>100</td><td>15 个数字块全部归位，空格位于右下角</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>仍在移动或卡在两格之间的数字块不计分；已在目标格停稳的数字块，即使机器人还碰着它也计分。</li><li>分数随棋盘当前状态变化，数字块被推离目标格就会失去分数。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="r01.html"><small>上一页</small>R01 多杯换位与按序揭杯</a>
+  <a class="forward" href="r03.html"><small>下一页</small>R03 镜面引导取物</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

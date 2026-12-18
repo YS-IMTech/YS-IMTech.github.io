@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Packages — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../reference/packages.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/reference/packages.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../reference/packages.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/reference/packages.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html" aria-current="page">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Reference</p>
+<h1>Task Packages</h1>
+<p class="lead">A saved task is one directory of task code, configuration and scene, identified by its ID and version and shipped as a Runtime or Full ZIP.</p>
+
+<h2 id="task-package-anatomy">Task Package Anatomy</h2>
+<p>R02 as RoboCha-40 ships it, the <code>task/</code> directory of its Runtime ZIP:</p>
+<pre><code>task/
+├── task.json             manifest: identity, files, shared assets
+├── task.py               class sliding_number_puzzle
+├── score.py              scorer installed by task.py
+├── passive_xy_drag.py    helper imported by task.py, with passive_xy_drag.json
+├── task.yml              scene asset, instruction, budgets, detector settings
+├── task_index.yml        robot, camera and scene configs of the task
+├── rules.json            the rules in words, shown in review
+├── env_cfg/              arx_x5.yml and the sim/, scene/, robot/, camera/ configs it selects
+├── layouts/              sliding_number_puzzle_0.json, the fixed initial layout
+└── assets/scene/         scene.usdc, its physics.yml and textures/</code></pre>
+<table>
+  <thead><tr><th>File</th><th>Required</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>task.json</code></td><td>Yes</td><td>The <a href="#manifests">manifest</a>.</td></tr>
+    <tr><td><code>task.py</code></td><td>Yes</td><td>Task class named <code>task_name</code> (<a href="#task-api">Task API</a>).</td></tr>
+    <tr><td><code>task.yml</code></td><td>Yes</td><td>Scene asset, evaluation settings and task options.</td></tr>
+    <tr><td><code>task_index.yml</code></td><td>Yes</td><td>Robot, camera and scene configs for <code>task_name</code>.</td></tr>
+    <tr><td><code>env_cfg/&lt;environment&gt;.yml</code></td><td>Yes</td><td>The configs it selects and the observation rate.</td></tr>
+    <tr><td><code>layouts/&lt;task_name&gt;_&lt;n&gt;.json</code></td><td>One or more</td><td>Fixed initial layouts; each episode uses one.</td></tr>
+    <tr><td><code>rules.json</code></td><td>No</td><td>Its <code>instruction</code> must equal the task's.</td></tr>
+    <tr><td><code>policy_context.json</code>, <code>policy_context/</code></td><td>No</td><td>Selected goal or demonstration references for the model.</td></tr>
+    <tr><td><code>assets/</code></td><td>No</td><td>Task-local resources such as the scene.</td></tr>
+  </tbody>
+</table>
+<p>Verification checks the declared file list and rejects symbolic links, undeclared or missing files, and layout files the manifest does not list; it never runs task code. Evaluation does run the package's Python, so use packages from sources you trust.</p>
+
+<h2 id="runtime-and-full-profiles">Runtime and Full Profiles</h2>
+<table>
+  <thead><tr><th>ZIP entry</th><th>Runtime</th><th>Full</th></tr></thead>
+  <tbody>
+    <tr><td><code>task/</code></td><td>The saved task</td><td>The same bytes</td></tr>
+    <tr><td>Shared assets</td><td><code>assets/</code>, all or none</td><td><code>resources/</code>, all or none</td></tr>
+    <tr><td><code>bundle.json</code></td><td>—</td><td>Format, layout and file list</td></tr>
+    <tr><td><code>editable/project/</code></td><td>—</td><td>Build script, <code>task-input/</code>, <code>rebuild/</code></td></tr>
+  </tbody>
+</table>
+<p>Only <code>task/</code> is evaluated. The editable project holds the build script (its entrypoint), the Task Input the task was built from, and <code>rebuild/recipe.json</code> with the physics and robot-layout files. <code>bundle.json</code> names the format (<code>embodied-studio.task-full.editable</code>), the roots <code>task</code>, <code>resources</code> and <code>editable/project</code>, the entrypoint (R02: <code>scene.py</code>) and every other file of the ZIP.</p>
+<div class="cmd">
+<pre><code>embodied-studio task pack --package versions/R02/0.1.0 --assets-root datasets/robocha-40/assets --output R02-runtime.zip</code></pre>
+<p>Packs a saved task with every shared asset it declares as a Runtime ZIP.</p>
+<dl>
+  <dt><code>--profile</code></dt><dd><code>runtime</code> (default); <code>full</code> from an editable draft; <code>saved</code> packs the directory as it is.</dd>
+  <dt><code>--assets-root</code></dt><dd>Where the declared shared assets are.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task import --source R02-full.zip --output drafts/R02</code></pre>
+<p>Creates a new editable draft: <code>task/</code>, a copy of its shared assets, the editable project of a Full ZIP, and <code>.embodied-draft.json</code>.</p>
+<dl>
+  <dt><code>--assets-root</code></dt><dd>Shared assets for a package that bundles none.</dd>
+</dl>
+</div>
+<p>Edits in a draft are unvalidated. Pass the draft directory to <code>eval run --task-package</code> to evaluate it as it is. To save a new version, import the Full ZIP into a Studio project instead, with <strong>Import Full ZIP</strong> or <code>studio project --import</code> (<a href="../workflow/edit.html#cli">Edit</a>). To take a ZIP from a web server, <code>task fetch --source &lt;https-url&gt; --cache &lt;dir&gt;</code> checks it and caches its task by collection, version, task and profile without running it (<a href="../cli.html#task-fetch">CLI Reference</a>).</p>
+<h3 id="robocha-40-collection">RoboCha-40 Collection</h3>
+<p>The published collection and an installation use different layouts: <code>benchmark download</code> verifies the first and writes the second. Collection packages bundle no robot files.</p>
+<table>
+  <thead><tr><th>Where</th><th>Path</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td>Collection</td><td><code>index.json</code></td><td><code>embodied-studio.benchmark-collection</code>: archive names and sizes, robot file groups</td></tr>
+    <tr><td>Collection</td><td><code>input/</code>, <code>runtime/</code>, <code>full/</code></td><td><code>&lt;ID&gt;.zip</code> of every task</td></tr>
+    <tr><td>Collection</td><td><code>shared-assets/Robots/</code></td><td>Robot files, stored once</td></tr>
+    <tr><td>Installation</td><td><code>registry.json</code></td><td><code>embodied-studio.benchmark-installation</code>: installed profiles and sizes</td></tr>
+    <tr><td>Installation</td><td><code>&lt;ID&gt;/runtime/&lt;ID&gt;.zip</code>, <code>&lt;ID&gt;/full/&lt;ID&gt;.zip</code></td><td>Verified archives</td></tr>
+    <tr><td>Installation</td><td><code>assets/Robots/</code></td><td>Verified robot files; the <code>--assets-root</code> to use</td></tr>
+    <tr><td>Installation</td><td><code>.cache/</code></td><td>Unpacked tasks used by <code>eval run --tasks</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="manifests">Manifests</h2>
+<p>R02's <code>task.json</code> lists paths only:</p>
+<pre><code>{
+  "id": "R02",
+  "version": "0.0.0",
+  "task_name": "sliding_number_puzzle",
+  "environment": "arx_x5",
+  "seed": 0,
+  "action_types": ["joint"],
+  "layouts": ["layouts/sliding_number_puzzle_0.json"],
+  "compatibility": {"task_api": 1},
+  "files": ["assets/scene/physics.yml", "assets/scene/scene.usdc", "…", "task_index.yml"],
+  "shared_assets": ["Robots/x5/ARX.usd", "Robots/x5/X5A.urdf", "…", "Robots/x5/robot_config.yml"]
+}</code></pre>
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code>, <code>version</code></td><td>Task identity; a saved version never changes.</td></tr>
+    <tr><td><code>task_name</code></td><td>Python identifier; the class name in <code>task.py</code>.</td></tr>
+    <tr><td><code>environment</code></td><td>Names <code>env_cfg/&lt;environment&gt;.yml</code>, for example <code>arx_x5</code>.</td></tr>
+    <tr><td><code>seed</code></td><td>Simulation seed of every evaluation.</td></tr>
+    <tr><td><code>action_types</code></td><td>Must be <code>["joint"]</code>.</td></tr>
+    <tr><td><code>layouts</code></td><td>The fixed initial layouts.</td></tr>
+    <tr><td><code>compatibility</code></td><td>Required; must be <code>{"task_api": 1}</code>.</td></tr>
+    <tr><td><code>files</code></td><td>Every other file of the package; added on save.</td></tr>
+    <tr><td><code>shared_assets</code></td><td>Paths below the shared assets root.</td></tr>
+    <tr><td><code>evaluation_allowed</code></td><td>Optional; <code>false</code> blocks evaluation.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Identity</th><th>Computed from</th><th>Shown in</th></tr></thead>
+  <tbody>
+    <tr><td>Task identity</td><td>Task ID and version</td><td><code>task_identity</code> in <code>experiment.json</code>, cache directory names</td></tr>
+    <tr><td>Review digest</td><td>The review Studio prepared</td><td><code>task review</code>, <code>task save --digest</code></td></tr>
+  </tbody>
+</table>
+<p>An evaluation stops if the staged copy is not the selected version or does not match its manifest, if a robot file differs from its pinned size, or if the saved action limit or control and physics rates differ from the loaded simulation. Saving a reviewed version records the review digest and the saved version's file inventory in <code>tasks/&lt;id&gt;/.confirmations/&lt;version&gt;.json</code> of the Studio project.</p>
+<div class="cmd">
+<pre><code>embodied-studio task inspect --package R02/task</code></pre>
+<p>Checks a saved task and prints its manifest.</p>
+<dl>
+  <dt><code>--package</code></dt><dd>Saved task directory, such as <code>task/</code> of an unpacked ZIP, the folder the ZIP unpacks to, or the ZIP itself.</dd>
+</dl>
+</div>
+
+<h2 id="shared-assets-and-pins">Shared Assets and Pins</h2>
+<p>Robot files are shared assets: a manifest lists them by path below a shared assets root, such as <code>Robots/x5/ARX.usd</code>, and <code>configs/resources.json</code> pins their size; they come from the official RoboCha-40 release at the revision in <code>configs/robocha-40.json</code>.</p>
+<table>
+  <thead><tr><th>Pinned group</th><th>Paths</th><th>Files</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>arx</code></td><td><code>Robots/x5/</code></td><td>15</td><td>ARX X5 USD, URDF, meshes, planner presets</td></tr>
+    <tr><td><code>r1pro</code></td><td><code>Robots/r1pro/</code></td><td>82</td><td>R1 Pro USD, configuration, meshes, textures, planner descriptions</td></tr>
+    <tr><td><code>tools-linux-x64</code></td><td>—</td><td>1</td><td>Blender 4.5.3 archive</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A package bundles every shared asset it declares, or none. RoboCha-40 packages bundle none; Studio downloads bundle all.</li>
+  <li>A ZIP that bundles none takes them from <code>--assets-root</code>, else the profile's <code>assets_root</code>, else <code>EMBODIED_STUDIO_ASSETS_ROOT</code>, and its robot files must match the pins. A saved directory takes them from <code>--assets-root</code> or the profile's <code>assets_root</code>.</li>
+  <li>Each evaluation copies exactly the declared files and the task's own <code>assets/</code> into the run's <code>assets/</code>. Undeclared files are never used; one name in both places is an error.</li>
+</ul>
+<div class="cmd">
+<pre><code>python scripts/setup/fetch_resources.py --group arx --destination datasets/robocha-40/assets --verify-only</code></pre>
+<p>Checks an assets root against the pinned ARX files (<code>--group r1pro</code> for R1 Pro) without downloading anything.</p>
+</div>
+
+<h2 id="task-api">Task API</h2>
+<p>The authoring agent writes these files; this is the contract they follow. <code>task.py</code> defines one class, named exactly <code>task_name</code>, that inherits <code>FrozenPhysicsTask</code>. The platform loads the saved scene, resets it, drives robots and cameras, enforces the budgets and records the episode; the task installs the scorer of its rubric-based score as <code>reward_manager</code>. A minimal scorer:</p>
+<pre><code>import numpy as np
+from embodied_studio.simulation.tasks.frozen_task import FrozenPhysicsTask
+
+class lift_cube(FrozenPhysicsTask):            # task_name in task.json
+    def __init__(self, config, app, **kwargs):
+        super().__init__(config, app, **kwargs)
+        self.reward_manager = LiftScore(self)
+
+class LiftScore:
+    def __init__(self, task):
+        self.task, self.points = task, 0.0
+    def init_state(self):
+        self.points = 0.0
+    def step(self, env_idx_list=None):
+        cube = self.task.read_task_state()["rigid"]["/Scene/Cube"]
+        self.points = 100.0 if cube["pose_xyzw"][2] &gt; 0.90 else 0.0
+    def get_reward(self, final_check=False):
+        return np.array([self.points == 100.0])
+    def get_score(self):
+        return np.array([self.points])</code></pre>
+<table>
+  <thead><tr><th>Scorer method</th><th>Called</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>init_state()</code></td><td>After every reset, before the first observation</td><td>—</td></tr>
+    <tr><td><code>step(env_idx_list=...)</code></td><td>After every executed control action</td><td>—</td></tr>
+    <tr><td><code>get_reward(final_check=...)</code></td><td>At each episode-end check</td><td>One value per environment; 1 ends with success</td></tr>
+    <tr><td><code>get_score()</code></td><td>At each check and for the action trace</td><td>Points 0–100 per environment; 100 ends with success</td></tr>
+  </tbody>
+</table>
+<p>A task runs one environment, so each array has one value. Optional task methods: <code>episode_termination_reason(env_idx)</code> returns the task's stop reason or <code>None</code> (recorded as <code>termination_reason</code>); <code>episode_metrics(env_idx)</code> returns a JSON object (recorded as <code>task_metrics</code>). The inherited <code>read_task_state()</code> returns rigid poses and velocities, joints, deformable nodes, liquids and configured contacts, without advancing physics; none of it reaches the policy. Relative imports such as <code>from .score import …</code> load helpers from the package.</p>
+<table>
+  <thead><tr><th><code>task.yml</code> key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>scene_asset</code></td><td><code>assets/scene/scene.usdc</code>; <code>physics.yml</code> sits beside it.</td></tr>
+    <tr><td><code>evaluation.instruction</code></td><td>Text the evaluated model reads.</td></tr>
+    <tr><td><code>evaluation.max_action_steps</code></td><td>Required positive action budget.</td></tr>
+    <tr><td><code>evaluation.max_simulation_seconds</code>, <code>episode_wall_time_s</code>, <code>max_decision_cycles</code>, <code>vlm.max_calls</code></td><td>Optional limits; <code>null</code> means unlimited.</td></tr>
+    <tr><td><code>evaluation.vlm.max_motion_seconds</code></td><td>Optional cap on one motion.</td></tr>
+    <tr><td><code>evaluation.vlm.max_wait_steps</code></td><td>Optional cap on one wait, in control steps; 25 by default and at most <code>max_action_steps</code>.</td></tr>
+    <tr><td><code>contact_observations</code></td><td>Named <code>sensor</code> and <code>targets</code> groups for contact forces.</td></tr>
+    <tr><td><code>scene_lighting</code></td><td>White dome at 600 by default; <code>{type: none}</code> keeps the scene's lights.</td></tr>
+  </tbody>
+</table>
+<p><code>physics.yml</code> declares the scene's rigid bodies, colliders, materials and mechanisms. The build writes it into <code>scene.usdc</code>; evaluation checks the loaded scene's bodies and joints against it on loading and after every reset. These fields are optional:</p>
+<table>
+  <thead><tr><th><code>physics.yml</code> field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>joints.&lt;path&gt;.friction</code></td><td>Static and dynamic friction of a moving mechanism joint, in N or N·m: <code>static_effort</code>, <code>dynamic_effort</code>.</td></tr>
+    <tr><td><code>joints.&lt;path&gt;.drive.preload_effort</code></td><td>A spring resting on one joint limit that still presses into it with this force or torque, such as a door closer.</td></tr>
+    <tr><td><code>implicit_spheres</code></td><td>True sphere colliders on rigid bodies: radius, centre, contact and rest offsets and material. The body's mesh stays its visual geometry.</td></tr>
+    <tr><td><code>runtime_constraints</code></td><td>Scopes where task code creates joints between named bodies while the task runs, such as snap welds. Every reset removes them before the initial state is restored.</td></tr>
+  </tbody>
+</table>
+<p>To save a hand-written draft as a fixed version and check it, from Python:</p>
+<pre><code>from embodied_studio.tasks import save_task, inspect_task
+manifest = save_task("drafts/lift_cube/task", "versions/lift_cube/0.1.0")
+inspect_task("versions/lift_cube/0.1.0")</code></pre>
+<p class="note">Saving never overwrites a version and never registers it. A version saved this way has had no native qualification; Studio qualifies a task before it offers <strong>Save task version</strong>.</p>
+
+<nav class="next" aria-label="Next">
+  <a href="../cli.html"><small>Previous</small>CLI Reference</a>
+  <a class="forward" href="outputs.html"><small>Next</small>Outputs</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

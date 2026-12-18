@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 步 · 评测 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/evaluate.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/evaluate.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/evaluate.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/evaluate.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html" aria-current="page">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 4 步</p>
+<h1>评测</h1>
+<p class="lead">在仿真器中让 MLLM 策略在已保存的任务上运行，并在它工作时查看它看到的画面。</p>
+
+<figure>
+  <img src="../../assets/img/workflow/evaluate-setup.webp" width="1636" height="512" data-full="../../assets/img/workflow/evaluate-setup-full.webp"
+       alt="R02 的评测配置：任务版本 Project R02@0.1.0，策略模型 GPT-6 Astra（high 思考强度、100 张图片），以及「评测设置」和「开始评测」按钮。">
+  <figcaption>用 GPT-6 Astra 评测 R02，已准备好运行。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>打开 <strong>03 策略评测</strong>（Evaluate），或在保存后点击<strong>配置评测</strong>（Set up evaluation）。保持选择<strong>单任务</strong>（Single task）。</li>
+  <li>在<strong>评测设置</strong>（Evaluation settings）中，检查已保存的任务和策略配置。</li>
+  <li>选择连接、模型和思考强度；点击<strong>验证模型</strong>（Verify model），用一次请求试用所选设置。</li>
+  <li>点击<strong>开始评测</strong>（Run evaluation）。实时相机和 3D 场景会跟随 episode 更新；运行结束后，打开 <strong>04 评测结果</strong>（Results）。</li>
+</ol>
+
+<h2 id="task-selection">选择任务</h2>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>单任务 · RoboCha-40 批量（RoboCha-40 batch）</td><td>单任务</td><td>一个已保存的任务，或依次评测已安装的基准任务。</td></tr>
+    <tr><td>已保存任务（Saved task）</td><td>无；保存版本或点击<strong>配置评测 →</strong>（Set up evaluation →）会选中该版本</td><td>要评测的版本，及其机器人和预算。</td></tr>
+    <tr><td>选择本地 Runtime ZIP（Choose local Runtime ZIP）</td><td>—</td><td>改为评测你电脑上的 Runtime 包。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="policy-profiles">策略配置</h2>
+<figure>
+  <img src="../../assets/img/workflow/evaluate-task.webp" width="1636" height="512" data-full="../../assets/img/workflow/evaluate-task-full.webp"
+       alt="评测设置：已保存任务 Project R02@0.1.0，策略配置 MLLM ARX，robot0 ARX 及其已保存配置，以及已验证的策略服务。">
+  <figcaption>已保存的 R02 版本，以及 ARX X5 上的 MLLM 策略配置。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p>策略配置（Policy profile）来自部署（<code>environment configure --policies</code>，默认 <code>vlm</code>）。它指定仿真器配置和策略服务；Studio 会在运行前检查该服务。</p>
+<table>
+  <thead><tr><th>策略配置</th><th>运行内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>vlm</code></td><td>一个 MLLM 策略控制一台 ARX X5</td></tr>
+    <tr><td><code>mobile-vlm</code></td><td>一个 MLLM 策略控制一台 R1 Pro</td></tr>
+    <tr><td><code>centralized</code></td><td>一个 MLLM 策略控制由两台机器人组成的团队</td></tr>
+  </tbody>
+</table>
+
+<h2 id="model-selection">选择模型</h2>
+<figure>
+  <img src="../../assets/img/workflow/evaluate-model.webp" width="1636" height="544" data-full="../../assets/img/workflow/evaluate-model-full.webp"
+       alt="策略模型：模型连接 Amazon Bedrock，模型系列为全部系列，模型 GPT-6 Astra 标为已验证，思考强度 high，图片压缩阈值 100，状态行，以及「验证模型」按钮。">
+  <figcaption>Amazon Bedrock 上的 GPT-6 Astra，已按 high 思考强度验证。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>模型连接（Connection）</td><td>你在这个浏览器里上次选的连接；其次是部署配置中的策略连接；都没有时是第一个可用连接</td><td>运行被评测模型的账号。</td></tr>
+    <tr><td>模型系列（Model family）</td><td>全部系列（All families）</td><td>筛选模型列表。</td></tr>
+    <tr><td>模型（Model）</td><td>GPT-6 Astra</td><td>被评测的 MLLM 策略。</td></tr>
+    <tr><td>思考强度（Thinking effort）</td><td>high</td><td>每次决策的推理深度。</td></tr>
+    <tr><td>图片压缩阈值（Image threshold）</td><td>100</td><td>单次请求最多可带的图片数。下一次观察会超过它时，由模型的客户端压缩上下文；客户端压缩后保留的图片会计入下一次请求，因此阈值要明显大于保留的张数。每条路线还有单次请求的图片上限，阈值大于上限时在上限处压缩；状态行会显示上限及其来源。留空或填 <code>null</code> 即为原生压缩：由客户端按自己的节奏压缩；如果某次请求会超过上限，评测会报错停止，而不会丢掉图片。</td></tr>
+  </tbody>
+</table>
+<p>连接列出的每个模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）；默认值来自 <code>configs/policies/</code>。每个选项都显示状态：<strong>已验证</strong>（Verified）、<strong>尚未验证</strong>（Not yet verified）或<strong>不支持图片输入</strong>（No image input）；由于策略要看相机图像，最后一种不能选择。<strong>验证模型</strong>用所选模型和思考强度发送一次请求；如果不先验证，首次运行时会检查它。<strong>手填 Model ID</strong>（Enter a Model ID）可以使用模型目录中没有列出的模型。如果它没通过检查，报错会写明连接、最接近的已列出模型，以及列出全部模型的 <code>models list</code> 命令。</p>
+
+<h2 id="execution-options">执行选项</h2>
+<figure>
+  <img src="../../assets/img/workflow/evaluate-options.webp" width="1636" height="558" data-full="../../assets/img/workflow/evaluate-options-full.webp"
+       alt="机器人执行选项：运动规划为末端位姿步进（默认），执行方式为单桌面机器人，「允许模型主动放弃」默认关闭。">
+  <figcaption>评测设置中的机器人执行选项（Robot execution options）。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>运动规划（Motion planning）</td><td>末端位姿步进（EEF step，<code>eef_step</code>）</td><td>末端执行器逐步运动；CuRobo 则规划考虑碰撞的连续运动。</td></tr>
+    <tr><td>执行方式（Execution route）</td><td>单桌面机器人（Single desktop）</td><td>由任务的机器人决定：单桌面机器人、单移动机器人或两台机器人的集中式协作。</td></tr>
+    <tr><td>允许模型主动放弃（Allow model to give up）</td><td>关闭</td><td>允许模型提前结束它的 episode。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="budgets-and-termination">预算与终止</h2>
+<p>预算属于已保存的任务（<a href="specify.html#field-reference">第 0 步</a>），因此每个模型都在相同的限制下接受评测。当任务成功或自行停止，或者达到某项限制时，episode 就会结束：动作步数、仿真时间、决策轮数、模型调用次数或墙钟时间。墙钟从第一次观察开始计时，包括等待模型的时间。</p>
+<table>
+  <thead><tr><th>R02 预算</th><th>值</th></tr></thead>
+  <tbody>
+    <tr><td>动作步数</td><td>2,500，控制频率 25 Hz，物理频率 250 Hz</td></tr>
+    <tr><td>仿真时间</td><td>100 s</td></tr>
+    <tr><td>决策轮数</td><td>2,500</td></tr>
+    <tr><td>墙钟时间</td><td>86,400 s（24 小时），只用来防止卡死</td></tr>
+    <tr><td>模型调用次数</td><td>不限</td></tr>
+  </tbody>
+</table>
+
+<h2 id="evaluation-rules">评测统一规则</h2>
+<p>所有模型系列和机器人配置都按同一套规则评测，因此分数比较的是模型，而不是各家的适配方式。</p>
+<table>
+  <thead><tr><th>规则</th><th>每个模型得到的内容</th></tr></thead>
+  <tbody>
+    <tr><td>系统提示</td><td>每个 episode 一份，由 Studio 生成，所有模型系列原样使用：规则、机器人、观察、限制、操作建议、机型说明、机器人工具和决策格式。</td></tr>
+    <tr><td>观察</td><td>每次决策一条用户消息：任务指令、剩余动作步数，以及每台机器人上一个动作的反馈、实测状态和三路相机图像。任务参考图随第一次观察发送，每次压缩后再发一次。</td></tr>
+    <tr><td>回复</td><td>一个 JSON 对象，每台机器人一个键，写明它的一个工具和该工具的参数；单台机器人就是只有一台的团队。机器人工具只在系统提示里声明一次。</td></tr>
+    <tr><td>无效回复</td><td>无法解析的回复，或无法按原样执行的动作（例如目标超出机器人的范围），会收到 <code>invalid reply: &lt;error&gt;</code>。同一次决策中的第三次无效回复会结束 episode，按模型失败计。</td></tr>
+    <tr><td>反馈</td><td>每台机器人上一个动作的结果是 completed、partial、refused、failed 或 stopped 之一，并附实际运行的动作步数；除 completed 外还附原因。如果什么都没动，下一条消息只有文字。</td></tr>
+    <tr><td>图片与压缩</td><td>每次请求最多 100 张图片，这是评测的默认值。下一次观察会超过这个数时，由模型自己的客户端用它自己的摘要提示压缩上下文；Studio 不写摘要，也不改历史。不设 token 阈值，各客户端也会在自己的 token 上限处压缩。</td></tr>
+    <tr><td>客户端工具</td><td>没有。模型只看到系统提示里的机器人工具；在 Studio 中转请求的线路上，客户端自己声明的工具在请求到达 API 之前去掉。ChatGPT 和 Amazon Bedrock 上由 Codex 自己连接 API，它自带的工具声明会到达模型。</td></tr>
+    <tr><td>请求核对</td><td>每次请求都必须带着完整的系统提示，每次决策请求还必须带着完整的当前观察。没通过核对时，episode 按基础设施失败停止，不计分。在 Studio 中转请求的线路上，这个请求不会发出；ChatGPT 和 Amazon Bedrock 上，每轮结束后核对 Codex 记录的对话。</td></tr>
+    <tr><td>时间</td><td>任务的墙钟上限包含等待模型和限流的时间。RoboCha-40 把它设为 24 小时，只防卡死，决策轮数上限等于动作预算。</td></tr>
+    <tr><td>回执</td><td>每个模型会话写一份 <code>receipt.json</code>：客户端及版本、模型、思考强度、回复格式的约束方式、请求核对结果、客户端声明的工具（Studio 不中转请求的线路上为 null）、图片阈值、每次压缩前后的图片数，以及限流等待时长。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="live-view">实时画面</h2>
+<figure>
+  <img src="../../assets/img/workflow/evaluate-live.webp" width="1640" height="622" data-full="../../assets/img/workflow/evaluate-live-full.webp"
+       alt="R02 评测中 ARX X5 的实时相机：数字块棋盘的左腕相机、主相机和右腕相机画面。">
+  <figcaption>R02 评测中策略看到的画面：两个腕部相机和头部相机。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p><strong>实时相机</strong>（Live cameras）显示策略接收的每个相机的最新观察，模型思考期间保持该画面。<strong>3D 场景</strong>（3D scene）跟随仿真；拖动即可环绕查看。<strong>取消运行</strong>（Cancel run）会停止 episode，并保留已记录的内容。</p>
+
+<h2 id="cli">CLI</h2>
+<div class="cmd">
+<pre><code>embodied-studio eval submit --project &lt;project-id&gt; --profiles deploy/profiles.json --profile vlm --task-id R02 --version 0.1.0 --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>在 Studio 中把对已保存任务的评测加入队列；它会出现在运行记录中。</p>
+<dl>
+  <dt><code>--profile</code></dt><dd>策略配置：<code>vlm</code>、<code>mobile-vlm</code> 或 <code>centralized</code>。</dd>
+  <dt><code>--task-id</code>、<code>--version</code></dt><dd>项目中的已保存任务；也可以用 <code>--package</code> 指定一个已恢复的包。</dd>
+  <dt><code>--vlm-connection</code>、<code>--vlm-model</code>、<code>--vlm-effort</code></dt><dd>被评测模型及其思考强度。</dd>
+  <dt><code>--vlm-planning-mode</code></dt><dd><code>eef_step</code> 或 <code>curobo_continuous</code>。</dd>
+  <dt><code>--compact-images</code></dt><dd>图片压缩阈值，与面板相同：填整数张数，或填 <code>null</code> 为原生压缩（默认 100）。</dd>
+  <dt><code>--vlm-allow-give-up</code></dt><dd>允许模型提前结束它的 episode（默认关闭）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio eval run --config deploy/vlm.json --task-package R02-runtime.zip --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>在当前终端中运行一次评测（不进入运行记录），并写出结果。它使用正在运行的 Studio 的模型服务，或用 <code>models serve --config deploy/vlm-server.json</code> 启动的模型服务。</p>
+<dl>
+  <dt><code>--config</code></dt><dd>由 <code>environment configure</code> 生成的评测配置。</dd>
+  <dt><code>--task-package</code></dt><dd>Runtime ZIP 或已保存任务的目录。</dd>
+  <dt><code>--results-root</code></dt><dd>结果的写入位置（默认 <code>results/</code>）。</dd>
+  <dt><code>--dry-run</code></dt><dd>只解析这次运行的配置，不加载仿真器和模型。</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="edit.html"><small>上一页</small>第 3 步 · 编辑</a>
+  <a class="forward" href="results.html"><small>下一页</small>第 5 步 · 结果</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

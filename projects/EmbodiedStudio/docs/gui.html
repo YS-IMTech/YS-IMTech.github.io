@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI Guide — Embodied Studio</title>
+<link rel="stylesheet" href="assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="get-started.html">Get Started</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="gui.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/gui.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="gui.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/gui.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="index.html">Overview</a></li><li><a href="get-started.html">Get Started</a></li><li><a href="installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="workflow/index.html">Workflow</a></li><li><a href="workflow/specify.html">Step 0 · Specify</a></li><li><a href="workflow/build.html">Step 1 · Build</a></li><li><a href="workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="workflow/edit.html">Step 3 · Edit</a></li><li><a href="workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="robocha-40/precision.html">P · Precision</a></li><li><a href="robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="gui.html" aria-current="page">GUI Guide</a></li><li><a href="cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="reference/packages.html">Task Packages</a></li><li><a href="reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Guides</p>
+<h1>GUI Guide</h1>
+<p class="lead">A tour of Studio in the browser: the tutorial video, the parts of the window, and where each panel is explained.</p>
+
+<h2 id="tutorial-video">Tutorial Video</h2>
+<p>R02 from its task input to its results: build, review and save, then evaluate an MLLM policy. Long waits are skipped.</p>
+<video id="tutorial" controls preload="metadata" playsinline poster="assets/video/gui-tutorial-poster.webp?v=0.0.0" width="1920" height="1080" data-captions="gui-tutorial">
+  <source src="assets/video/gui-tutorial.mp4?v=0.0.0" type="video/mp4">
+</video>
+<script src="assets/video/gui-tutorial.captions.js?v=0.0.0"></script>
+<ol class="chapters" data-video="tutorial" aria-label="Chapters">
+  <li><button type="button" data-seek="0"><time>0:00</time>Intro</button></li>
+  <li><button type="button" data-seek="15.7"><time>0:16</time>Task input</button></li>
+  <li><button type="button" data-seek="35.5"><time>0:36</time>Build</button></li>
+  <li><button type="button" data-seek="63.7"><time>1:04</time>Review &amp; Save</button></li>
+  <li><button type="button" data-seek="85.8"><time>1:26</time>Evaluate</button></li>
+  <li><button type="button" data-seek="102.7"><time>1:43</time>Results</button></li>
+</ol>
+
+<h2 id="interface-tour">Interface Tour</h2>
+<figure>
+  <img src="assets/img/gui/interface-tour.webp" width="1920" height="1080"
+       alt="The Studio window with six numbered areas: projects, run history, stage tabs, the scene preview, the authoring agent settings, and the Environment, Accounts and language controls.">
+  <figcaption>Studio after building R02. Select the image to see it at full size.</figcaption>
+</figure>
+<ol class="steps">
+  <li><strong>Projects.</strong> A project keeps its builds, saved versions and evaluations. <strong>＋</strong> creates one; its <strong>⋯</strong> menu deletes it with all its files.</li>
+  <li><strong>Run history.</strong> Every build and evaluation of the project, with its model and state. Select one to open it.</li>
+  <li><strong>Stages.</strong> <strong>01 Build / Edit</strong>, <strong>02 Review / Save</strong>, <strong>03 Evaluate</strong> and <strong>04 Results</strong> follow the workflow.</li>
+  <li><strong>The stage itself.</strong> On Build / Edit: the task input, the scene preview and the box for changes.</li>
+  <li><strong>The stage's settings.</strong> On Build / Edit: the authoring agent and the critics.</li>
+  <li><strong>Environment, Accounts and language.</strong> The server and its checks, the model connections, and English or Chinese.</li>
+</ol>
+
+<h2 id="panels">Panels</h2>
+<table>
+  <thead><tr><th>Stage</th><th>Panels</th><th>Explained in</th></tr></thead>
+  <tbody>
+    <tr><td>01 Build / Edit</td><td>Task input · Scene preview · Object properties · What would you like to change? · Build evidence · Run events &amp; logs · Authoring Agent · Independent Critics · Build limits &amp; self-review · Appearance refinement</td><td><a href="workflow/build.html">Build</a>, <a href="workflow/edit.html">Edit</a></td></tr>
+    <tr><td>02 Review / Save</td><td>Task specification &amp; scoring · Inspect review evidence · Build usage · Current task · Version history</td><td><a href="workflow/review.html">Review &amp; Save</a></td></tr>
+    <tr><td>03 Evaluate</td><td>Single task · RoboCha-40 batch · Evaluation setup · Evaluation settings · Live cameras · 3D scene</td><td><a href="workflow/evaluate.html">Evaluate</a></td></tr>
+    <tr><td>04 Results</td><td>Evaluation results · Evaluation history · Episode playback · Episode budget · Calls, usage &amp; configuration · What's in the result bundle?</td><td><a href="workflow/results.html">Results</a></td></tr>
+    <tr><td>Environment</td><td>Runtime · Policy services · Check &amp; save</td><td><a href="installation.html#environment-check">Installation</a></td></tr>
+    <tr><td>Accounts</td><td>Found on this host · Add ChatGPT account · Add API connection</td><td><a href="installation.html#model-connections">Installation</a></td></tr>
+  </tbody>
+</table>
+
+<nav class="next" aria-label="Next">
+  <a href="robocha-40/c10.html"><small>Previous</small>C10 Cooperative Rail Cart Routing</a>
+  <a class="forward" href="cli.html"><small>Next</small>CLI Reference</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="index.html">Overview</a></footer>
+<script src="assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

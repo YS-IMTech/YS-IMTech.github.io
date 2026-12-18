@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 0 步 · 编写任务 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/specify.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/specify.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/specify.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/specify.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html" aria-current="page">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 0 步</p>
+<h1>编写任务</h1>
+<p class="lead">任务规格由一个 <code>task.yaml</code> 和其中引用的参考图组成。它说明要构建什么、机器人看到什么和做什么，以及任务如何评分。</p>
+
+<h2 id="task-input">任务输入</h2>
+<p>把 <code>task.yaml</code> 放在 ZIP 的顶层（最大 64 MiB），并与它的参考图和可选附件一起打包。Studio 在<strong>任务输入</strong>（Task input）处接收这个 ZIP；CLI 也接受目录，例如仓库中的 <code>examples/r02</code>。</p>
+<pre><code>R02.zip
+├── task.yaml
+└── references/
+    └── r02-puzzle.png</code></pre>
+
+<h2 id="example-r02">示例：R02</h2>
+<figure>
+  <img src="../../assets/img/workflow/r02-reference.webp" width="1200" height="900"
+       alt="R02 的参考图：一块 4×4 数字块棋盘，后方的目标显示屏按顺序显示 1 到 15。">
+  <figcaption><code>references/r02-puzzle.png</code>：初始棋盘和后方的目标显示屏。</figcaption>
+</figure>
+<pre><code>task:
+  id: R02
+  title: Sliding Number Puzzle
+
+references:
+  - id: initial
+    file: references/r02-puzzle.png
+    description: Initial board arrangement and rear goal display.
+
+scene:
+  description: |-
+    Place a fixed 4×4 board on a 1.30 m × 1.10 m × 0.04 m table. …
+  interactions:
+    - id: physical_sliding
+      description: |-
+        Robot contact pushes tiles along the slots. …
+
+robots:
+  - preset: arx_x5
+    setup: |-
+      Use one canonical dual-arm ARX X5 with preset initial joints. …
+
+evaluation:
+  goal: The fifteen numbered tiles are settled in their target cells and the lower-right cell is empty.
+  rules: |-
+    Start from the fixed board with no randomization. The initial score is 0. …
+  scoring:
+    description: |-
+      Score = 100 × K / 15. K is the number of correctly numbered tiles that
+      are unambiguously in their target cells, supported by the deck and
+      settled, also while the robot touches it. …
+  episode:
+    max_action_steps: 2500
+    max_simulation_seconds: 100
+    max_decision_cycles: 2500
+    episode_wall_time_s: 86400
+    control_frequency_hz: 25
+    physics_frequency_hz: 250
+  policy_inputs:
+    instruction: >-
+      Slide the numbered tiles within the board to match the rear goal display: …</code></pre>
+
+<h2 id="writing-guide">编写指南</h2>
+<table>
+  <thead><tr><th>部分</th><th>写什么</th><th>R02 示例</th><th>提示</th></tr></thead>
+  <tbody>
+    <tr><td><code>task</code></td><td>标题；如果任务已有 ID，也写上 ID</td><td><code>R02</code>，数字华容道</td><td>ID 会成为包名。</td></tr>
+    <tr><td><code>references</code></td><td>场景的图片或视频；其中一个标记为初始状态</td><td>一张展示初始棋盘和目标显示屏的图片</td><td>为关键部件补充细节视图。</td></tr>
+    <tr><td><code>scene</code></td><td>物体及其尺寸和位置；它们如何运动</td><td>棋盘、数字块和滑槽及其尺寸；数字块沿导向滑槽滑动</td><td>写明数值和单位；Agent 会按你写的内容构建。</td></tr>
+    <tr><td><code>robots</code></td><td>预设、启用的机械臂和摆放位置</td><td>一台双臂 ARX X5，位于标准底座位置</td><td>一到两台机器人：<code>arx_x5</code> 或 <code>r1pro</code>。</td></tr>
+    <tr><td><code>evaluation.goal</code></td><td>用一句话描述最终状态</td><td>全部十五个数字块都稳定停在各自的格中</td><td>写成评审能够检查的形式。</td></tr>
+    <tr><td><code>evaluation.rules</code></td><td>允许做什么，什么会结束 episode</td><td>任一机械臂都可以推动；复原完成、预算用尽或停止时结束</td><td>也要写明哪些情况不会结束 episode。</td></tr>
+    <tr><td><code>evaluation.scoring</code></td><td>0–100 分如何计算</td><td>按已稳定的数字块计算 100 × K / 15</td><td>部分得分让结果可以相互比较。</td></tr>
+    <tr><td><code>evaluation.episode</code></td><td>预算和控制频率</td><td>2,500 个动作、仿真 100 s、25 Hz 控制</td><td>省略的限制即为不限。</td></tr>
+    <tr><td><code>evaluation.policy_inputs</code></td><td>被评测模型读到的指令</td><td>Slide the numbered tiles within the board to match the rear goal display: …</td><td>除了每台机器人的相机画面和测得的状态，只有这段文字和选定的参考会传给模型。</td></tr>
+    <tr><td><code>attachments</code></td><td>Agent 可以读取的其他文件</td><td>—</td><td>每个附件都需要一段描述。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="field-reference">字段参考</h2>
+<p>依据 <code>tasks/task_input.py</code> 中的校验规则整理。未知字段会被拒绝；默认值由 Studio 填入，并在校验结果中显示。</p>
+<table>
+  <thead><tr><th>字段</th><th>必填</th><th>类型</th><th>含义</th><th>使用方</th></tr></thead>
+  <tbody>
+    <tr><td><code>task.title</code></td><td>是</td><td>文本</td><td>任务名称</td><td>Studio、构建 Agent</td></tr>
+    <tr><td><code>task.id</code></td><td>否（自动分配）</td><td>标识符</td><td>任务标识和包名</td><td>Studio、任务包</td></tr>
+    <tr><td><code>references[]</code></td><td>是，一个或多个</td><td>列表</td><td>场景素材；其中一个为初始状态</td><td>构建 Agent、评审</td></tr>
+    <tr><td><code>references[].file</code></td><td>是</td><td>路径</td><td>ZIP 中的图片或视频</td><td>构建 Agent、评审</td></tr>
+    <tr><td><code>references[].id</code></td><td>有多个参考时</td><td>标识符</td><td>参考名称；默认 <code>initial</code></td><td>Studio、<code>vlm_context</code></td></tr>
+    <tr><td><code>references[].role</code></td><td>否</td><td><code>initial</code> · <code>detail</code> · <code>goal</code> · <code>demonstration</code></td><td>该参考展示的内容</td><td>构建 Agent、评审</td></tr>
+    <tr><td><code>references[].frame_time_s</code></td><td>初始参考为视频时</td><td>秒</td><td>展示初始状态的那一帧</td><td>构建 Agent</td></tr>
+    <tr><td><code>references[].description</code></td><td>否</td><td>文本</td><td>需要关注的内容</td><td>构建 Agent、评审</td></tr>
+    <tr><td><code>scene.description</code></td><td>是</td><td>文本</td><td>物体、尺寸和摆放</td><td>构建 Agent、外观审阅</td></tr>
+    <tr><td><code>scene.interactions[]</code></td><td>否</td><td>id、description 列表</td><td>机构和物理行为</td><td>构建 Agent、任务质量审阅</td></tr>
+    <tr><td><code>robots[]</code></td><td>是，一到两个</td><td>列表</td><td>机器人清单</td><td>平台、构建 Agent</td></tr>
+    <tr><td><code>robots[].preset</code></td><td>是</td><td><code>arx_x5</code> · <code>r1pro</code></td><td>机器人型号</td><td>平台</td></tr>
+    <tr><td><code>robots[].id</code></td><td>否</td><td>标识符</td><td>默认 <code>robot0</code>、<code>robot1</code></td><td>平台、评分</td></tr>
+    <tr><td><code>robots[].active_arms</code></td><td>否</td><td><code>left</code> · <code>right</code> · <code>both</code></td><td>由策略控制的机械臂；默认 <code>both</code></td><td>平台、被评测模型</td></tr>
+    <tr><td><code>robots[].setup</code></td><td>否</td><td>文本</td><td>摆放位置、初始关节、相机</td><td>构建 Agent</td></tr>
+    <tr><td><code>evaluation.goal</code></td><td>是</td><td>文本</td><td>成功条件</td><td>构建 Agent、评审</td></tr>
+    <tr><td><code>evaluation.rules</code></td><td>否</td><td>文本</td><td>允许的动作和终止条件</td><td>构建 Agent、任务质量审阅</td></tr>
+    <tr><td><code>evaluation.scoring.description</code></td><td>否</td><td>文本</td><td>0–100 分的评分细则；未填写时成功即得 100 分</td><td>构建 Agent、任务质量审阅</td></tr>
+    <tr><td><code>evaluation.episode.max_action_steps</code></td><td>是</td><td>整数</td><td>每个 episode 执行的控制动作数</td><td>平台预算</td></tr>
+    <tr><td><code>evaluation.episode.max_simulation_seconds</code></td><td>否</td><td>秒</td><td>仿真时间上限</td><td>平台预算</td></tr>
+    <tr><td><code>evaluation.episode.episode_wall_time_s</code></td><td>否</td><td>秒</td><td>墙钟时间上限，包括模型等待</td><td>平台预算</td></tr>
+    <tr><td><code>evaluation.episode.max_decision_cycles</code></td><td>否</td><td>整数</td><td>每个 episode 的模型决策次数</td><td>平台预算</td></tr>
+    <tr><td><code>evaluation.episode.control_frequency_hz</code></td><td>否</td><td>Hz</td><td>默认 ARX 为 25，R1 Pro 为 30</td><td>平台</td></tr>
+    <tr><td><code>evaluation.episode.physics_frequency_hz</code></td><td>否</td><td>Hz</td><td>ARX 为 250，R1 Pro 为 120；须为控制频率的整数倍</td><td>平台</td></tr>
+    <tr><td><code>evaluation.episode.vlm.max_calls</code></td><td>否</td><td>整数</td><td>每个 episode 的模型调用次数</td><td>平台预算</td></tr>
+    <tr><td><code>evaluation.policy_inputs.instruction</code></td><td>是</td><td>文本</td><td>展示给被评测模型的指令</td><td>被评测模型</td></tr>
+    <tr><td><code>evaluation.policy_inputs.vlm_context.goal_reference_ids</code></td><td>否</td><td>参考 id</td><td>展示给模型的目标图片</td><td>被评测模型</td></tr>
+    <tr><td><code>evaluation.policy_inputs.vlm_context.demonstration_reference_ids</code></td><td>否</td><td>参考 id</td><td>展示给模型的演示</td><td>被评测模型</td></tr>
+    <tr><td><code>attachments[].file</code>、<code>.description</code></td><td>有附件时两者都必填</td><td>路径、文本</td><td>辅助文件</td><td>构建 Agent</td></tr>
+  </tbody>
+</table>
+
+<h2 id="validation">校验</h2>
+<p>在构建之前先校验规格；这一步不会构建任何内容，也不会调用模型。</p>
+<div class="cmd">
+<pre><code>embodied-studio task request validate --source examples/r02</code></pre>
+<p>检查任务规格，并显示 Studio 填入的值。不会构建任何内容，也不会调用模型。</p>
+<dl>
+  <dt><code>--source</code></dt><dd>Task Input ZIP 或目录。</dd>
+</dl>
+</div>
+<p>结果会列出各文件及其 SHA-256，以及解析后的取值，包括 Studio 填入的值：</p>
+<pre><code>{
+  "task": {"id": "R02", "title": "Sliding Number Puzzle"},
+  "status": "input_validated",
+  "resolved_defaults": {
+    "max_action_steps": 2500, "max_simulation_seconds": 100, "max_decision_cycles": 2500,
+    "episode_wall_time_s": 86400, "vlm": {"max_calls": null},
+    "control_frequency_hz": 25, "physics_frequency_hz": 250, "physics_steps_per_action": 10,
+    "robot_roster": [{"preset": "arx_x5", "id": "robot0", "active_arms": "both", …}],
+    "scoring_source": "provided_requires_review", …
+  }, …
+}</code></pre>
+
+<nav class="next" aria-label="翻页">
+  <a href="index.html"><small>上一页</small>工作流程</a>
+  <a class="forward" href="build.html"><small>下一页</small>第 1 步 · 构建</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 步 · 构建 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/build.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/build.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/build.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/build.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html" aria-current="page">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 1 步</p>
+<h1>构建</h1>
+<p class="lead">构建 Agent 把你的任务规格变成仿真任务；在你审阅之前，两个独立评审会先审阅它。</p>
+
+<figure>
+  <img src="../../assets/img/workflow/build-preview.webp" width="1624" height="856" data-full="../../assets/img/workflow/build-full.webp"
+       alt="R02 的场景预览：机器人头部相机的原生渲染画面，显示数字块棋盘、目标显示屏和两个夹爪；下方是场景、参考图和灰模视图。">
+  <figcaption>R02 的场景预览：机器人头部相机的原生渲染画面。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>打开项目，停留在 <strong>01 构建 / 编辑</strong>（Build / Edit）。在<strong>任务输入</strong>（Task input）下选择 Task Input ZIP：<code>task.yaml</code> 及其参考图（<a href="specify.html">第 0 步</a>）。</li>
+  <li>在<strong>任务构建 Agent</strong>（Authoring Agent）下，选择连接、模型和思考强度。</li>
+  <li>在<strong>独立审阅</strong>（Independent Critics）下，保持两个评审都开启，或关闭其中一个。</li>
+  <li>点击<strong>构建任务</strong>（Build task）。之后可以关闭页面，构建会在服务器上继续进行。</li>
+</ol>
+
+<h2 id="authoring-agent">构建 Agent</h2>
+<p>构建 Agent 在 Blender 中编写场景，在原生仿真器中运行它，编写规则和评分，并修复自身检查发现的问题。它使用你选择的连接，并通过所选模型系列的 Agent 运行时运行：GPT 模型用 Codex，Claude 模型用 Claude Agent SDK。</p>
+<figure>
+  <img src="../../assets/img/workflow/build-agent.webp" width="1352" height="846" data-full="../../assets/img/workflow/build-agent-full.webp"
+       alt="任务构建 Agent：Agent 运行时 Codex，模型连接 Amazon Bedrock，模型 GPT-6 Astra 标为已验证，思考强度 high，以及“验证模型”按钮。">
+  <figcaption>R02 的构建 Agent：Amazon Bedrock、GPT-6 Astra、high 思考强度。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>模型连接（Connection）</td><td>你在这个浏览器里上次选的连接；其次是部署配置中的构建连接；都没有时是第一个可用连接</td><td>运行构建 Agent 和评审的账号。</td></tr>
+    <tr><td>模型（Model）</td><td>GPT-6 Astra</td><td>构建并修复任务的模型。</td></tr>
+    <tr><td>思考强度（Thinking effort）</td><td>high</td><td>Agent 每一轮的推理深度。</td></tr>
+  </tbody>
+</table>
+<p>连接列出的每个 GPT 和 Claude 模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）。Studio 会按连接记住你上次选的模型和思考强度，初始值来自 <code>configs/agent.json</code>；运行记录中选中的构建（包括打开页面时自动选中的）会显示它所用的模型和思考强度。每个选项都显示状态：<strong>已验证</strong>、<strong>尚未验证</strong>或<strong>不支持图片输入</strong>，最后一种不能选择。<strong>验证模型</strong>（Verify model）用所选模型和思考强度发送一次请求；构建开始前也会先检查尚未验证的模型。所选设置会随构建保存，继续构建时沿用；继续构建需使用同一系列的模型，评审也在同一运行时上运行。</p>
+
+<h2 id="independent-critics">独立审阅</h2>
+<p>每个评审都在独立于构建 Agent 的会话中运行，并报告它发现的问题；随后由 Agent 修复任务。<strong>外观审阅</strong>（Appearance Critic）对照规格和参考图检查场景。<strong>任务质量审阅</strong>（Task-Quality Critic）检查行为、规则、评分和执行。</p>
+<figure>
+  <img src="../../assets/img/workflow/build-critics.webp" width="1012" height="632" data-full="../../assets/img/workflow/build-critics-full.webp"
+       alt="独立审阅：外观审阅和任务质量审阅均已开启；物理验证设为核心物理验证。">
+  <figcaption>两个评审均已开启，并使用核心物理验证（Core physical verification）。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>外观审阅</td><td>开启</td><td>对照规格和参考图检查场景。</td></tr>
+    <tr><td>任务质量审阅</td><td>开启</td><td>检查任务行为、评分和执行。</td></tr>
+    <tr><td>物理验证（Physical validation）</td><td>基础审阅（Basic review）</td><td>物理行为的证明：不新增、核心机构，或列出的检查项。</td></tr>
+    <tr><td>最多验证轮数（Maximum validation rounds）</td><td>1</td><td>在审阅时间内收集证据的轮数。</td></tr>
+    <tr><td>最多修复轮数（Maximum repair rounds）</td><td>3</td><td>任务首次通过运行检查后的修复次数。</td></tr>
+    <tr><td>审阅返修时间预算（Review time budget）</td><td>7,200 s</td><td>审阅与修复的时间，不含等待你操作的时间。</td></tr>
+  </tbody>
+</table>
+
+<p><strong>基础审阅</strong>只依据构建已有的证据做出判断。<strong>核心物理验证</strong>还要求证明主要机构确实有效，只有取得这些证明后才交付构建结果。对于 R02，构建必须在仿真器中展示：单个数字块和一整行数字块能沿滑槽被推动，每个数字块都由底板支撑，夹爪撤开后被推动的数字块保持不动。</p>
+
+<h2 id="build-limits">构建限制</h2>
+<p>展开<strong>构建限制与作者自查</strong>（Build limits &amp; self-review），或展开<strong>外观精修</strong>（Appearance refinement）并勾选<strong>自定义本次构建</strong>（Customize for this build），即可为单次构建修改以下设置。正在运行的构建保持它启动时的设置。</p>
+<table>
+  <thead><tr><th>设置</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td>额外作者自查（Extra author self-review）</td><td>关闭</td><td>构建 Agent 额外进行一次自查。</td></tr>
+    <tr><td>构建总时间（Total build time）</td><td>不限</td><td>为构建、检查和修复的总时长设置上限。</td></tr>
+    <tr><td>外观精修 · 额外复查轮数（Extra rounds）</td><td>3</td><td>满足要求之后的视觉打磨。</td></tr>
+    <tr><td>外观精修 · 允许提前结束（Allow early finish）</td><td>开启</td><td>允许构建 Agent 在完成全部轮次前结束精修。</td></tr>
+    <tr><td>外观精修 · 总预算（Total budget）</td><td>600 s</td><td>所有精修轮次的总时间。</td></tr>
+  </tbody>
+</table>
+<p>部署还会限制单个步骤的时长，可用 <code>environment configure</code> 设置：</p>
+<table>
+  <thead><tr><th>选项</th><th>默认值</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><code>--timeout</code></td><td>600 s</td><td>构建 Agent 或评审的单轮时长，不含工具运行时间。</td></tr>
+    <tr><td><code>--build-timeout</code></td><td>180 s</td><td>单次 Blender 构建。</td></tr>
+    <tr><td><code>--native-timeout</code></td><td>1,800 s</td><td>单次原生仿真器检查。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="running-a-build">运行构建</h2>
+<figure>
+  <img src="../../assets/img/workflow/build-input.webp" width="1618" height="634" data-full="../../assets/img/workflow/build-input-full.webp"
+       alt="任务输入：导入任务规格，已选择 Task Input ZIP R02.zip，使用服务端目录，以及构建任务按钮。">
+  <figcaption>选择 R02.zip 作为 Task Input ZIP；点击「构建任务」开始构建。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p>构建运行期间，运行工具栏会显示它的状态和<strong>取消运行</strong>（Cancel run）；侧栏中的<strong>运行记录</strong>（Run history）会列出该构建及其模型。Agent 分轮工作：构建场景、进行原生检查，并一直继续，直到任务可以审阅为止。随后评审进行审阅，Agent 修复它们报告的问题。</p>
+<p class="note">R02（本示例）使用 Amazon Bedrock 上的 GPT-6 Astra，耗时 <strong>75 分钟</strong>，消耗 <strong>3050 万个 token</strong>，其中三分之二是缓存输入。在核心物理验证下，任务质量审阅占用了其中 54 分钟。</p>
+
+<h2 id="scene-preview">场景预览</h2>
+<p><strong>场景</strong>（Scene）显示最新的原生渲染，<strong>参考图</strong>（Reference）显示你提供的参考图，<strong>灰模</strong>（Clay）显示不带材质的几何体，<strong>3D</strong> 是可以旋转的交互视图。<strong>其他视图与历史预览</strong>（Other views &amp; earlier previews）保留本次构建中较早的每一次渲染。</p>
+
+<h2 id="build-evidence">构建证据</h2>
+<p><strong>构建证据</strong>（Build evidence）汇集构建产生的内容：原生检查、规则检查、评审报告，以及评审审阅过的场景候选。<strong>事件与日志</strong>（Run events &amp; logs）实时显示 Agent 的每一轮及其工具调用。</p>
+
+<h2 id="clarifications">澄清问题</h2>
+<p>如果规格中有尚未确定的选择，Agent 会提问。问题会连同它给出的选项一起显示在阶段上方；选择其中一项，或在预览下方的输入框中描述修改，然后点击<strong>应用修改</strong>（Apply change）。构建会在同一会话中、使用同一模型继续。</p>
+
+<h2 id="cli">CLI</h2>
+<p>在 Studio 服务器的终端中完成同样的构建。这些命令把工作排入正在运行的 Studio（<code>studio start</code>）的队列，并输出 JSON。</p>
+<div class="cmd">
+<pre><code>embodied-studio studio project "R02 · Sliding Number Puzzle"</code></pre>
+<p>创建一个 Studio 项目并输出它的 ID。</p>
+<dl>
+  <dt><code>title</code></dt><dd>在 Studio 中显示的项目名称。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task build --project &lt;project-id&gt; --profiles deploy/profiles.json --source examples/r02 --connection chatgpt --model gpt/gpt-6-astra --effort high</code></pre>
+<p>用构建 Agent 和两个评审，把这份任务规格的构建加入队列。</p>
+<dl>
+  <dt><code>--project</code></dt><dd>保存该构建及其版本的 Studio 项目。</dd>
+  <dt><code>--profiles</code></dt><dd>由 <code>environment configure</code> 写入的部署配置。</dd>
+  <dt><code>--source</code></dt><dd>Task Input ZIP 或目录（<a href="specify.html">第 0 步</a>）。</dd>
+  <dt><code>--connection</code>、<code>--model</code>、<code>--effort</code></dt><dd>构建 Agent 的连接、模型和思考强度，与任务构建 Agent 面板一致（默认使用部署配置）。</dd>
+  <dt><code>--physical-validation</code></dt><dd><code>basic</code>（默认）、<code>core</code>，或 <code>custom</code> 并配合 <code>--physical-check</code>。</dd>
+  <dt><code>--no-appearance-critic</code>、<code>--no-quality-review</code></dt><dd>关闭对应的评审。</dd>
+  <dt><code>--quality-repair-rounds</code>、<code>--quality-seconds</code></dt><dd>修复轮数（默认 3）和审阅时间（默认 7,200 s）。</dd>
+  <dt><code>--construction-seconds</code></dt><dd>构建总时间上限（默认不限）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task state --project &lt;project-id&gt; --profiles deploy/profiles.json</code></pre>
+<p>显示项目的场景候选、已准备的审阅和已保存版本。</p>
+<dl>
+  <dt><code>--project</code>、<code>--profiles</code></dt><dd>同上。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task continue --project &lt;project-id&gt; --profiles deploy/profiles.json --resume &lt;run-id&gt; --prompt-file answer.txt</code></pre>
+<p>在同一构建会话中继续，附上你对问题的回答或一项修改。</p>
+<dl>
+  <dt><code>--resume</code></dt><dd>要继续的构建运行：构建作业的 <code>result.id</code>。</dd>
+  <dt><code>--prompt-file</code></dt><dd>写有回答或修改的文本文件。</dd>
+  <dt><code>--edit-scene</code></dt><dd>允许修改场景本身，而不只是任务规则和配置。</dd>
+</dl>
+</div>
+<p>全部选项见 <a href="../cli.html#task">CLI 参考</a>。</p>
+
+<nav class="next" aria-label="翻页">
+  <a href="specify.html"><small>上一页</small>第 0 步 · 编写任务</a>
+  <a class="forward" href="review.html"><small>下一页</small>第 2 步 · 审阅与保存</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

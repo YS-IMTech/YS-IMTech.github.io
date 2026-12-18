@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D08 打地鼠 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d08.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d08.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d08.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d08.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a><ul class="nav-sub"><li><a href="../robocha-40/d01.html">D01 双臂倾板滚球迷宫</a></li><li><a href="../robocha-40/d02.html">D02 动态抓球入碗</a></li><li><a href="../robocha-40/d03.html">D03 环形传送带分拣</a></li><li><a href="../robocha-40/d04.html">D04 双臂颗粒定量倾倒</a></li><li><a href="../robocha-40/d05.html">D05 持拍击球过门线</a></li><li><a href="../robocha-40/d06.html">D06 大小球分类入孔</a></li><li><a href="../robocha-40/d07.html">D07 持拍颠乒乓球</a></li><li><a href="../robocha-40/d08.html" aria-current="page">D08 打地鼠</a></li><li><a href="../robocha-40/d09.html">D09 弹簧滑车定点停靠</a></li><li><a href="../robocha-40/d10.html">D10 转盘投球入杯</a></li></ul></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · D · 动态操作</p>
+<h1 class="task-title"><span>D08</span> 打地鼠</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/D08.webp" width="560" height="460" alt="D08：打地鼠">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="dynamic.html">D · 动态操作</a></dd>
+  <dt>难度等级</dt><dd>L1</dd>
+  <dt>机器人配置</dt><dd>一台双臂 ARX X5</dd>
+  <dt>预算</dt><dd>650 个动作步 · 仿真 26 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>打地鼠机上有四个按 2 × 2 排列的地鼠头，开局时全部缩着。游戏共八轮，每 3 秒一轮，每轮只升起一个；出现顺序是固定的，但事先不会告诉机器人。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>每轮在 2 秒窗口内用任一夹爪碰到升起的地鼠头，同时不能碰到别的地鼠头。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>考验的是看清升起的是哪个地鼠头，并在它的 2 秒窗口内碰到它；该轮开始时就已停在这个洞上方的夹爪不算数。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Touch the currently exposed active mole with either gripper during its window in as many of the eight rounds as possible. Avoid touching other mole heads. Contact alone is sufficient; pressing down or holding is not required. A gripper that is already over a mole's hole when that mole's round starts does not count in that round.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>每轮 +12.5</td><td>夹爪在 2 秒窗口内碰到当轮升起的地鼠头</td></tr>
+    <tr><td>100</td><td>八轮全部命中</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>轻轻碰到就算，每轮最多计一次。</li><li>某轮开始时已经停在当轮地鼠洞上方的夹爪，这一轮碰到它不得分；另一只夹爪照样可以得分。</li><li>模型思考时仿真暂停，所以地鼠的 2 秒窗口只在动作执行时计时；每个动作持续 40 ms。</li><li>超时没碰到，或先碰到了别的地鼠头，该轮记 0 分，游戏照常进入下一轮。</li><li>已得的分数不会被扣掉。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="d07.html"><small>上一页</small>D07 持拍颠乒乓球</a>
+  <a class="forward" href="d09.html"><small>下一页</small>D09 弹簧滑车定点停靠</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

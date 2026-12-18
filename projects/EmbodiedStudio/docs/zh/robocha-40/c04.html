@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C04 协作折叠与搬运桌体 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c04.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c04.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c04.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c04.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a><ul class="nav-sub"><li><a href="../robocha-40/c01.html">C01 协作托布运球</a></li><li><a href="../robocha-40/c02.html">C02 协作装杯与篮筐运送</a></li><li><a href="../robocha-40/c03.html">C03 协作床单折叠与入篮</a></li><li><a href="../robocha-40/c04.html" aria-current="page">C04 协作折叠与搬运桌体</a></li><li><a href="../robocha-40/c05.html">C05 协作扶门与箱体搬运</a></li><li><a href="../robocha-40/c06.html">C06 协作组装玩具汉堡</a></li><li><a href="../robocha-40/c07.html">C07 协作拼接长杆</a></li><li><a href="../robocha-40/c08.html">C08 协作旋盖取物</a></li><li><a href="../robocha-40/c09.html">C09 协作操控手轮定位滑块</a></li><li><a href="../robocha-40/c10.html">C10 协作操控道岔运送小车</a></li></ul></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · C · 协作</p>
+<h1 class="task-title"><span>C04</span> 协作折叠与搬运桌体</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/C04.webp" width="560" height="460" alt="C04：协作折叠与搬运桌体">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="cooperation.html">C · 协作</a></dd>
+  <dt>难度等级</dt><dd>L3</dd>
+  <dt>机器人配置</dt><dd>两台 R1 Pro 移动操作机器人，分站折叠桌两侧</dd>
+  <dt>预算</dt><dd>3,600 个动作步 · 仿真 120 秒 · 控制频率 30 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>一张小折叠桌（桌面 65×45 cm）桌面朝下倒放在地毯上，两个腿架朝上；约 1.5 m 外有一张茶几。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>两台机器人先把两个腿架折平、贴住桌板底面，再把桌子翻成桌面朝上；然后抬起桌子，一起移动过去，把它放到茶几上。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>折每个腿架时两台机器人都要推住或扶住桌子，翻桌时要一起抬；桌子离地时每台至少承担桌重的四分之一。折好的腿架只靠铰链保持，翻转和搬运途中要一直保持折叠。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Use both robots to fold both leg frames against the small table&#x27;s underside, flip it tabletop-up, and carry it together to the target coffee table. Both robots must push or hold the table while each leg frame is folded, and both must lift it by its panel or fixed frame during the flip. Keep all parts attached and both leg frames stowed. While the table is off the floor, each robot must carry at least a quarter of the table&#x27;s weight through its panel or fixed frame, not its movable legs. Controlled panel-edge floor pivots and supported set-downs for regrasping are allowed. After the flip, do not drag the table along the floor. Do not throw the table or move the destination table. Finish with the entire folded table completely on and independently supported by the coffee table, tabletop up. You may keep holding it.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>20</td><td>两台机器人都推住或扶住桌子时折好一个腿架，不用按着也能保持折叠</td></tr>
+    <tr><td>40</td><td>两个腿架都折好并保持折叠</td></tr>
+    <tr><td>60</td><td>两个腿架仍保持折叠，两台机器人一起抬着把桌子翻成桌面朝上，由两台共同托住或稳妥支撑</td></tr>
+    <tr><td>80</td><td>两台机器人各承担至少四分之一桌重，移动底盘把桌子运到可以直接放到茶几上的位置</td></tr>
+    <tr><td>100</td><td>整张折好的桌子桌面朝上，完全落在茶几上</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>两台机器人共用一个团队分数，按当前所处的阶段计分。</li><li>停在原地伸手够，或在茶几上方很高处悬空，都不算运到。</li><li>桌子失控掉落、翻正后拖拽桌子、抛掷桌子、只由一台机器人悬空搬运或抓着腿架搬运，或挪动茶几，episode 立即结束；折叠时在地上滑动桌子可以。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="c03.html"><small>上一页</small>C03 协作床单折叠与入篮</a>
+  <a class="forward" href="c05.html"><small>下一页</small>C05 协作扶门与箱体搬运</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

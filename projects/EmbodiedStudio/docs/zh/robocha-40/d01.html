@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D01 双臂倾板滚球迷宫 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/d01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/d01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a><ul class="nav-sub"><li><a href="../robocha-40/d01.html" aria-current="page">D01 双臂倾板滚球迷宫</a></li><li><a href="../robocha-40/d02.html">D02 动态抓球入碗</a></li><li><a href="../robocha-40/d03.html">D03 环形传送带分拣</a></li><li><a href="../robocha-40/d04.html">D04 双臂颗粒定量倾倒</a></li><li><a href="../robocha-40/d05.html">D05 持拍击球过门线</a></li><li><a href="../robocha-40/d06.html">D06 大小球分类入孔</a></li><li><a href="../robocha-40/d07.html">D07 持拍颠乒乓球</a></li><li><a href="../robocha-40/d08.html">D08 打地鼠</a></li><li><a href="../robocha-40/d09.html">D09 弹簧滑车定点停靠</a></li><li><a href="../robocha-40/d10.html">D10 转盘投球入杯</a></li></ul></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · D · 动态操作</p>
+<h1 class="task-title"><span>D01</span> 双臂倾板滚球迷宫</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/D01.webp" width="560" height="460" alt="D01：双臂倾板滚球迷宫">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="dynamic.html">D · 动态操作</a></dd>
+  <dt>难度等级</dt><dd>L2</dd>
+  <dt>机器人配置</dt><dd>一台双臂 ARX X5</dd>
+  <dt>预算</dt><dd>1,000 个动作步 · 仿真 40 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>桌上平放着一块两侧带把手的迷宫板。一颗 2.2 cm 小球停在迷宫路线的起点，路线有两个转弯，终点是红色 A 孔。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>握住两侧把手把板抬离桌面，再倾斜板面，让小球依次绕过两个弯滚进红色 A 孔，同时避开蓝色 B 孔，也不让球滚出板外。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>难点在于只能靠倾斜板面来控制自由滚动的小球，全程不能直接碰球。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Grasp both handles and lift the maze board clear of the table. Keep the board lifted and both handles held while tilting it to guide the ball through two turns and hole A into its receiver. Avoid hole B and off-board falls. Do not touch the ball directly with either arm or gripper.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>20</td><td>两侧把手都被握住、板托在空中，小球在板上</td></tr>
+    <tr><td>40</td><td>小球越过第一个弯，位于中段通道</td></tr>
+    <tr><td>60</td><td>小球越过第二个弯，进入通往 A 孔的最后一段通道</td></tr>
+    <tr><td>100</td><td>两侧把手握住、板托在空中时，小球穿过 A 孔落入下方接收盒</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>按小球当前的位置计分，且只在两侧把手都被握住、板托在空中时计分；球往回滚，分数也会降。</li><li>机器人碰到球，或让球掉进 B 孔、滚出板外，episode 立即以 0 分结束。</li><li>松开把手或把板放回桌上不算失败，重新抓起来继续即可。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="dynamic.html"><small>上一页</small>D · 动态操作</a>
+  <a class="forward" href="d02.html"><small>下一页</small>D02 动态抓球入碗</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

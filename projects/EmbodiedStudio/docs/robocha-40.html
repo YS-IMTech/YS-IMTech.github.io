@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboCha-40 — Embodied Studio</title>
+<link rel="stylesheet" href="assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="get-started.html">Get Started</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="robocha-40.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/robocha-40.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="robocha-40.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/robocha-40.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="index.html">Overview</a></li><li><a href="get-started.html">Get Started</a></li><li><a href="installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="workflow/index.html">Workflow</a></li><li><a href="workflow/specify.html">Step 0 · Specify</a></li><li><a href="workflow/build.html">Step 1 · Build</a></li><li><a href="workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="workflow/edit.html">Step 3 · Edit</a></li><li><a href="workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="robocha-40.html" aria-current="page">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="robocha-40/precision.html">P · Precision</a></li><li><a href="robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="gui.html">GUI Guide</a></li><li><a href="cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="reference/packages.html">Task Packages</a></li><li><a href="reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Benchmark</p>
+<h1>RoboCha-40</h1>
+
+<h2 id="overview">Overview</h2>
+<p>RoboCha-40 has ten tasks in each of four capability dimensions, at three difficulty levels: 6 at L1, 17 at L2 and 17 at L3. Reasoning, dynamic manipulation and precision tasks use one dual-arm ARX X5; cooperation tasks use two robots: two R1 Pro mobile manipulators, two dual-arm ARX X5 or one of each. Every task has a rubric-based score from 0 to 100.</p>
+
+<h2 id="tasks">Tasks</h2>
+<h3 id="tasks-r">R · Reasoning</h3>
+<p>Infer hidden state, spatial relations and physical consequences. <a href="robocha-40/reasoning.html">Task details</a></p>
+<div class="task-grid">
+  <a href="robocha-40/r01.html"><figure><img src="assets/img/robocha-40/R01.webp" width="560" height="460" loading="lazy" alt="R01: Cup Shuffling and Ordered Reveal"><figcaption><b>R01</b> Cup Shuffling and Ordered Reveal<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r02.html"><figure><img src="assets/img/robocha-40/R02.webp" width="560" height="460" loading="lazy" alt="R02: Sliding Number Puzzle"><figcaption><b>R02</b> Sliding Number Puzzle<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r03.html"><figure><img src="assets/img/robocha-40/R03.webp" width="560" height="460" loading="lazy" alt="R03: Mirror-Guided Object Retrieval"><figcaption><b>R03</b> Mirror-Guided Object Retrieval<br><span>L1 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r04.html"><figure><img src="assets/img/robocha-40/R04.webp" width="560" height="460" loading="lazy" alt="R04: Balancing a Scale"><figcaption><b>R04</b> Balancing a Scale<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r05.html"><figure><img src="assets/img/robocha-40/R05.webp" width="560" height="460" loading="lazy" alt="R05: Three-View Object Selection and Placement"><figcaption><b>R05</b> Three-View Object Selection and Placement<br><span>L1 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r06.html"><figure><img src="assets/img/robocha-40/R06.webp" width="560" height="460" loading="lazy" alt="R06: Tangram Silhouette Reconstruction"><figcaption><b>R06</b> Tangram Silhouette Reconstruction<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r07.html"><figure><img src="assets/img/robocha-40/R07.webp" width="560" height="460" loading="lazy" alt="R07: Three-View Block Reconstruction"><figcaption><b>R07</b> Three-View Block Reconstruction<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r08.html"><figure><img src="assets/img/robocha-40/R08.webp" width="560" height="460" loading="lazy" alt="R08: 4×4 Sudoku Completion"><figcaption><b>R08</b> 4×4 Sudoku Completion<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r09.html"><figure><img src="assets/img/robocha-40/R09.webp" width="560" height="460" loading="lazy" alt="R09: Ball Track Construction"><figcaption><b>R09</b> Ball Track Construction<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/r10.html"><figure><img src="assets/img/robocha-40/R10.webp" width="560" height="460" loading="lazy" alt="R10: Cube Net Reconstruction"><figcaption><b>R10</b> Cube Net Reconstruction<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+</div>
+<h3 id="tasks-d">D · Dynamic manipulation</h3>
+<p>Predict motion and time actions on moving objects. <a href="robocha-40/dynamic.html">Task details</a></p>
+<div class="task-grid">
+  <a href="robocha-40/d01.html"><figure><img src="assets/img/robocha-40/D01.webp" width="560" height="460" loading="lazy" alt="D01: Bimanual Tilt Maze"><figcaption><b>D01</b> Bimanual Tilt Maze<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d02.html"><figure><img src="assets/img/robocha-40/D02.webp" width="560" height="460" loading="lazy" alt="D02: Catching and Placing Rolling Balls"><figcaption><b>D02</b> Catching and Placing Rolling Balls<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d03.html"><figure><img src="assets/img/robocha-40/D03.webp" width="560" height="460" loading="lazy" alt="D03: Closed-Loop Conveyor Sorting"><figcaption><b>D03</b> Closed-Loop Conveyor Sorting<br><span>L1 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d04.html"><figure><img src="assets/img/robocha-40/D04.webp" width="560" height="460" loading="lazy" alt="D04: Bimanual Granular Pouring"><figcaption><b>D04</b> Bimanual Granular Pouring<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d05.html"><figure><img src="assets/img/robocha-40/D05.webp" width="560" height="460" loading="lazy" alt="D05: Paddle Shot on Goal"><figcaption><b>D05</b> Paddle Shot on Goal<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d06.html"><figure><img src="assets/img/robocha-40/D06.webp" width="560" height="460" loading="lazy" alt="D06: Size-Matched Ball Routing"><figcaption><b>D06</b> Size-Matched Ball Routing<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d07.html"><figure><img src="assets/img/robocha-40/D07.webp" width="560" height="460" loading="lazy" alt="D07: Ping-Pong Ball Bouncing"><figcaption><b>D07</b> Ping-Pong Ball Bouncing<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d08.html"><figure><img src="assets/img/robocha-40/D08.webp" width="560" height="460" loading="lazy" alt="D08: Whack-a-Mole"><figcaption><b>D08</b> Whack-a-Mole<br><span>L1 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d09.html"><figure><img src="assets/img/robocha-40/D09.webp" width="560" height="460" loading="lazy" alt="D09: Spring-Launched Cart Parking"><figcaption><b>D09</b> Spring-Launched Cart Parking<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/d10.html"><figure><img src="assets/img/robocha-40/D10.webp" width="560" height="460" loading="lazy" alt="D10: Rotating Cup Ball Drop"><figcaption><b>D10</b> Rotating Cup Ball Drop<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+</div>
+<h3 id="tasks-p">P · Precision</h3>
+<p>Accurate alignment, controlled contact and stability. <a href="robocha-40/precision.html">Task details</a></p>
+<div class="task-grid">
+  <a href="robocha-40/p01.html"><figure><img src="assets/img/robocha-40/P01.webp" width="560" height="460" loading="lazy" alt="P01: LEGO Brick Assembly"><figcaption><b>P01</b> LEGO Brick Assembly<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p02.html"><figure><img src="assets/img/robocha-40/P02.webp" width="560" height="460" loading="lazy" alt="P02: Sequential Panel Lacing"><figcaption><b>P02</b> Sequential Panel Lacing<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p03.html"><figure><img src="assets/img/robocha-40/P03.webp" width="560" height="460" loading="lazy" alt="P03: Cloth Hanging with a Clothespin"><figcaption><b>P03</b> Cloth Hanging with a Clothespin<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p04.html"><figure><img src="assets/img/robocha-40/P04.webp" width="560" height="460" loading="lazy" alt="P04: Eyeglass Folding and Case Closure"><figcaption><b>P04</b> Eyeglass Folding and Case Closure<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p05.html"><figure><img src="assets/img/robocha-40/P05.webp" width="560" height="460" loading="lazy" alt="P05: Towel Folding and Storage"><figcaption><b>P05</b> Towel Folding and Storage<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p06.html"><figure><img src="assets/img/robocha-40/P06.webp" width="560" height="460" loading="lazy" alt="P06: Stable Tower Block Extraction"><figcaption><b>P06</b> Stable Tower Block Extraction<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p07.html"><figure><img src="assets/img/robocha-40/P07.webp" width="560" height="460" loading="lazy" alt="P07: Bolt–Nut Matching and Threading"><figcaption><b>P07</b> Bolt–Nut Matching and Threading<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p08.html"><figure><img src="assets/img/robocha-40/P08.webp" width="560" height="460" loading="lazy" alt="P08: Tool-Assisted Box Retrieval"><figcaption><b>P08</b> Tool-Assisted Box Retrieval<br><span>L2 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p09.html"><figure><img src="assets/img/robocha-40/P09.webp" width="560" height="460" loading="lazy" alt="P09: Bimanual Three-Prong Plug Insertion"><figcaption><b>P09</b> Bimanual Three-Prong Plug Insertion<br><span>L3 · dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/p10.html"><figure><img src="assets/img/robocha-40/P10.webp" width="560" height="460" loading="lazy" alt="P10: Dial Pointer Alignment"><figcaption><b>P10</b> Dial Pointer Alignment<br><span>L1 · dual-arm ARX X5</span></figcaption></figure></a>
+</div>
+<h3 id="tasks-c">C · Cooperation</h3>
+<p>Coordinate interdependent actions across two robots. <a href="robocha-40/cooperation.html">Task details</a></p>
+<div class="task-grid">
+  <a href="robocha-40/c01.html"><figure><img src="assets/img/robocha-40/C01.webp" width="560" height="460" loading="lazy" alt="C01: Cooperative Ball Transport with a Cloth"><figcaption><b>C01</b> Cooperative Ball Transport with a Cloth<br><span>L3 · two R1 Pro</span></figcaption></figure></a>
+  <a href="robocha-40/c02.html"><figure><img src="assets/img/robocha-40/C02.webp" width="560" height="460" loading="lazy" alt="C02: Cooperative Cup Packing and Delivery"><figcaption><b>C02</b> Cooperative Cup Packing and Delivery<br><span>L2 · ARX X5 and R1 Pro</span></figcaption></figure></a>
+  <a href="robocha-40/c03.html"><figure><img src="assets/img/robocha-40/C03.webp" width="560" height="460" loading="lazy" alt="C03: Cooperative Bedsheet Folding and Storage"><figcaption><b>C03</b> Cooperative Bedsheet Folding and Storage<br><span>L3 · two R1 Pro</span></figcaption></figure></a>
+  <a href="robocha-40/c04.html"><figure><img src="assets/img/robocha-40/C04.webp" width="560" height="460" loading="lazy" alt="C04: Cooperative Table Folding and Transport"><figcaption><b>C04</b> Cooperative Table Folding and Transport<br><span>L3 · two R1 Pro</span></figcaption></figure></a>
+  <a href="robocha-40/c05.html"><figure><img src="assets/img/robocha-40/C05.webp" width="560" height="460" loading="lazy" alt="C05: Cooperative Door Holding and Box Transport"><figcaption><b>C05</b> Cooperative Door Holding and Box Transport<br><span>L2 · two R1 Pro</span></figcaption></figure></a>
+  <a href="robocha-40/c06.html"><figure><img src="assets/img/robocha-40/C06.webp" width="560" height="460" loading="lazy" alt="C06: Cooperative Toy Burger Assembly"><figcaption><b>C06</b> Cooperative Toy Burger Assembly<br><span>L2 · two dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/c07.html"><figure><img src="assets/img/robocha-40/C07.webp" width="560" height="460" loading="lazy" alt="C07: Cooperative Rod Assembly"><figcaption><b>C07</b> Cooperative Rod Assembly<br><span>L2 · two dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/c08.html"><figure><img src="assets/img/robocha-40/C08.webp" width="560" height="460" loading="lazy" alt="C08: Cooperative Jar Opening and Retrieval"><figcaption><b>C08</b> Cooperative Jar Opening and Retrieval<br><span>L2 · two dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/c09.html"><figure><img src="assets/img/robocha-40/C09.webp" width="560" height="460" loading="lazy" alt="C09: Cooperative Slider Positioning with Handwheels"><figcaption><b>C09</b> Cooperative Slider Positioning with Handwheels<br><span>L1 · two dual-arm ARX X5</span></figcaption></figure></a>
+  <a href="robocha-40/c10.html"><figure><img src="assets/img/robocha-40/C10.webp" width="560" height="460" loading="lazy" alt="C10: Cooperative Rail Cart Routing"><figcaption><b>C10</b> Cooperative Rail Cart Routing<br><span>L3 · two dual-arm ARX X5</span></figcaption></figure></a>
+</div>
+
+<h2 id="download">Download</h2>
+<p>Run these commands in the Embodied Studio checkout after <code>source scripts/activate.sh</code>; <code>bash scripts/download_robocha40.sh</code> runs the download and the status check without it. The installer verifies every archive and robot file against <code>index.json</code> and the pins in <code>configs/resources.json</code>; it never runs package code.</p>
+<div class="cmd">
+<pre><code>embodied-studio benchmark download</code></pre>
+<p>Installs the 40 RoboCha-40 Runtime packages and the robot files they use from the official release, <code>https://huggingface.co/datasets/ysmikey/RoboCha-40</code> at the revision set in <code>configs/robocha-40.json</code>, checked by file size.</p>
+<dl>
+  <dt><code>--profile</code></dt><dd><code>runtime</code> (default) or <code>full</code> for the editable packages.</dd>
+  <dt><code>--tasks</code></dt><dd><code>all</code> (default), one task ID, or IDs separated by commas.</dd>
+  <dt><code>--root</code></dt><dd>Installation directory (default <code>EMBODIED_STUDIO_BENCHMARKS</code>, else <code>datasets/robocha-40</code> in the current directory).</dd>
+  <dt><code>--source</code></dt><dd>A local copy, an HTTPS collection or <code>hf://owner/dataset</code> instead of the official RoboCha-40 release.</dd>
+  <dt><code>--revision</code></dt><dd>Hugging Face revision to install (default: the one in <code>configs/robocha-40.json</code> for the official release, <code>main</code> for another Hugging Face source).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio benchmark status</code></pre>
+<p>Lists what is installed and rechecks every archive's size.</p>
+<dl>
+  <dt><code>--root</code></dt><dd>Installation directory (default <code>EMBODIED_STUDIO_BENCHMARKS</code>, else <code>datasets/robocha-40</code> in the current directory).</dd>
+</dl>
+</div>
+<table>
+  <thead><tr><th>Path in the collection</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.json</code></td><td>Archive names and sizes, robot file inventory</td></tr>
+    <tr><td><code>input/&lt;ID&gt;.zip</code></td><td>Task specification (<code>task.yaml</code>), reference images and, except for R02, construction inputs (<code>construction/</code>)</td></tr>
+    <tr><td><code>runtime/&lt;ID&gt;.zip</code></td><td>The evaluated task</td></tr>
+    <tr><td><code>full/&lt;ID&gt;.zip</code></td><td>The evaluated task and its editable build project</td></tr>
+    <tr><td><code>shared-assets/Robots/</code></td><td>Robot files used by the packages, stored once</td></tr>
+  </tbody>
+</table>
+<p>Studio uses the same directory. To keep RoboCha-40 outside the checkout, export <code>EMBODIED_STUDIO_BENCHMARKS</code> in every shell where you download or check it, start Studio or run <code>eval run</code>, or enter the directory under <strong>Installation directory</strong> in <strong>RoboCha-40 batch</strong>.</p>
+<p>The whole collection is 549 MB; a Runtime installation with the robot files takes about 274 MB.</p>
+<p>The installation directory keeps one verified archive per task and profile, and the robot files once:</p>
+<table>
+  <thead><tr><th>Path in <code>datasets/robocha-40</code></th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>registry.json</code></td><td>Installed tasks, profiles and archive sizes</td></tr>
+    <tr><td><code>&lt;ID&gt;/runtime/&lt;ID&gt;.zip</code>, <code>&lt;ID&gt;/full/&lt;ID&gt;.zip</code></td><td>The installed archives, unpacked only when a task runs</td></tr>
+    <tr><td><code>assets/Robots/</code></td><td>Robot files, checked against <code>configs/resources.json</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="evaluation">Evaluation</h2>
+<p>In Studio, open <strong>03 Evaluate</strong>, choose <strong>RoboCha-40 batch</strong>, select the tasks and a model, and run. From a terminal:</p>
+<div class="cmd">
+<pre><code>embodied-studio eval run --config deploy/vlm.json --tasks all --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>Evaluates one model on the installed RoboCha-40 tasks, one task after another, through the running Studio's model service.</p>
+<dl>
+  <dt><code>--config</code></dt><dd>Evaluation profile from <code>environment configure</code>; it names the model service.</dd>
+  <dt><code>--tasks</code></dt><dd><code>all</code>, one task ID, or IDs separated by commas.</dd>
+  <dt><code>--vlm-connection</code></dt><dd>Connection that runs the evaluated model.</dd>
+  <dt><code>--vlm-model</code></dt><dd>Model selector, for example <code>gpt/gpt-6-astra</code>.</dd>
+  <dt><code>--vlm-effort</code></dt><dd>Thinking effort of the evaluated model.</dd>
+  <dt><code>--tasks-root</code></dt><dd>Installed benchmark (default <code>EMBODIED_STUDIO_BENCHMARKS</code>, else <code>datasets/robocha-40</code> in the current directory).</dd>
+  <dt><code>--results-root</code></dt><dd>Where results are written (default <code>results/</code>).</dd>
+</dl>
+</div>
+<p>Without Studio running, start the model service first: <code>embodied-studio models serve --config deploy/vlm-server.json</code>.</p>
+<p>Each task runs with its own budgets, robots and seed; a failed task does not stop the batch. A full 40-task evaluation is long and calls the model many times; check the cost of the model you choose first.</p>
+
+<h2 id="evaluation-conventions">Evaluation Conventions</h2>
+<table>
+  <thead><tr><th>Convention</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Success and limits</td><td>A score of 100 is success and ends the episode at once. Each task limits an episode by action steps and by decision cycles, which equal the action budget, so a model cannot keep deciding without acting. The wall clock is only a 24-hour guard against hangs: an episode it stops ends with <code>termination_reason: "wall_guard"</code> and keeps the score it reached; the leaderboard runs such an episode again instead of ranking it.</td></tr>
+    <tr><td>Thinking time</td><td>Physics pauses while the model thinks, so no task measures reaction speed. In D08, a mole's 2 s window passes only while actions run, so a slow decision does not shorten it.</td></tr>
+    <tr><td>ARX arm steps</td><td>Each ARX X5 arm joint moves at most 0.05 rad per control step, about 1.25 rad/s at 25 Hz; the real joints reach 5 to 5.5 rad/s.</td></tr>
+    <tr><td>Deferred jaw commands</td><td>When an arm covers only part of a move, its feedback is <code>partial</code> and that arm's jaw command in the same action is not run; send it again in the next action.</td></tr>
+    <tr><td>Waits</td><td>One <code>wait</code> lasts at most 25 control steps. R09 declares a longer wait, so one wait can reach its test at action 4,500.</td></tr>
+    <tr><td>Robots</td><td>ARX X5 joint limits, torques and speeds are those of the real arm (arx5-sdk). Joint limits in rad: j1 −3.14 to 2.618, j2 −0.05 to 3.50, j3 −0.10 to 3.20, j4 −1.60 to 1.55, j5 −1.57 to 1.57, j6 −2.0 to 2.0. Torques 30, 40, 30, 15, 10 and 10 N·m; speeds 5, 5, 5.5, 5.5, 5 and 5 rad/s. Each finger clamps with 40 N whatever the object's width and moves at up to 0.15 m/s. R1 Pro arm torques are 55, 55, 25, 25, 18, 18 and 18 N·m, its torso joints 100 N·m and each finger 100 N; its base pushes with up to 440 N, and 440 N·m in yaw. On both robots the two fingers of a gripper move together, driven by one motor as on the real grippers. The fingers of both robots carry rubber pads: static friction 0.9, dynamic 0.7, no restitution. In D05 and D07 each arm starts with a paddle in its gripper, the jaw clamped on it from the first step.</td></tr>
+    <tr><td>Servo gains</td><td>Arm joints are ideal high-gain position servos whose torque is capped at the real motor's ceiling: ARX stiffness 4,400 N·m/rad and damping 40 N·m·s/rad, R1 Pro 10<sup>7</sup> and 10<sup>5</sup>. The SDK's kp and kd belong to the motor controller's own loop and cannot be turned into simulation gains without measurements on the real robot, so the simulation uses the gains above. An arm that a move does not use, and every arm during a wait, keeps its last target rather than its measured joints, so a held load or a press keeps its force; an arm that moves plans its path from its measured joints.</td></tr>
+    <tr><td>Step size and device</td><td>Each task has its own step: 4 ms physics with 25 Hz control for the 35 tasks with only ARX X5 robots, 1/120 s physics with 30 Hz control for C01 to C05, which include an R1 Pro. Dynamics always run on the GPU, without continuous collision detection.</td></tr>
+    <tr><td>R1 Pro support</td><td>When a task with an R1 Pro loads, the platform replaces each static convex collider beneath the robot's base with a triangle mesh of the same boundary, because a GPU articulation does not reliably contact thin convex shapes (C01 to C05).</td></tr>
+    <tr><td>Fixed layouts</td><td>Each task has one fixed initial layout. Repeated episodes show how physics and the model vary, not how robust a model is to other starting conditions.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="packages">Packages</h2>
+<p>A <strong>Runtime</strong> package contains only the saved task. A <strong>Full</strong> package adds the editable build project, so the task can be imported, rebuilt and saved as a new version. Neither carries robot files; they come from the collection's <code>shared-assets/</code>. See <a href="reference/packages.html">Task Packages</a> for the format.</p>
+
+<nav class="next" aria-label="Next">
+  <a href="workflow/results.html"><small>Previous</small>Step 5 · Results</a>
+  <a class="forward" href="robocha-40/reasoning.html"><small>Next</small>R · Reasoning</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="index.html">Overview</a></footer>
+<script src="assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

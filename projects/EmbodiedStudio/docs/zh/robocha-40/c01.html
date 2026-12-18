@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C01 协作托布运球 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a><ul class="nav-sub"><li><a href="../robocha-40/c01.html" aria-current="page">C01 协作托布运球</a></li><li><a href="../robocha-40/c02.html">C02 协作装杯与篮筐运送</a></li><li><a href="../robocha-40/c03.html">C03 协作床单折叠与入篮</a></li><li><a href="../robocha-40/c04.html">C04 协作折叠与搬运桌体</a></li><li><a href="../robocha-40/c05.html">C05 协作扶门与箱体搬运</a></li><li><a href="../robocha-40/c06.html">C06 协作组装玩具汉堡</a></li><li><a href="../robocha-40/c07.html">C07 协作拼接长杆</a></li><li><a href="../robocha-40/c08.html">C08 协作旋盖取物</a></li><li><a href="../robocha-40/c09.html">C09 协作操控手轮定位滑块</a></li><li><a href="../robocha-40/c10.html">C10 协作操控道岔运送小车</a></li></ul></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · C · 协作</p>
+<h1 class="task-title"><span>C01</span> 协作托布运球</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/C01.webp" width="560" height="460" alt="C01：协作托布运球">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="cooperation.html">C · 协作</a></dd>
+  <dt>难度等级</dt><dd>L3</dd>
+  <dt>机器人配置</dt><dd>两台 R1 Pro 移动操作机器人，分站桌子两侧</dd>
+  <dt>预算</dt><dd>1,800 个动作步 · 仿真 60 秒 · 控制频率 30 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>一块 80×80 cm 的布铺在 70×70 cm 的桌面上，布上放着三个直径 6 cm 的小球；约 1.5 m 外有一个固定的篮筐。夹爪合拢夹住布料后会一直夹牢，直到夹爪张开。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>两台机器人各抓住布的两个位置，一起把布兜起来、移动到篮筐旁，再倾斜布面，让三个球全部滚进篮里。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>布在两台机器人之间会下垂，两边底盘必须步调一致，否则球就会滚落；从桌面到篮筐的路程至少 80% 要四处抓握一起把载球的布悬空托着，不能拖在地上。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Use both robots to carry the three balls on the cloth to the fixed basket. Each robot must grip two separate locations on its side of the cloth during suspended transport, moving both bases together. The loaded cloth must stay suspended in all four grasps for at least 80% of its path from the table to the basket. Table-supported regrasping is allowed; restore all four grasps before continuing. At the basket, tilt the cloth to unload the balls directly inside. You may release or regrasp part of the cloth while the remaining grasps keep it controlled. Do not handle the balls directly or drop the loaded cloth into the basket. Finish with all three balls supported by the basket and no longer by the cloth.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>20</td><td>四处抓握把布连同三个球一起托离桌面</td></tr>
+    <tr><td>40</td><td>两台机器人移动底盘，把载球的布运到可以直接把球倒进篮筐的位置，至少 80% 的路程四处抓握悬空托着</td></tr>
+    <tr><td>60</td><td>一个球落进篮里，由篮筐而不是布托住</td></tr>
+    <tr><td>80</td><td>两个球落进篮里</td></tr>
+    <tr><td>100</td><td>三个球全部落进篮里</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>两台机器人共用一个团队分数，按当前所处的阶段计分。</li><li>有球落到布和篮筐以外的地方，或整块布掉到地上，episode 立即结束。</li><li>直接抓取或推动小球、不重新抓好就以少于四处抓握继续运送载球的布，或把载球的布整个丢进篮筐，episode 同样会结束。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="cooperation.html"><small>上一页</small>C · 协作</a>
+  <a class="forward" href="c02.html"><small>下一页</small>C02 协作装杯与篮筐运送</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

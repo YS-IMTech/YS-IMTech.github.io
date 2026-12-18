@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C09 协作操控手轮定位滑块 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c09.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c09.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/c09.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/c09.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a><ul class="nav-sub"><li><a href="../robocha-40/c01.html">C01 协作托布运球</a></li><li><a href="../robocha-40/c02.html">C02 协作装杯与篮筐运送</a></li><li><a href="../robocha-40/c03.html">C03 协作床单折叠与入篮</a></li><li><a href="../robocha-40/c04.html">C04 协作折叠与搬运桌体</a></li><li><a href="../robocha-40/c05.html">C05 协作扶门与箱体搬运</a></li><li><a href="../robocha-40/c06.html">C06 协作组装玩具汉堡</a></li><li><a href="../robocha-40/c07.html">C07 协作拼接长杆</a></li><li><a href="../robocha-40/c08.html">C08 协作旋盖取物</a></li><li><a href="../robocha-40/c09.html" aria-current="page">C09 协作操控手轮定位滑块</a></li><li><a href="../robocha-40/c10.html">C10 协作操控道岔运送小车</a></li></ul></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · C · 协作</p>
+<h1 class="task-title"><span>C09</span> 协作操控手轮定位滑块</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/C09.webp" width="560" height="460" alt="C09：协作操控手轮定位滑块">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="cooperation.html">C · 协作</a></dd>
+  <dt>难度等级</dt><dd>L1</dd>
+  <dt>机器人配置</dt><dd>两台固定的双臂 ARX X5 并排站立：机器人 A 负责控制上下的两个手轮，机器人 B 负责控制左右的两个手轮</dd>
+  <dt>预算</dt><dd>2,000 个动作步 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>四个手轮驱动远处竖直两轴滑台上一个 40×40 mm 的滑块，滑台上标有两个目标区：A 在右上方，B 在左下方。</p>
+<p>手轮顺时针转满 90° 一次，滑块移动 40 mm。每个轴最快 50 mm/s，加速和减速都是 250 mm/s²，所以一次转动快于 0.8 秒时滑块走得更少：超出限制的输入直接丢弃，之后不会补上。手轮转动有一定阻力，像丝杠手轮，松手后停在原处。滑台的运动质量（左右 1 kg、上下 0.5 kg）是含丝杠和电机的等效质量。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>两台机器人转动手轮，先把滑块移进目标 A 并停稳 0.5 秒，再移进目标 B 同样停稳。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>机器人 A 只能让滑块上下移动，机器人 B 只能让它左右移动，斜向移动必须两台配合。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Work together using the two fixed dual-arm robots to move the colored slider fully into target A, then target B, using the four handwheels. Robot A&#x27;s left/right arms control UP/DOWN; Robot B&#x27;s left/right arms control LEFT/RIGHT. Clockwise rotation, viewed from the robot-facing side, moves the slider in the wheel&#x27;s labeled direction. Counterclockwise rotation only returns the wheel and does not reverse slider motion. Each wheel starts with its handle pointing up and has a 90-degree clockwise stroke; return it manually as needed. You may move either axis separately or both together, pause, make corrections, and release or regrasp handles. For each target, keep the whole slider inside its marked area with speed at or below 5 mm/s for 0.5 seconds of simulation time. You may keep holding the handles. Complete A before B; A remains credited after you leave it.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>50</td><td>整个滑块在目标 A 内静止 0.5 秒</td></tr>
+    <tr><td>100</td><td>完成 A 之后，整个滑块在目标 B 内静止 0.5 秒</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>两台机器人共用一个团队分数。</li><li>滑块离开 A 后这 50 分仍然保留，但在完成 A 之前先到 B 不得分。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="c08.html"><small>上一页</small>C08 协作旋盖取物</a>
+  <a class="forward" href="c10.html"><small>下一页</small>C10 协作操控道岔运送小车</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4 · Evaluate — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/evaluate.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/evaluate.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/evaluate.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/evaluate.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html" aria-current="page">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 4</p>
+<h1>Evaluate</h1>
+<p class="lead">Run an MLLM policy on a saved task in the simulator and watch what it sees while it works.</p>
+
+<figure>
+  <img src="../assets/img/workflow/evaluate-setup.webp" width="1636" height="512" data-full="../assets/img/workflow/evaluate-setup-full.webp"
+       alt="Evaluation setup of R02: task version Project R02@0.1.0, policy model GPT-6 Astra with high effort and 100 images, and the Evaluation settings and Run evaluation buttons.">
+  <figcaption>An evaluation of R02 with GPT-6 Astra, ready to run. Select the image for the whole Studio window.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Open <strong>03 Evaluate</strong>, or select <strong>Set up evaluation</strong> after saving. Keep <strong>Single task</strong>.</li>
+  <li>Under <strong>Evaluation settings</strong>, check the saved task and the policy profile.</li>
+  <li>Choose a connection, a model and a thinking effort; select <strong>Verify model</strong> to try them with one request.</li>
+  <li>Select <strong>Run evaluation</strong>. Live cameras and the 3D scene follow the episode; when the run ends, open <strong>04 Results</strong>.</li>
+</ol>
+
+<h2 id="task-selection">Task Selection</h2>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Single task · RoboCha-40 batch</td><td>Single task</td><td>One saved task, or installed benchmark tasks in a row.</td></tr>
+    <tr><td>Saved task</td><td>None; saving a version or <strong>Set up evaluation →</strong> selects it</td><td>Version to evaluate, with its robots and budgets.</td></tr>
+    <tr><td>Choose local Runtime ZIP</td><td>—</td><td>Evaluates a Runtime package from your computer instead.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="policy-profiles">Policy Profiles</h2>
+<figure>
+  <img src="../assets/img/workflow/evaluate-task.webp" width="1636" height="512" data-full="../assets/img/workflow/evaluate-task-full.webp"
+       alt="Evaluation settings: saved task Project R02@0.1.0, policy profile MLLM ARX, robot0 ARX with its saved configuration, and the verified policy service.">
+  <figcaption>The saved R02 version and the MLLM profile on the ARX X5. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p>A policy profile comes from the deployment (<code>environment configure --policies</code>, default <code>vlm</code>). It names the simulator configuration and the policy service; Studio checks the service before a run.</p>
+<table>
+  <thead><tr><th>Profile</th><th>What it runs</th></tr></thead>
+  <tbody>
+    <tr><td><code>vlm</code></td><td>One MLLM policy controlling one ARX X5</td></tr>
+    <tr><td><code>mobile-vlm</code></td><td>One MLLM policy controlling one R1 Pro</td></tr>
+    <tr><td><code>centralized</code></td><td>One MLLM policy controlling a team of two robots</td></tr>
+  </tbody>
+</table>
+
+<h2 id="model-selection">Model Selection</h2>
+<figure>
+  <img src="../assets/img/workflow/evaluate-model.webp" width="1636" height="544" data-full="../assets/img/workflow/evaluate-model-full.webp"
+       alt="Policy model: connection Amazon Bedrock, model family All families, model GPT-6 Astra marked Verified, thinking effort high, image threshold 100, the status line and Verify model.">
+  <figcaption>GPT-6 Astra on Amazon Bedrock, verified for high effort. Select the image for the whole Studio window.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Connection</td><td>Your last choice in this browser, else the deployment's policy connection, else the first usable one</td><td>Account that runs the evaluated model.</td></tr>
+    <tr><td>Model family</td><td>All families</td><td>Filters the model list.</td></tr>
+    <tr><td>Model</td><td>GPT-6 Astra</td><td>The evaluated MLLM policy.</td></tr>
+    <tr><td>Thinking effort</td><td>high</td><td>Reasoning depth of every decision.</td></tr>
+    <tr><td>Image threshold</td><td>100</td><td>The most images one request may carry. Before an observation would cross it, the model's client compacts its context; the images it keeps through compaction count toward the next request, so set the threshold well above that number. Each route also has an image limit per request, and a larger threshold compacts at that limit; the status line shows the limit and where it comes from. Leave it blank or enter <code>null</code> for native compaction: the client compacts on its own schedule, and a request that would pass the limit stops the run with an error instead of dropping images.</td></tr>
+  </tbody>
+</table>
+<p>Every model the connection lists can be selected (<a href="../installation.html#supported-agents">Supported Agents</a>); defaults come from <code>configs/policies/</code>. Each option shows its status: <strong>Verified</strong>, <strong>Not yet verified</strong> or <strong>No image input</strong>, which cannot be selected because the policy sees camera images. <strong>Verify model</strong> sends one request with the selected model and thinking effort; otherwise the first run checks it. <strong>Enter a Model ID</strong> accepts a model the catalogue does not list. If it fails its check, the error names the connection, its closest listed models and the <code>models list</code> command that shows them all.</p>
+
+<h2 id="execution-options">Execution Options</h2>
+<figure>
+  <img src="../assets/img/workflow/evaluate-options.webp" width="1636" height="558" data-full="../assets/img/workflow/evaluate-options-full.webp"
+       alt="Robot execution options: motion planning EEF step (default), execution route Single desktop, and Allow model to give up, off by default.">
+  <figcaption>Robot execution options, under Evaluation settings. Select the image for the whole Studio window.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Motion planning</td><td>EEF step (<code>eef_step</code>)</td><td>End-effector steps; CuRobo plans collision-aware continuous motion.</td></tr>
+    <tr><td>Execution route</td><td>Single desktop</td><td>Set by the task's robots: single desktop, single mobile or a centralized team of two.</td></tr>
+    <tr><td>Allow model to give up</td><td>Off</td><td>Lets the model end its episode early.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="budgets-and-termination">Budgets &amp; Termination</h2>
+<p>Budgets belong to the saved task (<a href="specify.html#field-reference">Step 0</a>), so every model is evaluated under the same limits. An episode ends when the task succeeds or stops itself, or when a limit is reached: action steps, simulated time, decision cycles, model calls or wall time. The wall clock starts at the first observation and includes model waits.</p>
+<table>
+  <thead><tr><th>R02 budget</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Action steps</td><td>2,500 at 25 Hz control, 250 Hz physics</td></tr>
+    <tr><td>Simulated time</td><td>100 s</td></tr>
+    <tr><td>Decision cycles</td><td>2,500</td></tr>
+    <tr><td>Wall time</td><td>86,400 s (24 hours), only against hangs</td></tr>
+    <tr><td>Model calls</td><td>No limit</td></tr>
+  </tbody>
+</table>
+
+<h2 id="evaluation-rules">Evaluation Rules</h2>
+<p>Every model family and robot setup runs under the same rules, so a score compares models rather than adapters.</p>
+<table>
+  <thead><tr><th>Rule</th><th>What every model gets</th></tr></thead>
+  <tbody>
+    <tr><td>System prompt</td><td>One prompt per episode, written by Studio and used unchanged by every family: rules, robots, observations, limits, operating advice, embodiment notes, robot tools and the decision format.</td></tr>
+    <tr><td>Observations</td><td>One user message per decision: the instruction, the action steps remaining and, for each robot, feedback on its previous action, its measured state and its three camera images. Task reference images come with the first observation and again after each compaction.</td></tr>
+    <tr><td>Replies</td><td>One JSON object with one key per robot that names one of its tools and the tool's arguments; one robot is a team of one. The robot tools are declared once, in the system prompt.</td></tr>
+    <tr><td>Invalid replies</td><td>A reply that does not parse, or an action that cannot run as written, such as a target outside the robot's bounds, is answered with <code>invalid reply: &lt;error&gt;</code>. The third invalid reply in one decision ends the episode as a model failure.</td></tr>
+    <tr><td>Feedback</td><td>Each robot's previous action is reported as completed, partial, refused, failed or stopped, with the action steps it ran and, unless it completed, a reason. When nothing moved, the next message is text only.</td></tr>
+    <tr><td>Images and compaction</td><td>At most 100 images per request, the default for evaluations. Before an observation would cross that, the model's own client compacts its context with its own summary prompt; Studio writes no summary and changes no history. No token threshold is set, so each client also compacts at its own token limit.</td></tr>
+    <tr><td>Client tools</td><td>None. The model sees only the robot tools of the system prompt; where Studio relays the requests, tools a client declares itself are removed before the request reaches the API. With ChatGPT and Amazon Bedrock, Codex connects to the API itself, so its own tool declarations reach the model.</td></tr>
+    <tr><td>Request checks</td><td>Every request must carry the exact system prompt, and each decision request the complete current observation. A failed check stops the episode as an infrastructure failure, which is not scored. Where Studio relays the requests, the failing request is never sent; with ChatGPT and Amazon Bedrock, the conversation Codex records is checked after each turn.</td></tr>
+    <tr><td>Time</td><td>The task's wall guard includes model and rate-limit waits. RoboCha-40 sets it to 24 hours, only against hangs, and caps decision cycles at the action budget.</td></tr>
+    <tr><td>Receipt</td><td>Each model session writes <code>receipt.json</code>: the client and its version, model, effort, how the reply format was bound, the request checks, the tools the client declared (null where Studio does not relay the requests), the image threshold, the images before and after each compaction, and rate-limit waits.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="live-view">Live View</h2>
+<figure>
+  <img src="../assets/img/workflow/evaluate-live.webp" width="1640" height="622" data-full="../assets/img/workflow/evaluate-live-full.webp"
+       alt="Live cameras of the ARX X5 during R02: left wrist, head and right wrist views of the tile board.">
+  <figcaption>What the policy sees during R02: both wrist cameras and the head camera. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p><strong>Live cameras</strong> show the latest observation of every camera the policy receives, held while the model is thinking. <strong>3D scene</strong> follows the simulation; drag to orbit. <strong>Cancel run</strong> stops the episode and keeps what was recorded.</p>
+
+<h2 id="cli">CLI</h2>
+<div class="cmd">
+<pre><code>embodied-studio eval submit --project &lt;project-id&gt; --profiles deploy/profiles.json --profile vlm --task-id R02 --version 0.1.0 --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>Queues an evaluation of a saved task in Studio; it appears in the run history.</p>
+<dl>
+  <dt><code>--profile</code></dt><dd>Policy profile: <code>vlm</code>, <code>mobile-vlm</code> or <code>centralized</code>.</dd>
+  <dt><code>--task-id</code>, <code>--version</code></dt><dd>Saved task of the project; or <code>--package</code> for a restored package.</dd>
+  <dt><code>--vlm-connection</code>, <code>--vlm-model</code>, <code>--vlm-effort</code></dt><dd>Evaluated model and its thinking effort.</dd>
+  <dt><code>--vlm-planning-mode</code></dt><dd><code>eef_step</code> or <code>curobo_continuous</code>.</dd>
+  <dt><code>--compact-images</code></dt><dd>Image threshold, as in the panel: a whole number of images, or <code>null</code> for native compaction (default: 100).</dd>
+  <dt><code>--vlm-allow-give-up</code></dt><dd>Lets the model end its episode early (default: off).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio eval run --config deploy/vlm.json --task-package R02-runtime.zip --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>Runs one evaluation in this terminal, outside the run history, and writes its results. It uses the running Studio's model service, or one started with <code>models serve --config deploy/vlm-server.json</code>.</p>
+<dl>
+  <dt><code>--config</code></dt><dd>Evaluation profile from <code>environment configure</code>.</dd>
+  <dt><code>--task-package</code></dt><dd>Runtime ZIP or saved task directory.</dd>
+  <dt><code>--results-root</code></dt><dd>Where results are written (default <code>results/</code>).</dd>
+  <dt><code>--dry-run</code></dt><dd>Resolves the run without loading the simulator or a model.</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="edit.html"><small>Previous</small>Step 3 · Edit</a>
+  <a class="forward" href="results.html"><small>Next</small>Step 5 · Results</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

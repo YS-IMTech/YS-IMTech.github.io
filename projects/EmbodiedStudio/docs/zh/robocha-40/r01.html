@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R01 多杯换位与按序揭杯 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/r01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/r01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../robocha-40/r01.html" hreflang="en" lang="en">EN</a><a href="../../zh/robocha-40/r01.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a><ul class="nav-sub"><li><a href="../robocha-40/r01.html" aria-current="page">R01 多杯换位与按序揭杯</a></li><li><a href="../robocha-40/r02.html">R02 数字华容道</a></li><li><a href="../robocha-40/r03.html">R03 镜面引导取物</a></li><li><a href="../robocha-40/r04.html">R04 天平配重</a></li><li><a href="../robocha-40/r05.html">R05 三视图选物与摆放</a></li><li><a href="../robocha-40/r06.html">R06 七巧板轮廓复原</a></li><li><a href="../robocha-40/r07.html">R07 三视图积木结构复原</a></li><li><a href="../robocha-40/r08.html">R08 4×4 数独补全</a></li><li><a href="../robocha-40/r09.html">R09 滚球轨道搭建</a></li><li><a href="../robocha-40/r10.html">R10 立方体展开图复原</a></li></ul></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · R · 推理</p>
+<h1 class="task-title"><span>R01</span> 多杯换位与按序揭杯</h1>
+<div class="task-hero">
+<img src="../../assets/img/robocha-40/R01.webp" width="560" height="460" alt="R01：多杯换位与按序揭杯">
+<dl class="task-facts">
+  <dt>维度</dt><dd><a href="reasoning.html">R · 推理</a></dd>
+  <dt>难度等级</dt><dd>L3</dd>
+  <dt>机器人配置</dt><dd>一台双臂 ARX X5</dd>
+  <dt>预算</dt><dd>750 个动作步 · 仿真 30 秒 · 控制频率 25 Hz</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">场景布置</h2>
+<p>桌上 20 个一模一样的白色杯子倒扣成 4×5 网格，前方放着一个绿色托盘；其中五个杯子下各藏着一个方块，颜色分别为黄、蓝、绿、红、黑。</p>
+
+<h2 id="goal">任务目标</h2>
+<p>先观看杯子抬起亮出方块、再盖回并分六轮换位（这段 16 秒的开场由脚本驱动，不占用预算：环境按固定路径移动杯子，结束后机器人才能动）；然后按黄、蓝、绿、红、黑的顺序依次揭开杯子，把每个杯子放进托盘。</p>
+
+<h2 id="challenge">考察能力</h2>
+<p>在遮挡中追踪物体：杯子外观完全相同，一旦揭错，episode 立即结束。</p>
+
+<h2 id="instruction">策略指令</h2>
+<blockquote class="instruction" lang="en"><p>Watch the display and cup shuffles. Reveal yellow, blue, green, red, then black; place and release each corresponding cup in the green tray before continuing. Leave the blocks on the table. Finish with all five blocks visible and their cups released and stable in the tray. Do not newly reveal an unfinished color out of order or an empty cup.</p></blockquote>
+
+<h2 id="scoring">评分规则</h2>
+<table class="score-table">
+  <thead><tr><th>得分</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>每种 +10</td><td>按黄、蓝、绿、红、黑的顺序揭开下一种颜色</td></tr>
+    <tr><td>每种 +10</td><td>该颜色的杯子放进托盘，松开并放稳</td></tr>
+    <tr><td>100</td><td>五种颜色都按顺序完成，五个方块都露在外面，五个杯子都在托盘里</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>露出空杯或提前露出后面的颜色会立即结束 episode，抬起杯子或只是倾斜到能看清杯下都算；已得的分数保留。</li><li>若方块又被盖住或杯子离开托盘，最后 10 分要等恢复原状后才能拿到。</li></ul>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="reasoning.html"><small>上一页</small>R · 推理</a>
+  <a class="forward" href="r02.html"><small>下一页</small>R02 数字华容道</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

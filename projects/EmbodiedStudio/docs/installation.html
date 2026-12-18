@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation — Embodied Studio</title>
+<link rel="stylesheet" href="assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="get-started.html">Get Started</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="installation.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/installation.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="installation.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="zh/installation.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="index.html">Overview</a></li><li><a href="get-started.html">Get Started</a></li><li><a href="installation.html" aria-current="page">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="workflow/index.html">Workflow</a></li><li><a href="workflow/specify.html">Step 0 · Specify</a></li><li><a href="workflow/build.html">Step 1 · Build</a></li><li><a href="workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="workflow/edit.html">Step 3 · Edit</a></li><li><a href="workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="robocha-40/precision.html">P · Precision</a></li><li><a href="robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="gui.html">GUI Guide</a></li><li><a href="cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="reference/packages.html">Task Packages</a></li><li><a href="reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Start</p>
+<h1>Installation</h1>
+<p class="lead">Install Studio, the simulator, the tools and RoboCha-40 on one Linux GPU host with four scripts, connect a model, and check the setup before the first build.</p>
+
+<h2 id="system-requirements">System Requirements</h2>
+<table>
+  <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td>Operating system</td><td>Linux x86_64 (tested: Ubuntu 24.04, NVIDIA driver 580)</td></tr>
+    <tr><td>GPU</td><td>NVIDIA RTX-capable GPU with a recent driver (tested: A10G 24 GB, T4 16 GB)</td></tr>
+    <tr><td>Python</td><td>3.11, with <code>venv</code></td></tr>
+    <tr><td>System packages</td><td><code>git</code>, <code>ffmpeg</code>, <code>libglu1-mesa</code>, <code>libxt6</code> (<code>libxt6t64</code> on 24.04); <code>bubblewrap</code> and <code>socat</code> to build with Claude models</td></tr>
+    <tr><td>Disk</td><td>35 GiB free to install the simulator environment (21 GB once installed); tools 2 GB; RoboCha-40 0.3 GB</td></tr>
+    <tr><td>Browser</td><td>Any current browser; it may run on another computer through an SSH tunnel</td></tr>
+  </tbody>
+</table>
+
+<h2 id="install">Install</h2>
+<p>Four scripts install everything inside the checkout: the environments and tools in <code>runtime/</code>, RoboCha-40 in <code>datasets/robocha-40/</code> and the deployment profile in <code>deploy/</code>.</p>
+<div class="cmd">
+<pre><code>git clone --recurse-submodules https://github.com/YS-IMTech/EmbodiedStudio.git embodied-studio</code></pre>
+<p>Gets the code with its pinned submodules (Isaac Lab, cuRobo). Run the scripts inside <code>embodied-studio/</code>.</p>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_studio.sh</code></pre>
+<p>Creates the Studio environment in <code>runtime/control-env</code> with Studio, the CLI and the Claude Agent SDK. Then it downloads Blender 4.5.3 and the newest Codex agent runtime in the verified range (<a href="#supported-agents">Supported Agents</a>) to <code>runtime/tools</code>, and checks the agent runtime and its Linux sandbox without signing in or calling a model.</p>
+<dl>
+  <dt><code>PYTHON</code></dt><dd>Environment variable: the Python 3.11 interpreter to use (default <code>python3.11</code>).</dd>
+  <dt><code>--no-model-clients</code></dt><dd>Skips the Claude Agent SDK, which only evaluating or building with Claude models needs.</dd>
+  <dt><code>--editable</code></dt><dd>Installs the checkout in editable mode, for development.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/install_simulator.sh</code></pre>
+<p>Creates the simulator environment in <code>runtime/native-env</code>: Isaac Sim 5.1, Isaac Lab and cuRobo at the pinned revisions, with the release's patches applied to a staged copy. The submodules stay unmodified. Before installing, it shows the link to the NVIDIA Omniverse License Agreement and asks once whether you accept it; Isaac Sim keeps your answer.</p>
+<dl>
+  <dt><code>PYTHON</code></dt><dd>Environment variable: the Python 3.11 interpreter that creates the environment, as for <code>install_studio.sh</code>.</dd>
+  <dt><code>--accept-eula</code></dt><dd>Accepts the license without a prompt, for runs without a terminal. Use it only after reading the license.</dd>
+  <dt><code>--skip-library-check</code></dt><dd>Installs even if <code>libGLU.so.1</code> or <code>libXt.so.6</code> cannot be loaded, for hosts that provide them another way.</dd>
+</dl>
+</div>
+<p class="note">Isaac Sim needs <code>libGLU.so.1</code> and <code>libXt.so.6</code>. Install <code>libglu1-mesa</code> and <code>libxt6</code> (<code>libxt6t64</code> on Ubuntu 24.04) with your package manager. <code>install_simulator.sh</code> checks for both before it installs anything and names any that are missing. Without root, put the libraries in a directory on <code>LD_LIBRARY_PATH</code>.</p>
+<div class="cmd">
+<pre><code>bash scripts/download_robocha40.sh</code></pre>
+<p>Installs the 40 RoboCha-40 Runtime packages and the robot files they use from the official release, <code>https://huggingface.co/datasets/ysmikey/RoboCha-40</code> at the revision set in <code>configs/robocha-40.json</code>, in <code>datasets/robocha-40/</code> (or <code>EMBODIED_STUDIO_BENCHMARKS</code>), then checks their file sizes.</p>
+<dl>
+  <dt><code>--profile</code></dt><dd><code>runtime</code> (default) or <code>full</code> for the editable packages.</dd>
+  <dt><code>--tasks</code></dt><dd><code>all</code> (default), one task ID, or IDs separated by commas.</dd>
+  <dt><code>--source</code></dt><dd>A local copy, an HTTPS collection or <code>hf://owner/dataset</code> instead of the official RoboCha-40 release.</dd>
+  <dt><code>--revision</code></dt><dd>Hugging Face revision to install (default: the one in <code>configs/robocha-40.json</code> for the official release, <code>main</code> for another Hugging Face source).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>bash scripts/start_studio.sh</code></pre>
+<p>Starts Studio, its worker and the model service at <code>http://127.0.0.1:8080</code>; keep it running. The first run writes the deployment profile and needs the robot files that <code>download_robocha40.sh</code> installs.</p>
+<dl>
+  <dt><code>--port</code></dt><dd>Web port on <code>127.0.0.1</code> (default 8080).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>source scripts/activate.sh</code></pre>
+<p>Puts <code>embodied-studio</code>, the deployment's paths and the installed Codex client in this shell, for the CLI.</p>
+</div>
+
+<h2 id="deployment-profile">Deployment Profile</h2>
+<p>On its first run, <code>start_studio.sh</code> writes the deployment profile to <code>deploy/</code>: tool, environment and asset paths. Studio and the CLI read it; it holds no credentials. To change a default, remove <code>deploy/</code> and write it again with <a href="cli.html#environment-configure"><code>environment configure</code></a>, for example with these options:</p>
+<table>
+  <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--author-connection</code>, <code>--policy-connection</code></td><td>None</td><td>Default connections for building and for evaluation.</td></tr>
+    <tr><td><code>--author-model</code>, <code>--author-effort</code></td><td>GPT-6 Astra · high</td><td>Default authoring agent (<code>configs/agent.json</code>).</td></tr>
+    <tr><td><code>--policy-model</code>, <code>--policy-effort</code></td><td>GPT-6 Astra · high</td><td>Default evaluated model (<code>configs/policies/</code>).</td></tr>
+    <tr><td><code>--sim-gpu</code></td><td><code>0</code></td><td>GPU for simulations.</td></tr>
+    <tr><td><code>--results-root</code></td><td><code>./results</code></td><td>Where evaluation results are written.</td></tr>
+    <tr><td><code>--no-authoring</code>, <code>--author-only</code></td><td>Both roles</td><td>Configure evaluation only, or building only.</td></tr>
+    <tr><td><code>--remote-model-service</code></td><td>Off</td><td>Evaluated models run on another host.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="model-connections">Model Connections</h2>
+<h3 id="model-roles">Model Roles</h3>
+<p>Studio uses models in two roles. The <strong>authoring agent</strong> and its critics build tasks. The <strong>evaluated model</strong> is the MLLM policy that controls the robot. Each role selects its own connection, model and thinking effort.</p>
+<h3 id="connection-types">Connection Types</h3>
+<table>
+  <thead><tr><th>Connection</th><th>How it appears</th></tr></thead>
+  <tbody>
+    <tr><td>ChatGPT</td><td>Sign in once (device code or browser)</td></tr>
+    <tr><td>Official&nbsp;API&nbsp;key</td><td>Found automatically from <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>MOONSHOT_API_KEY</code>, <code>XAI_API_KEY</code> or <code>GEMINI_API_KEY</code></td></tr>
+    <tr><td>Compatible&nbsp;endpoint</td><td>Created with a base URL, the name of an environment variable holding the key and the client that uses it</td></tr>
+    <tr><td>Amazon&nbsp;Bedrock</td><td>Found automatically when the host has AWS credentials and a region</td></tr>
+  </tbody>
+</table>
+<p>Sign in to ChatGPT from a terminal, or use <strong>Accounts → Add ChatGPT account</strong>:</p>
+<div class="cmd">
+<pre><code>embodied-studio models connections create chatgpt --label ChatGPT --provider chatgpt</code></pre>
+<p>Saves a connection named <code>chatgpt</code> for a ChatGPT account; nothing is signed in yet.</p>
+<dl>
+  <dt><code>chatgpt</code></dt><dd>Connection ID used by Studio and the CLI.</dd>
+  <dt><code>--label</code></dt><dd>Name shown in Studio.</dd>
+  <dt><code>--provider</code></dt><dd>Route: <code>chatgpt</code> (default), <code>amazon-bedrock</code> or <code>openai-compatible</code>; official APIs use <code>--preset</code>.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models connections login chatgpt --method device</code></pre>
+<p>Signs the connection in and waits until you finish; Ctrl+C cancels. Studio stores the session on this host only.</p>
+<dl>
+  <dt><code>--method</code></dt><dd><code>device</code> shows a code to enter in any browser; <code>browser</code> opens a sign-in page.</dd>
+</dl>
+</div>
+<h3 id="supported-agents">Supported Agents</h3>
+<p>Studio runs each model family through its own native agent client. A client can use every model of its family that your connection lists, so new models appear as soon as the provider offers them.</p>
+<table>
+  <thead><tr><th>Family</th><th>Agent client</th><th>Verified versions</th><th>Routes</th></tr></thead>
+  <tbody>
+    <tr><td>GPT</td><td>Codex</td><td>0.167.2</td><td>ChatGPT, Amazon Bedrock, OpenAI API, compatible endpoint</td></tr>
+    <tr><td>Claude</td><td>Claude Agent SDK</td><td>0.2.169 to 0.2.190</td><td>Amazon Bedrock, Anthropic API, compatible endpoint</td></tr>
+    <tr><td>Kimi</td><td>Kimi Code CLI</td><td>2.0.1 to 2.5.3</td><td>Moonshot API, Amazon Bedrock, compatible endpoint</td></tr>
+    <tr><td>Grok</td><td>Grok CLI</td><td>1.0.65 to 1.0.105</td><td>xAI API, Amazon Bedrock, compatible endpoint</td></tr>
+    <tr><td>Gemini</td><td>Antigravity CLI (<code>agy</code>)</td><td>1.5.25</td><td>Google API, compatible endpoint</td></tr>
+  </tbody>
+</table>
+<h3 id="compatible-endpoints">Compatible Endpoints</h3>
+<p>A compatible endpoint is a gateway that serves a client's own API, such as a company proxy in front of several providers. Each client calls one API: Responses (GPT, Grok), Chat Completions (Kimi), Anthropic Messages (Claude) or generateContent (Gemini). Each connection names the client that uses it, and every model the endpoint lists runs with that client. For a gateway that serves several families, create one connection per family with the same base URL and key variable.</p>
+<p>The connection stores only the name of the variable that holds the key. Export the variable in the shell that starts Studio, or on the host of a remote model service; Studio reads it when it starts.</p>
+<p>In Studio, open <strong>Accounts → Add API connection</strong>, choose <strong>Compatible endpoint (advanced)</strong>, then fill in a name, the client, the endpoint and the credential environment variable. Leave the image limit empty unless the endpoint takes fewer images per request than the model family's limit. From a terminal:</p>
+<div class="cmd">
+<pre><code>embodied-studio models connections create gateway-claude --label "Gateway · Claude" --provider openai-compatible --base-url https://gateway.example.com/v1 --env-key GATEWAY_API_KEY --model-family claude</code></pre>
+<p>Saves a compatible endpoint connection for Claude models. Studio derives each client's request path from the base URL, so every family uses the same URL.</p>
+<dl>
+  <dt><code>--base-url</code></dt><dd>HTTPS base URL of the endpoint, ending in <code>/v1</code>.</dd>
+  <dt><code>--env-key</code></dt><dd>Variable that holds the endpoint's API key.</dd>
+  <dt><code>--model-family</code></dt><dd>Client that uses the endpoint: <code>gpt</code> (Codex), <code>claude</code> (Claude Agent SDK), <code>kimi</code> (Kimi Code CLI), <code>grok</code> (Grok CLI) or <code>gemini</code> (Antigravity CLI).</dd>
+  <dt><code>--native-image-limit</code></dt><dd>Optional: the most images one request may carry, only when lower than the model family's limit. Without it, <strong>Verify model</strong> measures the limit, and a refusal from the endpoint records it.</dd>
+</dl>
+</div>
+<p>Then verify a model of the new connection in Studio, or with <code>models list</code> as in <a href="#selecting-a-model">Selecting a Model</a>.</p>
+<h3 id="models-used-for-robocha-40">Models Used for RoboCha-40</h3>
+<p>The authoring agent built RoboCha-40 with GPT-6 Astra. The benchmark results evaluate these models:</p>
+<table>
+  <thead><tr><th>Family</th><th>Models</th></tr></thead>
+  <tbody>
+    <tr><td>GPT</td><td>GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Astra</td></tr>
+    <tr><td>Claude</td><td>Claude Fable 5.2, Claude Opus 5.5</td></tr>
+    <tr><td>Gemini</td><td>Gemini 4 Neon</td></tr>
+    <tr><td>Grok</td><td>Grok 4.7</td></tr>
+    <tr><td>Kimi</td><td>Kimi K3.1</td></tr>
+  </tbody>
+</table>
+<h3 id="automatic-discovery">Automatic Discovery</h3>
+<p>Connections that come from the host's environment are listed without being saved, and their keys never leave the host. <code>embodied-studio models connections list</code> shows every connection available on this host. If the host already has a Codex ChatGPT sign-in, Studio offers to import it; it is copied only after you confirm.</p>
+<h3 id="selecting-a-model">Selecting a Model</h3>
+<p>Choose a connection, a model and a thinking effort in <a href="workflow/build.html#authoring-agent">Build</a> and in <a href="workflow/evaluate.html#model-selection">Evaluate</a>. On the CLI, pass <code>--vlm-connection</code>, <code>--vlm-model</code> and <code>--vlm-effort</code> to <code>models list</code> and <code>eval run</code>.</p>
+<div class="cmd">
+<pre><code>embodied-studio models list --vlm-connection chatgpt</code></pre>
+<p>Prints every model the connection lists, with its family, thinking levels and status, as JSON. No model is called.</p>
+<dl>
+  <dt><code>--vlm-connection</code></dt><dd>Connection ID from <code>models connections list</code>.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio models list --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
+<p>Checks one model with one real request and records the result for the connection; it exits with an error if the model cannot be used.</p>
+<dl>
+  <dt><code>--vlm-model</code></dt><dd>A model ID the connection lists, or a selector such as <code>gpt/gpt-6-astra</code>.</dd>
+  <dt><code>--vlm-effort</code></dt><dd>Thinking effort to check (default <code>high</code>).</dd>
+  <dt><code>--vlm-model-family</code></dt><dd>Client family for an ID the connection does not name: <code>gpt</code>, <code>claude</code>, <code>kimi</code>, <code>grok</code> or <code>gemini</code>.</dd>
+</dl>
+</div>
+
+<h2 id="starting-studio">Starting Studio</h2>
+<div class="cmd">
+<pre><code>bash scripts/start_studio.sh</code></pre>
+<p>Starts Studio, its worker and the model service; keep it running.</p>
+<dl>
+  <dt><code>--port</code></dt><dd>Web port on <code>127.0.0.1</code> (default 8080).</dd>
+</dl>
+</div>
+<p>Studio listens on <code>http://127.0.0.1:8080</code> of the GPU host. From another computer, forward the port and open the same address there:</p>
+<div class="cmd">
+<pre><code>ssh -N -L 8080:127.0.0.1:8080 &lt;gpu-host&gt;</code></pre>
+<p>Forwards Studio to the same address on your own computer.</p>
+</div>
+<p>Keep the launcher running; for long builds, start it in a persistent terminal session.</p>
+
+<h2 id="environment-check">Environment Check</h2>
+<figure>
+  <img src="assets/img/install/environment-runtime.webp" width="1682" height="1052" data-full="assets/img/install/environment-runtime-full.webp"
+       alt="Environment, Runtime: the current server gpu-host on Linux, simulation GPU 0 Tesla T4, the project directory and an optional results directory.">
+  <figcaption>Environment → Runtime: the server, its simulation GPU and where projects are saved. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p>Open <strong>Environment → Check &amp; save</strong> and select <strong>Check setup</strong>. The checks run on the simulation server and call no model.</p>
+<figure>
+  <img src="assets/img/install/environment-check.webp" width="1658" height="1036" data-full="assets/img/install/environment-check-full.webp"
+       alt="Environment, Check and save: the server and policy service, Check setup, and checks that passed: simulation GPU, project directory, Blender and the authoring agent runtime.">
+  <figcaption>Check setup on the GPU host: every check passed. Select the image for the whole Studio window.</figcaption>
+</figure>
+<div class="cmd">
+<pre><code>embodied-studio environment check --profiles deploy/profiles.json</code></pre>
+<p>Runs the same checks as <code>Check setup</code> from this host; no model is called.</p>
+<dl>
+  <dt><code>--profiles</code></dt><dd>Deployment profile written by <code>start_studio.sh</code>.</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="get-started.html"><small>Previous</small>Get Started</a>
+  <a class="forward" href="workflow/index.html"><small>Next</small>Workflow</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="index.html">Overview</a></footer>
+<script src="assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

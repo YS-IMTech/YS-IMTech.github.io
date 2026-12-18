@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P05 Towel Folding and Storage — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/p05.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/p05.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/p05.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/p05.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a><ul class="nav-sub"><li><a href="../robocha-40/p01.html">P01 LEGO Brick Assembly</a></li><li><a href="../robocha-40/p02.html">P02 Sequential Panel Lacing</a></li><li><a href="../robocha-40/p03.html">P03 Cloth Hanging with a Clothespin</a></li><li><a href="../robocha-40/p04.html">P04 Eyeglass Folding and Case Closure</a></li><li><a href="../robocha-40/p05.html" aria-current="page">P05 Towel Folding and Storage</a></li><li><a href="../robocha-40/p06.html">P06 Stable Tower Block Extraction</a></li><li><a href="../robocha-40/p07.html">P07 Bolt–Nut Matching and Threading</a></li><li><a href="../robocha-40/p08.html">P08 Tool-Assisted Box Retrieval</a></li><li><a href="../robocha-40/p09.html">P09 Bimanual Three-Prong Plug Insertion</a></li><li><a href="../robocha-40/p10.html">P10 Dial Pointer Alignment</a></li></ul></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · P · Precision</p>
+<h1 class="task-title"><span>P05</span> Towel Folding and Storage</h1>
+<div class="task-hero">
+<img src="../assets/img/robocha-40/P05.webp" width="560" height="460" alt="P05: Towel Folding and Storage">
+<dl class="task-facts">
+  <dt>Dimension</dt><dd><a href="precision.html">P · Precision</a></dd>
+  <dt>Difficulty</dt><dd>L3</dd>
+  <dt>Robots</dt><dd>One dual-arm ARX X5</dd>
+  <dt>Budget</dt><dd>1,500 action steps · 60 s simulated · 25 Hz control</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">Scene</h2>
+<p>A towel hangs from two spring clips on a rack fixed to the table, with a clear folding area in front and an empty basket to the right. A gripper that has closed on the towel holds what it pinches until it opens.</p>
+
+<h2 id="goal">Goal</h2>
+<p>Open both clips while holding the towel, fold it on the table with both arms into a flat rectangle, then put it in the basket and let go.</p>
+
+<h2 id="challenge">Challenge</h2>
+<p>It is a long chain of gentle cloth handling: the clips must be squeezed open, not yanked, and the folds kept neat.</p>
+
+<h2 id="instruction">Instruction</h2>
+<blockquote class="instruction" lang="en"><p>Open both spring clips to remove the towel from the rack without pulling it through closed jaws. Support the towel with one arm while the other operates the clips. Place it on the table and use both arms to fold it into a compact, flat rectangular stack with roughly aligned edges. Put the entire folded towel inside the basket, supported by its bottom, and release the towel. Keep the folded shape; do not replace folding with rolling or bunching. No fixed fold count or label orientation is required.</p></blockquote>
+
+<h2 id="scoring">Scoring</h2>
+<table class="score-table">
+  <thead><tr><th>Score</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td>20</td><td>At least one clip squeezed open so it lets go of the towel</td></tr>
+    <tr><td>40</td><td>Both clips open and the towel moved to the table under control</td></tr>
+    <tr><td>60</td><td>A two-arm fold made on the table</td></tr>
+    <tr><td>80</td><td>Towel folded into a flat, compact rectangle</td></tr>
+    <tr><td>100</td><td>Folded towel fully inside the basket on its bottom, released by both grippers</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>Yanking the towel hard through a closed clip ends the episode at the score held before; a lighter slip does not end it, but that edge counts only after it is back in the clip and the clip is squeezed open.</li><li>Rolling, bunching or pressing the towel against the basket wall is not folding.</li><li>The score follows the current stage, so losing the fold lowers it.</li></ul>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="p04.html"><small>Previous</small>P04 Eyeglass Folding and Case Closure</a>
+  <a class="forward" href="p06.html"><small>Next</small>P06 Stable Tower Block Extraction</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

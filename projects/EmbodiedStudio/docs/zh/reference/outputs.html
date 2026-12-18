@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>输出 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../reference/outputs.html" hreflang="en" lang="en">EN</a><a href="../../zh/reference/outputs.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../reference/outputs.html" hreflang="en" lang="en">EN</a><a href="../../zh/reference/outputs.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html" aria-current="page">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">参考</p>
+<h1>输出</h1>
+<p class="lead">评测、构建和 Studio 把文件保存在哪里，以及每种记录、录像和 token 计数的含义。</p>
+
+<h2 id="results-directory">结果目录</h2>
+<p>每次评测都会在结果根目录下写入一个新的运行目录。<code>eval run</code> 或 <code>eval submit</code> 的 <code>--results-root</code>，或在 Studio 中为单次评测或 RoboCha-40 批量填写的结果目录优先；对于 Studio 作业，其次是环境设置<strong>评测结果目录 · 可选</strong>（Results directory · optional），然后是策略配置中的 <code>results_root</code>。如果都没有设置，就使用你启动命令或 Studio 时所在目录下的 <code>results/</code>。</p>
+<pre><code>results/
+├── robocha-40/&lt;task_name&gt;/&lt;environment&gt;/&lt;seed&gt;/&lt;run-id&gt;/
+│   ├── experiment.json            configuration, plan, status, task identity
+│   ├── _result.json               score and per-episode details
+│   ├── evaluation-summary.json    shareable report of the run
+│   ├── policy.json                model settings used
+│   ├── execution-budget.json      limits in force
+│   ├── simulator.log
+│   ├── simulator-failure.txt      traceback, after a simulator failure
+│   ├── task/                      copy of the evaluated task
+│   ├── assets/                    run-local view of its shared assets
+│   ├── policy/                    model requests, decisions, usage and receipt.json
+│   ├── _actions/                  execution trace, one JSONL per episode
+│   ├── _terminal/                 confirmed episode outcomes
+│   ├── _live/                     latest camera frames, for the live view
+│   ├── _scene3d/                  scene snapshots, for the 3D view
+│   ├── _stream/                   videos while they record
+│   ├── episode_0000000_cam_head_success.mp4   one video per camera, ending _success or _fail
+│   └── partial-recordings/        fragments kept after a cancel or crash
+├── batches/&lt;batch-id&gt;/             eval run --tasks: batch.json, one JSON per task
+└── .task-locks/                    eval run --tasks: one lock per task, model and effort</code></pre>
+<p>所有任务（包括你自己的任务）都使用同一个 <code>robocha-40</code> 路径段；<code>&lt;task_name&gt;</code> 来自清单（R02：<code>sliding_number_puzzle</code>）。<code>eval run</code> 用 UTC 时间加随机后缀为运行命名，例如 <code>20261201T200640Z-473a3ce8b540</code>，<code>eval run --tasks</code> 的每个任务用 <code>&lt;batch-id&gt;-&lt;ID&gt;</code>；Studio 使用作业 ID，RoboCha-40 批量评测中的每个任务也是如此。已存在的运行目录从不复用。</p>
+<h3 id="studio-state">Studio 状态</h3>
+<p>Studio 把项目和作业保存在它的状态目录中（<code>--state</code>，默认 <code>runtime/studio</code>）；评测运行则保留在结果根目录中。</p>
+<pre><code>runtime/studio/
+├── studio.sqlite3                 projects, jobs and their events
+├── environment.json               saved Environment settings
+├── environment-check.json         last Check setup
+├── projects/&lt;project-id&gt;/
+│   ├── scene/                     authoring workspace
+│   ├── reviews/&lt;review-id&gt;/       prepared reviews and their evidence
+│   ├── tasks/&lt;id&gt;/&lt;version&gt;/      saved versions
+│   ├── bundles/                   Full and Runtime ZIPs of saved versions
+│   └── token-accounting.sqlite3   build usage ledger
+├── jobs/&lt;job-id&gt;/                 request, logs and reports of one job
+└── service-logs/                  web.log, worker.log, vlm.log of studio start</code></pre>
+<table>
+  <thead><tr><th><code>jobs/&lt;job-id&gt;/</code> 中的文件</th><th>作业</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>authoring.json</code>、<code>result.json</code></td><td>构建</td><td>请求和结果</td></tr>
+    <tr><td><code>token-accounting.json</code></td><td>构建</td><td>该构建的用量报告</td></tr>
+    <tr><td><code>evaluation.json</code>、<code>policy.json</code></td><td>评测</td><td>解析后的配置和模型设置</td></tr>
+    <tr><td><code>result-directories.json</code>、<code>worker.log</code></td><td>评测</td><td>它的运行目录；评测器的输出</td></tr>
+    <tr><td><code>result-summary.json</code></td><td>评测</td><td>作业结束后的报告</td></tr>
+    <tr><td><code>evaluation-&lt;job-id&gt;.zip</code></td><td>评测</td><td>结果包</td></tr>
+  </tbody>
+</table>
+<div class="cmd">
+<pre><code>embodied-studio results artifacts --profiles deploy/profiles.json &lt;job-id&gt;</code></pre>
+<p>列出构建作业或评测作业的输出文件；对于评测，包括 <code>_result.json</code>、视频和动作轨迹。</p>
+<dl>
+  <dt><code>&lt;job-id&gt;</code></dt><dd>来自 <code>results list &lt;project-id&gt;</code>。</dd>
+</dl>
+</div>
+
+<h2 id="records">记录</h2>
+<table>
+  <thead><tr><th>记录</th><th>写入时机</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>experiment.json</code></td><td>运行前后</td><td><code>config</code>、<code>plan</code>、<code>status</code>、<code>task_identity</code>、<code>result</code> 或 <code>error</code></td></tr>
+    <tr><td><code>_result.json</code></td><td>每个 episode 之后</td><td><code>score</code>（0–100）、<code>success_rate</code>、<code>eval_time</code>（episode 数）、<code>details</code></td></tr>
+    <tr><td><code>evaluation-summary.json</code></td><td>运行结束时</td><td><code>summary</code>、<code>episodes</code>、<code>calls</code>、<code>warnings</code>、<code>definitions</code></td></tr>
+    <tr><td><code>_actions/layout_&lt;n&gt;_&lt;id&gt;.jsonl</code></td><td>每个动作之后</td><td>请求的动作、控制器序列、机器人状态和得分</td></tr>
+    <tr><td><code>_terminal/episode-&lt;n&gt;.json</code></td><td>episode 结束时</td><td>结局；即使之后视频失败也会保留</td></tr>
+  </tbody>
+</table>
+<p><code>experiment.json</code> 中的 <code>status</code> 为 <code>running</code>、<code>completed</code>、<code>failed</code>、<code>interrupted</code> 或 <code>cancelled</code>。<code>_result.json</code> 中 <code>details</code> 的每一项：</p>
+<table>
+  <thead><tr><th>字段</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>layout_id</code></td><td>该 episode 的固定布局。</td></tr>
+    <tr><td><code>success</code>、<code>score</code></td><td>任务是否完成；得分以 0 到 1 的小数表示。</td></tr>
+    <tr><td><code>executed_actions</code></td><td>执行的控制动作数。</td></tr>
+    <tr><td><code>termination_reason</code></td><td><code>success</code>、<code>action_budget</code>、<code>simulation_time_budget</code>、<code>decision_cycle_budget</code>、<code>model_call_budget</code>、<code>policy_budget</code>、<code>wall_guard</code>、<code>give_up</code>、<code>policy_error</code>、<code>task_or_policy_stop</code>，或任务自己的原因。</td></tr>
+    <tr><td><code>episode_guard</code></td><td>已用的墙钟时间和决策轮数，以及它们的上限。</td></tr>
+    <tr><td><code>recordings</code>、<code>execution_trace</code></td><td>对应的文件及其大小和计数。</td></tr>
+    <tr><td><code>task_metrics</code></td><td>任务的 <code>episode_metrics</code> 返回的内容。</td></tr>
+  </tbody>
+</table>
+<p>摘要分别统计以下各项；<code>null</code> 表示未记录，而不是零：</p>
+<table>
+  <thead><tr><th>指标</th><th>统计内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>actions</code></td><td>执行的控制间隔；不是决策数，也不是物理步数。</td></tr>
+    <tr><td><code>physical_steps</code></td><td>这些动作对应的原生物理步数。</td></tr>
+    <tr><td><code>decision_cycles</code></td><td>模型的观察与决策轮数。</td></tr>
+    <tr><td><code>model_calls</code></td><td>模型请求的尝试次数，包括重试。</td></tr>
+    <tr><td><code>policy_calls</code></td><td>计入预算的调用；HTTP 429 拒绝不计入。</td></tr>
+    <tr><td><code>score</code></td><td>结局已确认的 episode 的平均分，0–100。</td></tr>
+  </tbody>
+</table>
+<p>在 Studio 中，<strong>下载本次评测结果包</strong>（Download result bundle）会把一次已停止的运行打包成一个 ZIP：<code>report.html</code>（离线报告）、<code>README.md</code>（各文件说明）、<code>summary.json</code>、<code>episodes.csv</code>、<code>decisions.jsonl</code>、<code>configuration.json</code>、<code>execution-budgets.json</code>、<code>diagnostics.json</code>、记录每个文件大小的 <code>manifest.json</code>，以及每个 episode 的 <code>videos/&lt;camera&gt;.mp4</code>、<code>actions.jsonl</code>、<code>scoring.json</code> 和 <code>terminal.json</code>。可识别的凭证和主机路径会被移除；任务本身不包含在内。</p>
+
+<h2 id="recordings">录像</h2>
+<p>每个 episode 都会录制每个已配置的相机，生成由 <code>ffmpeg</code> 写出的 H.264 MP4。</p>
+<table>
+  <thead><tr><th>属性</th><th>值</th></tr></thead>
+  <tbody>
+    <tr><td>文件</td><td>运行目录中的 <code>episode_&lt;n&gt;_&lt;camera&gt;_&lt;success|fail&gt;.mp4</code></td></tr>
+    <tr><td>帧率</td><td>任务的控制频率，R02 为 25 fps</td></tr>
+    <tr><td>时序</td><td>每个控制间隔一帧；模型等待不增加帧</td></tr>
+    <tr><td>记录</td><td><code>_result.json</code> 中的相机、帧数、尺寸和帧率</td></tr>
+    <tr><td>R02 的相机</td><td><code>cam_head</code>、<code>cam_left_wrist</code>、<code>cam_right_wrist</code></td></tr>
+  </tbody>
+</table>
+<p>已保存的任务必须录制每个已配置的相机；编码器失败会导致运行失败。取消或崩溃后，可读的片段会移到 <code>partial-recordings/</code> 并标记为 <code>"partial": true</code>；它们可能只覆盖 episode 的一部分。<code>_live/</code> 和 <code>_scene3d/</code> 保存供 Studio 实时视图使用的最新相机画面和 3D 场景；它们不是录像。</p>
+
+<h2 id="token-accounting">Token 统计</h2>
+<p>Studio 记录提供方为每个模型请求报告的用量：评测期间是被评测模型的用量，构建期间是构建 Agent 和评审的用量。用量只是一项记录，从不作为预算。</p>
+<table>
+  <thead><tr><th>计数器</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>input</code>、<code>output</code>、<code>total</code></td><td>按报告值记录；<code>total</code> 默认为输入加输出。</td></tr>
+    <tr><td><code>cached_input</code>、<code>cache_write_input</code></td><td>从提供方缓存读取的输入和写入缓存的输入。</td></tr>
+    <tr><td><code>reasoning_output</code></td><td>用于推理的输出。</td></tr>
+  </tbody>
+</table>
+<p class="note">缓存 token 和推理 token 已经包含在 <code>input</code> 和 <code>output</code> 中；不要再把它们加到 <code>total</code> 上。</p>
+<table>
+  <thead><tr><th><code>status</code></th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>complete</code></td><td>每个请求都报告了用量。</td></tr>
+    <tr><td><code>partial</code></td><td>部分请求没有报告；总量是下限。</td></tr>
+    <tr><td><code>unavailable</code></td><td>没有记录到任何用量。</td></tr>
+  </tbody>
+</table>
+<p><code>unknown_requests</code> 统计没有用量的请求，包括失败的请求。对于评测，<code>decisions.jsonl</code> 中的每次调用都带有它的 token，摘要再按 episode 和按运行汇总。对于构建，项目账本 <code>token-accounting.sqlite3</code> 保存每个请求，并由<strong>构建用量</strong>（Build usage）报告，参见<a href="../workflow/review.html#critic-reports">审阅与保存</a>：</p>
+<table>
+  <thead><tr><th>行</th><th>报告键</th><th>涵盖范围</th></tr></thead>
+  <tbody>
+    <tr><td>构建历史累计（Build lifetime）</td><td><code>total</code></td><td>项目的所有构建，包括失败的尝试和未被选中的尝试</td></tr>
+    <tr><td>Stage A</td><td><code>stage_a</code></td><td>任务质量审阅之前的构建</td></tr>
+    <tr><td>Stage B 累计（Stage B cumulative）</td><td><code>stage_b</code></td><td>任务质量审阅及其修复</td></tr>
+    <tr><td>平台证据补充（Platform evidence supplements）</td><td><code>evidence_delivery</code></td><td>Studio 向评审补充的证据，属于 Stage B</td></tr>
+    <tr><td>首次独立 critic · 各周期累计（Initial critics · all cycles）</td><td><code>first_critic</code></td><td>每个审阅周期中首次运行的任务质量审阅</td></tr>
+  </tbody>
+</table>
+<p>单次构建的同一份报告保存为 <code>jobs/&lt;job-id&gt;/token-accounting.json</code>。R02 的构建使用了 3050 万个 token（<a href="../workflow/build.html#running-a-build">构建</a>）。</p>
+
+<nav class="next" aria-label="翻页">
+  <a href="packages.html"><small>上一页</small>任务包</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

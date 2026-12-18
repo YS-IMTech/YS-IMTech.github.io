@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI 指南 — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="get-started.html">快速开始</a><a href="cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../gui.html" hreflang="en" lang="en">EN</a><a href="../zh/gui.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../gui.html" hreflang="en" lang="en">EN</a><a href="../zh/gui.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="index.html">概览</a></li><li><a href="get-started.html">快速开始</a></li><li><a href="installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="workflow/index.html">工作流程</a></li><li><a href="workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="workflow/build.html">第 1 步 · 构建</a></li><li><a href="workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="robocha-40.html">RoboCha-40</a></li><li><a href="robocha-40/reasoning.html">R · 推理</a></li><li><a href="robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="robocha-40/precision.html">P · 精细操作</a></li><li><a href="robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="gui.html" aria-current="page">GUI 指南</a></li><li><a href="cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="reference/packages.html">任务包</a></li><li><a href="reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">指南</p>
+<h1>GUI 指南</h1>
+<p class="lead">在浏览器中熟悉 Studio：教程视频、窗口的各个区域，以及每个面板在哪一页有详细说明。</p>
+
+<h2 id="tutorial-video">教程视频</h2>
+<p>R02 从任务输入一路到结果：构建、审阅并保存，然后评测一个 MLLM 策略。视频跳过了较长的等待。</p>
+<video id="tutorial" controls preload="metadata" playsinline poster="../assets/video/gui-tutorial-poster.webp?v=0.0.0" width="1920" height="1080" data-captions="gui-tutorial">
+  <source src="../assets/video/gui-tutorial.mp4?v=0.0.0" type="video/mp4">
+</video>
+<script src="../assets/video/gui-tutorial.captions.js?v=0.0.0"></script>
+<ol class="chapters" data-video="tutorial" aria-label="章节">
+  <li><button type="button" data-seek="0"><time>0:00</time>简介</button></li>
+  <li><button type="button" data-seek="15.7"><time>0:16</time>任务输入</button></li>
+  <li><button type="button" data-seek="35.5"><time>0:36</time>构建</button></li>
+  <li><button type="button" data-seek="63.7"><time>1:04</time>审阅与保存</button></li>
+  <li><button type="button" data-seek="85.8"><time>1:26</time>评测</button></li>
+  <li><button type="button" data-seek="102.7"><time>1:43</time>结果</button></li>
+</ol>
+
+<h2 id="interface-tour">界面导览</h2>
+<figure>
+  <img src="../assets/img/gui/interface-tour.webp" width="1920" height="1080"
+       alt="标有六个编号区域的 Studio 窗口：项目、运行记录、阶段标签、场景预览、构建 Agent 设置，以及运行环境、账号和语言控件。">
+  <figcaption>构建 R02 之后的 Studio。点击图片可查看原尺寸大图。</figcaption>
+</figure>
+<ol class="steps">
+  <li><strong>项目</strong>（Projects）：项目保存它的构建、已保存版本和评测。<strong>＋</strong> 用于新建项目；项目的 <strong>⋯</strong> 菜单可删除项目及其全部文件。</li>
+  <li><strong>运行记录</strong>（Run history）：项目的每一次构建和评测，以及所用模型和状态。点击其中一项即可打开。</li>
+  <li><strong>阶段</strong>：<strong>01 构建 / 编辑</strong>（Build / Edit）、<strong>02 审阅 / 定版</strong>（Review / Save）、<strong>03 策略评测</strong>（Evaluate）和 <strong>04 评测结果</strong>（Results）依照工作流程排列。</li>
+  <li><strong>阶段内容</strong>：在「构建 / 编辑」阶段，包括任务输入、场景预览和用于描述修改的输入框。</li>
+  <li><strong>阶段设置</strong>：在「构建 / 编辑」阶段，包括构建 Agent 和评审。</li>
+  <li><strong>运行环境、账号与语言</strong>（Environment、Accounts、EN / 中文）：服务器及其检查、模型连接，以及英文或中文界面。</li>
+</ol>
+
+<h2 id="panels">面板</h2>
+<table>
+  <thead><tr><th>阶段</th><th>面板</th><th>说明页面</th></tr></thead>
+  <tbody>
+    <tr><td>01 构建 / 编辑</td><td>任务输入（Task input） · 场景预览（Scene preview） · 对象属性（Object properties） · 想修改什么？（What would you like to change?） · 构建证据（Build evidence） · 事件与日志（Run events &amp; logs） · 任务构建 Agent（Authoring Agent） · 独立审阅（Independent Critics） · 构建限制与作者自查（Build limits &amp; self-review） · 外观精修（Appearance refinement）</td><td><a href="workflow/build.html">构建</a>、<a href="workflow/edit.html">编辑</a></td></tr>
+    <tr><td>02 审阅 / 定版</td><td>任务规格与评分（Task specification &amp; scoring） · 查看审阅证据（Inspect review evidence） · 构建用量（Build usage） · 当前任务（Current task） · 历史版本（Version history）</td><td><a href="workflow/review.html">审阅与保存</a></td></tr>
+    <tr><td>03 策略评测</td><td>单任务（Single task） · RoboCha-40 批量（RoboCha-40 batch） · 评测配置（Evaluation setup） · 评测设置（Evaluation settings） · 实时相机（Live cameras） · 3D 场景（3D scene）</td><td><a href="workflow/evaluate.html">评测</a></td></tr>
+    <tr><td>04 评测结果</td><td>评测结果（Evaluation results） · 评测历史（Evaluation history） · 选择一轮回放（Episode playback） · 本轮预算（Episode budget） · 调用、用量与配置（Calls, usage &amp; configuration） · 结果包里有什么？（What's in the result bundle?）</td><td><a href="workflow/results.html">结果</a></td></tr>
+    <tr><td>运行环境</td><td>运行主机（Runtime） · 策略服务（Policy services） · 检查与保存（Check &amp; save）</td><td><a href="installation.html#environment-check">安装</a></td></tr>
+    <tr><td>账号</td><td>本机发现（Found on this host） · 添加 ChatGPT 账号（Add ChatGPT account） · 添加 API 连接（Add API connection）</td><td><a href="installation.html#model-connections">安装</a></td></tr>
+  </tbody>
+</table>
+
+<nav class="next" aria-label="翻页">
+  <a href="robocha-40/c10.html"><small>上一页</small>C10 协作操控道岔运送小车</a>
+  <a class="forward" href="cli.html"><small>下一页</small>CLI 参考</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="index.html">概览</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

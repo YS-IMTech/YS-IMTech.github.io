@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2 · Review &amp; Save — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/review.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/review.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/review.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/review.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html" aria-current="page">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 2</p>
+<h1>Review &amp; Save</h1>
+<p class="lead">Read the task the authoring agent built and how it is scored, check what the critics found, and save a version you can evaluate and share.</p>
+
+<figure>
+  <img src="../assets/img/workflow/review-summary.webp" width="1620" height="540" data-full="../assets/img/workflow/review-full.webp"
+       alt="Task review completed: Passed 5 — loading, controls, cameras and reset; permitted policy inputs; budgets, shared cadence and termination; scoring execution and reset; package sources and runtime dependencies.">
+  <figcaption>R02 after its build: all five check groups passed. Select the image for the whole Studio window.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Open <strong>02 Review / Save</strong>. The summary lists the check groups that passed and any warning the critics kept.</li>
+  <li>Read <strong>Task specification &amp; scoring</strong>; open <strong>Scoring details</strong> for the rubric's thresholds.</li>
+  <li>Open <strong>Inspect review evidence</strong> for the critics' reports and <strong>Build usage</strong> for the tokens.</li>
+  <li>Select <strong>I reviewed the specification and scoring.</strong>, then <strong>Save task version</strong>.</li>
+  <li>Download the <strong>Full</strong> or <strong>Runtime ZIP</strong>, or select <strong>Set up evaluation</strong>.</li>
+</ol>
+
+<h2 id="task-specification-and-scoring">Task Specification &amp; Scoring</h2>
+<p>The first paragraph is the instruction the evaluated MLLM policy reads. <strong>Scoring</strong> is the rubric-based score the task computes at every step, from 0 to 100. <strong>Scoring details</strong> list the thresholds the agent chose to make the rubric measurable; check that they match what you meant.</p>
+<figure>
+  <img src="../assets/img/workflow/review-spec.webp" width="1620" height="506" data-full="../assets/img/workflow/review-full.webp"
+       alt="Task specification and scoring for R02: the policy instruction, Scoring: current score equals 100 times K over 15, and Scoring details (4).">
+  <figcaption>The instruction the policy reads and the rubric-based score. Select the image for the whole Studio window.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>R02</th><th>As built</th></tr></thead>
+  <tbody>
+    <tr><td>Instruction</td><td>Slide the numbered tiles within the board to match the rear goal display: 1-15 in row-major order, with the blank in the lower-right corner. Push a tile adjacent to the blank, or a straight contiguous chain with the blank at its end, one cell toward the blank. Finish with all fifteen tiles correctly positioned and settled.</td></tr>
+    <tr><td>Score</td><td>100 × K / 15. A displaced tile loses its credit at once; there is no best-so-far credit.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="critic-reports">Critic Reports</h2>
+<figure>
+  <img src="../assets/img/workflow/review-evidence.webp" width="1492" height="932" data-full="../assets/img/workflow/review-evidence-full.webp"
+       alt="Inspect review evidence: basic runtime and interfaces passed for the bound version; task capability and quality: 0 unresolved findings; platform delivery and basic defects.">
+  <figcaption>The review evidence for R02: no unresolved findings after 67 evidence supplements and no repairs. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p><strong>Basic runtime and interfaces</strong> are checked by Studio itself on the native simulator, for the exact version shown. They do not require a policy to solve the task.</p>
+<table>
+  <thead><tr><th>Check</th><th>What passed</th></tr></thead>
+  <tbody>
+    <tr><td>Loading, controls, cameras and reset</td><td>The task loads, every declared robot component moves, the cameras deliver images and the scene resets.</td></tr>
+    <tr><td>Permitted policy inputs</td><td>The policy receives only the instruction, the selected references and the robot's observations.</td></tr>
+    <tr><td>Budgets, shared cadence and termination</td><td>Declared limits, the shared control rate and how an episode ends are kept.</td></tr>
+    <tr><td>Scoring execution and reset</td><td>Success, failure and violation checks run, and the score resets with the scene.</td></tr>
+    <tr><td>Package sources and runtime dependencies</td><td>Editable sources, platform dependencies and package files are bound to this version.</td></tr>
+  </tbody>
+</table>
+<p><strong>Task capability and quality</strong> holds the task-quality critic's findings and <strong>Platform delivery and basic defects</strong> any evidence Studio could not deliver and any basic defect. A finding the critic cannot settle stays visible as a warning; saving is still your decision. Each report applies only to the version it names.</p>
+<p><strong>Build usage</strong> totals the tokens of every build and edit in this project, failed and unselected attempts included. It appears once a build has run in this project.</p>
+<figure>
+  <img src="../assets/img/workflow/review-usage.webp" width="1620" height="506" data-full="../assets/img/workflow/review-usage-full.webp"
+       alt="Build usage: build lifetime input 29,958,894, output 278,437, total 30,480,675 tokens.">
+  <figcaption>R02's build used 30.5 million tokens. Select the image for the whole Studio window.</figcaption>
+</figure>
+
+<h2 id="saving-a-version">Saving a Version</h2>
+<figure>
+  <img src="../assets/img/workflow/review-saved.webp" width="1260" height="788" data-full="../assets/img/workflow/review-full.webp"
+       alt="Current task R02 0.1.0, saved: Set up evaluation, Download Full ZIP, Download Runtime ZIP and Edit from this version.">
+  <figcaption>R02 0.1.0 saved. A saved version never changes; an edit becomes a new version. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p>Saving keeps the reviewed version in the project under its ID and version number. It does not publish anything. <strong>Version history</strong> lists the project's saved versions; <strong>Edit from this version</strong> starts the next one (<a href="edit.html">Step 3</a>).</p>
+
+<h2 id="task-packages">Task Packages</h2>
+<table>
+  <thead><tr><th>Package</th><th>Contains</th><th>Use it to</th></tr></thead>
+  <tbody>
+    <tr><td>Runtime ZIP</td><td><code>task/</code> (manifest, task code, configuration, scene, scoring and its tests) and <code>assets/</code> (the robot files it uses)</td><td>Evaluate the task on any Studio host</td></tr>
+    <tr><td>Full ZIP</td><td>The Runtime contents and <code>editable/project/</code>, the agent's build scripts and data</td><td>Import, edit and save a new version</td></tr>
+  </tbody>
+</table>
+<p>R02's Runtime ZIP is 13.1 MB and its Full ZIP 14.9 MB. Studio downloads carry their robot files; RoboCha-40 packages take them from the collection's shared assets instead. See <a href="../reference/packages.html">Task Packages</a> for the format.</p>
+
+<h2 id="export">Export</h2>
+<p><strong>Download Full ZIP</strong> and <strong>Download Runtime ZIP</strong> appear once the version is saved. On another host, open the Full ZIP with <strong>Import Full ZIP</strong>, or evaluate the Runtime ZIP with <strong>Choose local Runtime ZIP</strong>.</p>
+
+<h2 id="cli">CLI</h2>
+<p>Review IDs and digests come from <code>task state</code> (<a href="build.html#cli">Step 1</a>).</p>
+<div class="cmd">
+<pre><code>embodied-studio task review --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt;</code></pre>
+<p>Prints the exact rules, sources and checks of a prepared review.</p>
+<dl>
+  <dt><code>--review</code></dt><dd>Review to read, from <code>task state</code>.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task save --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt; --digest &lt;digest&gt; --confirm-rules</code></pre>
+<p>Saves the reviewed task as a version of the project.</p>
+<dl>
+  <dt><code>--digest</code></dt><dd>Digest of the review you read; saving fails if it changed.</dd>
+  <dt><code>--confirm-rules</code></dt><dd>States that you reviewed the specification and scoring.</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task export --project &lt;project-id&gt; --profiles deploy/profiles.json --review &lt;review-id&gt;</code></pre>
+<p>Writes the Full package of a saved version and prints its path.</p>
+<dl>
+  <dt><code>--assets-root</code></dt><dd>Robot files to include (default: the deployment's assets).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task pack --package &lt;saved-task&gt; --profile runtime --output R02-runtime.zip</code></pre>
+<p>Packs a saved task as a Runtime ZIP.</p>
+<dl>
+  <dt><code>--package</code></dt><dd>Saved task directory.</dd>
+  <dt><code>--profile</code></dt><dd><code>runtime</code> for evaluation. <code>full</code> packs an editable draft from <code>task import</code>; for a saved version, <code>task export</code> writes the Full package.</dd>
+  <dt><code>--assets-root</code></dt><dd>Shared robot files the task declares (default: <code>EMBODIED_STUDIO_ASSETS_ROOT</code>, set by the deployment).</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="build.html"><small>Previous</small>Step 1 · Build</a>
+  <a class="forward" href="edit.html"><small>Next</small>Step 3 · Edit</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

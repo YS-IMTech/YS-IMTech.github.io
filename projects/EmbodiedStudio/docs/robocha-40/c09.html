@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C09 Cooperative Slider Positioning with Handwheels — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/c09.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/c09.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../robocha-40/c09.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/robocha-40/c09.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a><ul class="nav-sub"><li><a href="../robocha-40/c01.html">C01 Cooperative Ball Transport with a Cloth</a></li><li><a href="../robocha-40/c02.html">C02 Cooperative Cup Packing and Delivery</a></li><li><a href="../robocha-40/c03.html">C03 Cooperative Bedsheet Folding and Storage</a></li><li><a href="../robocha-40/c04.html">C04 Cooperative Table Folding and Transport</a></li><li><a href="../robocha-40/c05.html">C05 Cooperative Door Holding and Box Transport</a></li><li><a href="../robocha-40/c06.html">C06 Cooperative Toy Burger Assembly</a></li><li><a href="../robocha-40/c07.html">C07 Cooperative Rod Assembly</a></li><li><a href="../robocha-40/c08.html">C08 Cooperative Jar Opening and Retrieval</a></li><li><a href="../robocha-40/c09.html" aria-current="page">C09 Cooperative Slider Positioning with Handwheels</a></li><li><a href="../robocha-40/c10.html">C10 Cooperative Rail Cart Routing</a></li></ul></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">RoboCha-40 · C · Cooperation</p>
+<h1 class="task-title"><span>C09</span> Cooperative Slider Positioning with Handwheels</h1>
+<div class="task-hero">
+<img src="../assets/img/robocha-40/C09.webp" width="560" height="460" alt="C09: Cooperative Slider Positioning with Handwheels">
+<dl class="task-facts">
+  <dt>Dimension</dt><dd><a href="cooperation.html">C · Cooperation</a></dd>
+  <dt>Difficulty</dt><dd>L1</dd>
+  <dt>Robots</dt><dd>Two fixed dual-arm ARX X5 robots side by side: robot A&#x27;s arms turn the up and down wheels, robot B&#x27;s the left and right wheels</dd>
+  <dt>Budget</dt><dd>2,000 action steps · 25 Hz control</dd>
+</dl>
+</div>
+
+<div class="task-body">
+<h2 id="scene">Scene</h2>
+<p>Four handwheels drive a 40×40 mm slider on a distant upright two-axis stage, which has two marked targets: A at upper right, B at lower left.</p>
+<p>A whole 90° clockwise stroke moves the slider 40 mm. Each axis moves at most 50 mm/s and speeds up and slows down at 250 mm/s², so a stroke faster than 0.8 s moves it less: input beyond these limits is discarded, not made up later. Each wheel turns with some resistance, like a lead-screw handwheel, and stays where it is let go. The stage&#x27;s moving parts, 1 kg across and 0.5 kg up and down, are equivalent masses that include the lead screws and motors.</p>
+
+<h2 id="goal">Goal</h2>
+<p>By turning the wheels, they move the slider into target A and hold it still for 0.5 s, then do the same in target B.</p>
+
+<h2 id="challenge">Challenge</h2>
+<p>Robot A can only move the slider up or down and robot B only left or right, so every diagonal move needs both.</p>
+
+<h2 id="instruction">Instruction</h2>
+<blockquote class="instruction" lang="en"><p>Work together using the two fixed dual-arm robots to move the colored slider fully into target A, then target B, using the four handwheels. Robot A&#x27;s left/right arms control UP/DOWN; Robot B&#x27;s left/right arms control LEFT/RIGHT. Clockwise rotation, viewed from the robot-facing side, moves the slider in the wheel&#x27;s labeled direction. Counterclockwise rotation only returns the wheel and does not reverse slider motion. Each wheel starts with its handle pointing up and has a 90-degree clockwise stroke; return it manually as needed. You may move either axis separately or both together, pause, make corrections, and release or regrasp handles. For each target, keep the whole slider inside its marked area with speed at or below 5 mm/s for 0.5 seconds of simulation time. You may keep holding the handles. Complete A before B; A remains credited after you leave it.</p></blockquote>
+
+<h2 id="scoring">Scoring</h2>
+<table class="score-table">
+  <thead><tr><th>Score</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td>50</td><td>The whole slider stays still inside target A for half a second</td></tr>
+    <tr><td>100</td><td>After A is done, the whole slider stays still inside target B for half a second</td></tr>
+  </tbody>
+</table>
+<ul class="score-notes"><li>Both robots share one team score.</li><li>The 50 is kept after the slider leaves A, but reaching B before A earns nothing.</li></ul>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="c08.html"><small>Previous</small>C08 Cooperative Jar Opening and Retrieval</a>
+  <a class="forward" href="c10.html"><small>Next</small>C10 Cooperative Rail Cart Routing</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

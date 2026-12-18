@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 5 · Results — Embodied Studio</title>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="Site"><a href="../get-started.html">Get Started</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="Language"><a href="../workflow/results.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/results.html" hreflang="zh" lang="zh">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button></header>
+<nav class="sidebar" id="sidebar" aria-label="Documentation"><div class="sidebar-langs"><span class="langs" role="group" aria-label="Language"><a href="../workflow/results.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="../zh/workflow/results.html" hreflang="zh" lang="zh">中文</a></span></div><ul><li class="nav-section"><span>Start</span><ul><li><a href="../index.html">Overview</a></li><li><a href="../get-started.html">Get Started</a></li><li><a href="../installation.html">Installation</a></li></ul></li><li class="nav-section"><span>Workflow</span><ul><li><a href="../workflow/index.html">Workflow</a></li><li><a href="../workflow/specify.html">Step 0 · Specify</a></li><li><a href="../workflow/build.html">Step 1 · Build</a></li><li><a href="../workflow/review.html">Step 2 · Review &amp; Save</a></li><li><a href="../workflow/edit.html">Step 3 · Edit</a></li><li><a href="../workflow/evaluate.html">Step 4 · Evaluate</a></li><li><a href="../workflow/results.html" aria-current="page">Step 5 · Results</a></li></ul></li><li class="nav-section"><span>Benchmark</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · Reasoning</a></li><li><a href="../robocha-40/dynamic.html">D · Dynamic manipulation</a></li><li><a href="../robocha-40/precision.html">P · Precision</a></li><li><a href="../robocha-40/cooperation.html">C · Cooperation</a></li></ul></li><li class="nav-section"><span>Guides</span><ul><li><a href="../gui.html">GUI Guide</a></li><li><a href="../cli.html">CLI Reference</a></li></ul></li><li class="nav-section"><span>Reference</span><ul><li><a href="../reference/packages.html">Task Packages</a></li><li><a href="../reference/outputs.html">Outputs</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">Workflow · Step 5</p>
+<h1>Results</h1>
+<p class="lead">Read the score and its metrics, replay the episode from every camera and check each model call.</p>
+
+<figure>
+  <img src="../assets/img/workflow/results-summary.webp" width="1638" height="512" data-full="../assets/img/workflow/results-summary-full.webp"
+       alt="Policy configuration GPT-6 Astra, high, compact at 100 images, and the six metric cards of R02: score 6.67, 2,500 executed actions, 150 min 46 s elapsed, 782 decision cycles, 821 model calls and 41,499,413 tokens.">
+  <figcaption>R02 with GPT-6 Astra: one of the fifteen tiles ended in its target cell. Select the image for the whole Studio window.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Open <strong>04 Results</strong>. It shows the selected evaluation, such as the one you just ran.</li>
+  <li>Choose a run under <strong>Evaluation history</strong>; the run history in the sidebar selects it too.</li>
+  <li>Pick an episode under <strong>Episode playback</strong> and select <strong>Play</strong>.</li>
+  <li>Open <strong>Calls, usage &amp; configuration</strong> to check every model call.</li>
+  <li>Select <strong>Download result bundle</strong> or <strong>Metrics CSV</strong> to keep the evidence.</li>
+</ol>
+
+<h2 id="score-and-metrics">Score &amp; Metrics</h2>
+<table>
+  <thead><tr><th>Card</th><th>What it counts</th></tr></thead>
+  <tbody>
+    <tr><td>Score</td><td>Mean task score out of 100, over completed episodes only.</td></tr>
+    <tr><td>Executed actions</td><td>Robot actions the simulator carried out, with the native physics steps below.</td></tr>
+    <tr><td>Elapsed time</td><td>Wall-clock time of the evaluation, including model waits; simulated time below.</td></tr>
+    <tr><td>Decision cycles</td><td>Times the policy decided on a fresh observation.</td></tr>
+    <tr><td>Model calls</td><td>Requests to the model, including recorded retries.</td></tr>
+    <tr><td>Tokens used</td><td>Total tokens reported by the provider; marked partial when some requests reported none.</td></tr>
+  </tbody>
+</table>
+<p>Actions, decision cycles and model calls are different units. An interrupted episode has no final score, and usage that was not reported is never counted as zero.</p>
+<p>For R02, GPT-6 Astra at high effort used the whole action budget: 2,500 actions in 100 s of simulated time, with 782 decision cycles and 821 model calls over two and a half hours. One of the fifteen tiles ended settled in its target cell, so the score is 6.67.</p>
+
+<h2 id="episode-playback">Episode Playback</h2>
+<figure>
+  <img src="../assets/img/workflow/results-playback.webp" width="1640" height="626" data-full="../assets/img/workflow/results-playback-full.webp"
+       alt="Episode playback of R02: episode 1 with 6.67 of 100 and the stop reason Action budget exhausted, the left wrist, head and right wrist recordings at 1:02, and Play, the position slider and the speed menu.">
+  <figcaption>The three cameras of the episode, played together. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p>The episode list shows each episode's score and state. Below it, a line gives the executed actions, the simulated time and why the episode stopped; <strong>Episode budget</strong> lists the limits it ran under.</p>
+<p>Every camera the policy received was recorded. <strong>Play</strong>, the position slider and the speed menu move all of them together; the links below the videos download each camera's recording.</p>
+<table>
+  <thead><tr><th>Stop reason</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Task succeeded</td><td>The task's success condition held.</td></tr>
+    <tr><td>Action budget exhausted</td><td>The episode used all of its action steps.</td></tr>
+    <tr><td>Simulation time exhausted</td><td>Simulated time reached the task's limit.</td></tr>
+    <tr><td>Model call budget exhausted</td><td>The policy used all of its model calls.</td></tr>
+    <tr><td>Decision cycle budget exhausted</td><td>The policy used all of its decision cycles.</td></tr>
+    <tr><td>Policy budget reached</td><td>The policy reached one of its own limits.</td></tr>
+    <tr><td>Episode wall guard reached</td><td>The episode ran longer in real time than its wall guard allows.</td></tr>
+    <tr><td>Policy gave up</td><td>The policy chose to stop; only runs that allow giving up offer this.</td></tr>
+    <tr><td>Policy error</td><td>The policy could not continue to decide.</td></tr>
+    <tr><td>Stopped by the task or policy</td><td>The task or the policy ended the episode before success.</td></tr>
+    <tr><td>Cancelled by user</td><td><strong>Cancel run</strong> was selected during the episode.</td></tr>
+    <tr><td>Execution interrupted</td><td>The simulator or the policy service stopped unexpectedly.</td></tr>
+    <tr><td>Execution failed</td><td>The run failed before the episode ended.</td></tr>
+  </tbody>
+</table>
+<p>A stop reason that a task defines itself is shown as the task writes it.</p>
+
+<h2 id="calls-and-usage">Calls &amp; Usage</h2>
+<figure>
+  <img src="../assets/img/workflow/results-calls.webp" width="1636" height="650" data-full="../assets/img/workflow/results-calls-full.webp"
+       alt="The first rows of the model call table: episode and cycle, robot0 action, openai.gpt-6-astra, completed, three new images per call, tokens in, out and total, and latency.">
+  <figcaption>One row per model call, here the first four of 821. Select the image for the whole Studio window.</figcaption>
+</figure>
+<p><strong>Calls, usage &amp; configuration</strong> splits the tokens into input and output; cached input and reasoning output are parts of those totals, not additions. The table has one row per model call:</p>
+<table>
+  <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Episode / cycle</td><td>Where in the run the call was made.</td></tr>
+    <tr><td>Robot / phase</td><td>The robot it decided for, or <em>Native compaction</em> when the context was compacted.</td></tr>
+    <tr><td>Model, Status</td><td>The model that answered and how the call ended.</td></tr>
+    <tr><td>Images · new / request</td><td>Camera images added by this call, and images in the request.</td></tr>
+    <tr><td>Tokens · in / out / total</td><td>Usage reported for this call.</td></tr>
+    <tr><td>Latency</td><td>Time until the answer arrived.</td></tr>
+    <tr><td>Decision</td><td>The tool call the model made; select it to see the arguments.</td></tr>
+  </tbody>
+</table>
+<p><strong>Saved configuration &amp; task identity</strong> shows the exact settings and task version of the run; <strong>Counting definitions &amp; evidence notices</strong> lists anything that could not be verified.</p>
+
+<h2 id="result-bundle">Result Bundle</h2>
+<table>
+  <thead><tr><th>Download</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td>Download result bundle</td><td>A ZIP with an offline report, all episode metrics, the camera videos, the action trace, the model call records, a configuration snapshot and file sizes.</td></tr>
+    <tr><td>Metrics CSV</td><td>One row per episode with its metrics.</td></tr>
+  </tbody>
+</table>
+<p>Task assets are not part of the bundle; they stay in the task packages (<a href="review.html#task-packages">Step 2</a>). The file layout is in <a href="../reference/outputs.html">Outputs</a>.</p>
+
+<h2 id="cli">CLI</h2>
+<div class="cmd">
+<pre><code>embodied-studio results list &lt;project-id&gt;</code></pre>
+<p>Lists the project's retained jobs: builds and evaluations, with their states.</p>
+<dl>
+  <dt><code>--state</code></dt><dd>Studio state directory (default <code>runtime/studio</code>).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio results show &lt;job-id&gt;</code></pre>
+<p>Prints a job's state and result as JSON.</p>
+<dl>
+  <dt><code>--state</code></dt><dd>Studio state directory (default <code>runtime/studio</code>).</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio results artifacts --profiles deploy/profiles.json &lt;job-id&gt;</code></pre>
+<p>Lists the output files of a build or an evaluation.</p>
+<dl>
+  <dt><code>--profiles</code></dt><dd>Deployment profile from <code>environment configure</code>.</dd>
+  <dt><code>--state</code></dt><dd>Studio state directory (default <code>runtime/studio</code>).</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="Next">
+  <a href="evaluate.html"><small>Previous</small>Step 4 · Evaluate</a>
+  <a class="forward" href="../robocha-40.html"><small>Next</small>RoboCha-40</a>
+</nav>
+</main>
+<nav class="toc" aria-label="On this page"></nav>
+</div>
+<footer class="site">Embodied Studio documentation · <a href="../index.html">Overview</a></footer>
+<script src="../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

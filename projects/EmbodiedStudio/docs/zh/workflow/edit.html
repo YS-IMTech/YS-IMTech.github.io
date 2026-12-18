@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 步 · 编辑 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/edit.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/edit.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/edit.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/edit.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html" aria-current="page">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 3 步</p>
+<h1>编辑</h1>
+<p class="lead">用自然语言描述一项修改。构建 Agent 编辑任务，评审再次审阅，你再把它保存为新版本；作为起点的版本保持原样。</p>
+
+<figure>
+  <img src="../../assets/img/workflow/edit-request.webp" width="1638" height="512"
+       alt="想修改什么？一条把数字块上的数字放大约 10% 的修改请求，下方是「继续当前场景会话」和「应用修改」。">
+  <figcaption>场景预览下方针对 R02 的一条修改请求。</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>在 <strong>02 审阅 / 定版</strong>（Review / Save）中，点击<strong>基于此版本继续编辑</strong>（Edit from this version）。要编辑下载的任务，请使用<strong>导入 Full ZIP</strong>（Import Full ZIP）：它会在新项目中打开任务，导入回执同时写明导入版本和草稿，例如 R02 @ 0.1.0 和 R02 @ 0.1.1。审阅并定版后即可评测这个草稿。</li>
+  <li>Studio 会打开 <strong>01 构建 / 编辑</strong>（Build / Edit），其中是下一个版本的草稿，例如 0.1.0 之后的 0.1.1。</li>
+  <li>在<strong>想修改什么？</strong>（What would you like to change?）下描述修改，然后点击<strong>应用修改</strong>（Apply change）。</li>
+  <li>构建 Agent 编辑任务，评审进行审阅。之后按<a href="review.html">第 2 步</a>审阅并保存。</li>
+</ol>
+
+<h2 id="versions">版本</h2>
+<p>已保存版本永远不会改变。开始编辑时会派生一个草稿，编号为下一个补丁版本；保存后，这个版本会加入<strong>历史版本</strong>（Version history）。之前的每个版本仍然可以评测、下载或再次编辑。只有当项目没有正在进行的运行时，才能开始编辑。</p>
+
+<h2 id="edit-requests">修改请求</h2>
+<ul>
+  <li>说明要改什么，以及哪些必须保持不变：目标、规则、评分、机器人。</li>
+  <li>每个请求只做一项修改；在关键之处给出带单位的数值。</li>
+  <li>使用<strong>对象属性</strong>（Object properties）中列出的名称来称呼物体。</li>
+  <li><strong>继续当前场景会话</strong>（Continue selected scene conversation）会保留 Agent 在这次构建中的上下文；Agent 可能会先提问再行动（<a href="build.html#clarifications">澄清问题</a>）。</li>
+</ul>
+
+<h2 id="object-properties">对象属性</h2>
+<p>场景预览上方的<strong>对象属性</strong>列出最新一次构建中的每个网格物体，以及它的材质、世界坐标和尺寸（单位为米）。用这些名称和数值准确说明需要改变的内容。也可以直接在其中修改网格物体的位置和尺寸，然后点击<strong>交给任务构建 Agent 修改</strong>（Apply with Authoring Agent）。</p>
+
+<h2 id="examples">示例</h2>
+<p>每个示例都保存为一个新版本，作为起点的版本保持不变。</p>
+<table>
+  <thead><tr><th>任务</th><th>请求</th><th>结果</th></tr></thead>
+  <tbody>
+    <tr><td>R02</td><td>“把数字块上的数字放大约 10%。其他一切保持不变。”</td><td>数字更大的 R02 0.1.1</td></tr>
+    <tr><td>R02</td><td>“从一个更难的初始排列开始，它的最短解需要更多步。目标、棋盘和评分保持不变。”</td><td>目标不变、更难的初始布局</td></tr>
+    <tr><td>D10</td><td>“把转盘的转速提高到 1.25 倍。”然后基于该版本：“原始速度的 1.5 倍。”</td><td>1.25× 和 1.5× 两个新版本；1× 的任务保持原样</td></tr>
+  </tbody>
+</table>
+
+<h2 id="cli">CLI</h2>
+<p>每个已保存版本的 ID 和版本在 <code>task state</code> 的 <code>saved_versions</code> 中，当前草稿在 <code>active_draft</code> 中（<a href="build.html#cli">第 1 步</a>）。</p>
+<div class="cmd">
+<pre><code>embodied-studio task edit --project &lt;project-id&gt; --profiles deploy/profiles.json --task-id R02 --version 0.1.0 --expected-draft null</code></pre>
+<p>从一个已保存版本派生下一个版本的可编辑草稿，原版本不变。</p>
+<dl>
+  <dt><code>--task-id</code>、<code>--version</code></dt><dd>作为起点的已保存版本。</dd>
+  <dt><code>--expected-draft</code></dt><dd><code>task state</code> 中当前草稿的 ID（<code>active_draft.id</code>），或 <code>null</code>。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task continue --project &lt;project-id&gt; --profiles deploy/profiles.json --prompt-file change.txt --edit-scene</code></pre>
+<p>把修改请求发送给构建 Agent；评审会再次审阅结果。</p>
+<dl>
+  <dt><code>--resume</code></dt><dd>对 <code>task edit</code> 或导入得到的草稿做第一次修改时不用填。之后要继续这次运行，再填其作业的 <code>result.id</code>。</dd>
+  <dt><code>--prompt-file</code></dt><dd>写有修改请求的文本文件。</dd>
+  <dt><code>--edit-scene</code></dt><dd>允许修改场景本身，而不只是任务规则和配置。</dd>
+  <dt><code>--model</code>、<code>--effort</code></dt><dd>为这一轮换用其他模型或思考强度。使用 <code>--resume</code> 时，运行沿用原来的连接和模型系列。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio studio project "R02 edit" --import R02-0.1.0-full.zip --profiles deploy/profiles.json</code></pre>
+<p>把 Full ZIP 导入新项目，作为下一版本的可编辑草稿，与<strong>导入 Full ZIP</strong>（Import Full ZIP）相同。</p>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio task import --source R02-0.1.0-full.zip --output R02-draft</code></pre>
+<p>从 Full 包或 Runtime 包创建可编辑草稿。</p>
+<dl>
+  <dt><code>--source</code></dt><dd>要导入的包。</dd>
+  <dt><code>--output</code></dt><dd>草稿的新目录。</dd>
+</dl>
+</div>
+<p>用 <code>task continue</code> 编辑后的版本，用 <code>task save</code> 保存，方法同<a href="review.html#cli">第 2 步</a>。<code>task import</code> 的草稿不在 Studio 中：把草稿目录传给 <code>eval run --task-package</code>，按原样评测（<a href="../reference/packages.html#runtime-and-full-profiles">任务包</a>）。要在 Studio 中编辑 Full ZIP，请用 <code>studio project --import</code> 导入。</p>
+
+<nav class="next" aria-label="翻页">
+  <a href="review.html"><small>上一页</small>第 2 步 · 审阅与保存</a>
+  <a class="forward" href="evaluate.html"><small>下一页</small>第 4 步 · 评测</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>

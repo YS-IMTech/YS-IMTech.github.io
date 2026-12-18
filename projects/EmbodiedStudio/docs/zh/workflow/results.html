@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 步 · 结果 — Embodied Studio</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=0.0.0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=0.0.0">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343638" d="M29.9 4.2q2.1-1.2 4.2 0l23.6 13.6q1.15.7 0 1.4L33.5 33.1q-1.5.85-3 0L6.3 19.2q-1.15-.7 0-1.4Z"/><path fill="#202123" d="M4 24.6q0-1.65 1.4-.85l23.45 13.5q1.15.65 1.15 2v19.6q0 1.6-1.4.8L6.2 46.75Q4 45.5 4 43Z"/><path fill="#202123" d="M34 39.25q0-1.35 1.15-2l23.45-13.5q1.4-.8 1.4.85v7.15q0 1.35-1.15 2l-13.7 7.9Q44 42.3 44 43.65v10.25q0 1.35-1.15 2l-7.45 4.3q-1.4.8-1.4-.8Z"/></svg>Embodied Studio</a><nav class="toplinks" aria-label="站点"><a href="../get-started.html">快速开始</a><a href="../cli.html">CLI</a><span class="langs" role="group" aria-label="语言"><a href="../../workflow/results.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/results.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></nav><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">菜单</button></header>
+<nav class="sidebar" id="sidebar" aria-label="文档"><div class="sidebar-langs"><span class="langs" role="group" aria-label="语言"><a href="../../workflow/results.html" hreflang="en" lang="en">EN</a><a href="../../zh/workflow/results.html" hreflang="zh" lang="zh" aria-current="true">中文</a></span></div><ul><li class="nav-section"><span>开始</span><ul><li><a href="../index.html">概览</a></li><li><a href="../get-started.html">快速开始</a></li><li><a href="../installation.html">安装</a></li></ul></li><li class="nav-section"><span>工作流程</span><ul><li><a href="../workflow/index.html">工作流程</a></li><li><a href="../workflow/specify.html">第 0 步 · 编写任务</a></li><li><a href="../workflow/build.html">第 1 步 · 构建</a></li><li><a href="../workflow/review.html">第 2 步 · 审阅与保存</a></li><li><a href="../workflow/edit.html">第 3 步 · 编辑</a></li><li><a href="../workflow/evaluate.html">第 4 步 · 评测</a></li><li><a href="../workflow/results.html" aria-current="page">第 5 步 · 结果</a></li></ul></li><li class="nav-section"><span>基准</span><ul><li><a href="../robocha-40.html">RoboCha-40</a></li><li><a href="../robocha-40/reasoning.html">R · 推理</a></li><li><a href="../robocha-40/dynamic.html">D · 动态操作</a></li><li><a href="../robocha-40/precision.html">P · 精细操作</a></li><li><a href="../robocha-40/cooperation.html">C · 协作</a></li></ul></li><li class="nav-section"><span>指南</span><ul><li><a href="../gui.html">GUI 指南</a></li><li><a href="../cli.html">CLI 参考</a></li></ul></li><li class="nav-section"><span>参考</span><ul><li><a href="../reference/packages.html">任务包</a></li><li><a href="../reference/outputs.html">输出</a></li></ul></li></ul></nav>
+<div class="page">
+<main class="content" id="content">
+<p class="eyebrow">工作流程 · 第 5 步</p>
+<h1>结果</h1>
+<p class="lead">查看得分及各项指标，从每个相机回放 episode，并检查每一次模型调用。</p>
+
+<figure>
+  <img src="../../assets/img/workflow/results-summary.webp" width="1638" height="512" data-full="../../assets/img/workflow/results-summary-full.webp"
+       alt="策略配置：GPT-6 Astra · high · 100 张时压缩；以及 R02 的六张指标卡：得分 6.67、执行动作 2,500、评测用时 150 min 46 s、决策轮数 782、模型调用 821、Token 用量 41,499,413。">
+  <figcaption>GPT-6 Astra 在 R02 上的结果：十五个数字块中有一个最终停在目标格中。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>打开 <strong>04 评测结果</strong>（Results）。这里显示当前选中的评测，例如你刚运行的那次。</li>
+  <li>在<strong>评测历史</strong>（Evaluation history）中选择一次运行；也可以在侧栏的运行记录中选择。</li>
+  <li>在<strong>选择一轮回放</strong>（Episode playback）下拉框中选择一个 episode，然后点击<strong>播放</strong>（Play）。</li>
+  <li>展开<strong>调用、用量与配置</strong>（Calls, usage &amp; configuration），检查每一次模型调用。</li>
+  <li>点击<strong>下载本次评测结果包</strong>（Download result bundle）或<strong>指标 CSV</strong>（Metrics CSV），保存这些证据。</li>
+</ol>
+
+<h2 id="score-and-metrics">得分与指标</h2>
+<table>
+  <thead><tr><th>指标卡</th><th>统计内容</th></tr></thead>
+  <tbody>
+    <tr><td>得分（Score）</td><td>任务得分的平均值（满分 100），只统计已完成的 episode。</td></tr>
+    <tr><td>执行动作（Executed actions）</td><td>仿真器实际执行的机器人动作数；下方显示原生物理步数。</td></tr>
+    <tr><td>评测用时（Elapsed time）</td><td>评测的墙钟时间，包括等待模型的时间；下方显示仿真时间。</td></tr>
+    <tr><td>决策轮数（Decision cycles）</td><td>策略基于新观察做出决策的次数。</td></tr>
+    <tr><td>模型调用（Model calls）</td><td>发给模型的请求数，包括已记录的重试。</td></tr>
+    <tr><td>Token 用量（Tokens used）</td><td>提供方报告的 token 总数；有请求未报告用量时，标为不完整。</td></tr>
+  </tbody>
+</table>
+<p>动作数、决策轮数和模型调用次数是不同的统计单位。中断的 episode 没有最终得分；未报告的用量从不计为零。</p>
+<p>在 R02 上，high 思考强度的 GPT-6 Astra 用完了全部动作预算：在 100 s 仿真时间内执行了 2,500 个动作，历时两个半小时，共 782 个决策轮次、821 次模型调用。十五个数字块中有一个最终稳定停在目标格中，因此得分为 6.67。</p>
+
+<h2 id="episode-playback">Episode 回放</h2>
+<figure>
+  <img src="../../assets/img/workflow/results-playback.webp" width="1640" height="626" data-full="../../assets/img/workflow/results-playback-full.webp"
+       alt="R02 的 episode 回放：第 1 轮，得分 6.67 / 100，结束原因为「动作预算用尽」；左腕相机、主相机和右腕相机的录像停在 1:02；以及「播放」按钮、进度滑块和倍速菜单。">
+  <figcaption>该 episode 的三个相机画面同步播放。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p>Episode 列表显示每个 episode 的得分和状态。列表下方的一行给出执行的动作数、仿真时间和 episode 的结束原因；<strong>本轮预算</strong>（Episode budget）列出它运行时的各项限制。</p>
+<p>策略接收的每个相机都有录像。<strong>播放</strong>、进度滑块和倍速菜单会同时控制所有录像；视频下方的链接可以下载各相机的录像。</p>
+<table>
+  <thead><tr><th>结束原因</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>任务成功（Task succeeded）</td><td>满足了任务的成功条件。</td></tr>
+    <tr><td>动作预算用尽（Action budget exhausted）</td><td>episode 用完了全部动作步数。</td></tr>
+    <tr><td>仿真时间用尽（Simulation time exhausted）</td><td>仿真时间达到了任务的上限。</td></tr>
+    <tr><td>模型调用预算用尽（Model call budget exhausted）</td><td>策略用完了全部模型调用次数。</td></tr>
+    <tr><td>决策轮数预算用尽（Decision cycle budget exhausted）</td><td>策略用完了全部决策轮数。</td></tr>
+    <tr><td>策略预算用尽（Policy budget reached）</td><td>策略达到了它自身的某项上限。</td></tr>
+    <tr><td>触发整轮墙钟保护（Episode wall guard reached）</td><td>episode 的实际运行时间超过了墙钟保护允许的上限。</td></tr>
+    <tr><td>策略主动放弃（Policy gave up）</td><td>策略选择停止；只有允许放弃的运行才提供这一选项。</td></tr>
+    <tr><td>策略出错（Policy error）</td><td>策略无法继续做出决策。</td></tr>
+    <tr><td>由任务或策略结束（Stopped by the task or policy）</td><td>任务或策略在成功之前结束了 episode。</td></tr>
+    <tr><td>用户取消（Cancelled by user）</td><td>episode 进行中点击了<strong>取消运行</strong>（Cancel run）。</td></tr>
+    <tr><td>执行中断（Execution interrupted）</td><td>仿真器或策略服务意外停止。</td></tr>
+    <tr><td>执行失败（Execution failed）</td><td>运行在 episode 结束之前失败。</td></tr>
+  </tbody>
+</table>
+<p>任务自己定义的结束原因按任务写下的原样显示。</p>
+
+<h2 id="calls-and-usage">调用与用量</h2>
+<figure>
+  <img src="../../assets/img/workflow/results-calls.webp" width="1636" height="650" data-full="../../assets/img/workflow/results-calls-full.webp"
+       alt="模型调用表的前几行：轮次与决策、robot0 action、openai.gpt-6-astra、completed、每次调用新增三张图片、输入/输出/总 token，以及耗时。">
+  <figcaption>每次模型调用占一行，这里是 821 次中的前四次。点击图片可查看完整的 Studio 窗口。</figcaption>
+</figure>
+<p><strong>调用、用量与配置</strong>把 token 分为输入和输出；缓存输入和推理输出是这两个总量的一部分，不另外相加。表格中每次模型调用占一行：</p>
+<table>
+  <thead><tr><th>列</th><th>显示内容</th></tr></thead>
+  <tbody>
+    <tr><td>轮次 / 决策（Episode / cycle）</td><td>该调用发生在运行中的哪个位置。</td></tr>
+    <tr><td>机器人 / 阶段（Robot / phase）</td><td>该调用为哪台机器人做决策；压缩上下文时显示<em>原生压缩</em>（Native compaction）。</td></tr>
+    <tr><td>模型（Model）、状态（Status）</td><td>作答的模型，以及调用如何结束。</td></tr>
+    <tr><td>图片 · 新增 / 请求（Images · new / request）</td><td>本次调用新增的相机图像数，以及请求中的图片数。</td></tr>
+    <tr><td>Token · 输入 / 输出 / 总量（Tokens · in / out / total）</td><td>本次调用报告的用量。</td></tr>
+    <tr><td>耗时（Latency）</td><td>收到回答所用的时间。</td></tr>
+    <tr><td>决策（Decision）</td><td>模型发出的工具调用；点击可查看参数。</td></tr>
+  </tbody>
+</table>
+<p><strong>保存的配置与任务身份</strong>（Saved configuration &amp; task identity）显示该运行的确切设置和任务版本；<strong>统计口径与记录说明</strong>（Counting definitions &amp; evidence notices）列出所有无法核实的内容。</p>
+
+<h2 id="result-bundle">结果包</h2>
+<table>
+  <thead><tr><th>下载</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>下载本次评测结果包</td><td>一个 ZIP，包含离线报告、全部 episode 指标、相机录像、动作轨迹、模型调用记录、配置快照和文件大小。</td></tr>
+    <tr><td>指标 CSV</td><td>每个 episode 一行，列出其各项指标。</td></tr>
+  </tbody>
+</table>
+<p>任务资源不在结果包中，而是保留在任务包里（<a href="review.html#task-packages">第 2 步</a>）。文件布局见<a href="../reference/outputs.html">输出</a>。</p>
+
+<h2 id="cli">CLI</h2>
+<div class="cmd">
+<pre><code>embodied-studio results list &lt;project-id&gt;</code></pre>
+<p>列出项目保留的作业，包括构建和评测，以及它们的状态。</p>
+<dl>
+  <dt><code>--state</code></dt><dd>Studio 状态目录（默认 <code>runtime/studio</code>）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio results show &lt;job-id&gt;</code></pre>
+<p>以 JSON 输出一个作业的状态和结果。</p>
+<dl>
+  <dt><code>--state</code></dt><dd>Studio 状态目录（默认 <code>runtime/studio</code>）。</dd>
+</dl>
+</div>
+<div class="cmd">
+<pre><code>embodied-studio results artifacts --profiles deploy/profiles.json &lt;job-id&gt;</code></pre>
+<p>列出一次构建或评测的输出文件。</p>
+<dl>
+  <dt><code>--profiles</code></dt><dd>由 <code>environment configure</code> 生成的部署配置。</dd>
+  <dt><code>--state</code></dt><dd>Studio 状态目录（默认 <code>runtime/studio</code>）。</dd>
+</dl>
+</div>
+
+<nav class="next" aria-label="翻页">
+  <a href="evaluate.html"><small>上一页</small>第 4 步 · 评测</a>
+  <a class="forward" href="../robocha-40.html"><small>下一页</small>RoboCha-40</a>
+</nav>
+</main>
+<nav class="toc" aria-label="本页内容"></nav>
+</div>
+<footer class="site">Embodied Studio 文档 · <a href="../index.html">概览</a></footer>
+<script src="../../assets/js/docs.js?v=0.0.0"></script>
+</body>
+</html>
