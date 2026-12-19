@@ -517,22 +517,32 @@
     efGrow();
   }
 
-  // ------------------------------------------------------------ analysis 3: task variants (the paper's Table 4)
+  // ------------------------------------------------------------ analysis 3: task variants
+  // Three cards, one per task: its picture, the edited parameter with its value in Base, V1 and V2, then each model's
+  // scores under its name (the row maxima bold, as in the paper). Every score opens its recorded episode in the player.
+  // A band across the panel's foot holds the mean of the three tasks: no episode of its own, so plain numbers.
+  const VAR = D.variants;
+  const vf2 = (x) => (Math.round(x * 100 + 1e-7) / 100).toFixed(2);
+  const vf = (x) => (Number.isInteger(x) ? String(x) : vf2(x));
+  const varHash = (slug, id, v) => `#variant/${slug}/${id}-${v}`;
   function variants() {
-    const V = D.variants, el = $("#vq");
-    const f2 = (x) => (Math.round(x * 100 + 1e-7) / 100).toFixed(2);
-    const f = (x) => (Number.isInteger(x) ? String(x) : f2(x));
-    // Base / V1 / V2 across, the edited parameter as the first row, then one row per model (identity by position,
-    // so no colour key); the row maxima of each model are bold, as in the paper
-    const grid = (scores, param, values, fmt) => `<div class="vg"><span class="vh"></span>${V.variants.map((v) => `<span class="vh">${v}</span>`).join("")}
-      ${param ? `<span class="vp">${esc(param)}</span>${values.map((v) => `<span class="vpv">${esc(v)}</span>`).join("")}` : ""}
-      ${V.models.map((name, r) => { const s = scores[r].map(fmt), top = Math.max(...s.map(Number));
-        return `<span class="vm">${pico(name)}${esc(name)}</span>${s.map((v, c) => `<span class="vv${+v === top ? " best" : ""}"><b>${v}</b><i><em style="width:${clamp(scores[r][c] / 100) * 100}%;transition-delay:${0.15 + c * 0.12}s"></em></i></span>`).join("")}`; }).join("")}</div>`;
-    const cards = V.tasks.map((t) => `<article class="vcard"><header class="vc-h"><div><h3><span class="mono" style="color:${DIM[TASK[t.id].dim].color}">${t.id}</span>${esc(TASK[t.id].name)}</h3>
-      <p>${esc(DIM[TASK[t.id].dim].name)} · <span class="nw">Level ${TASK[t.id].level.slice(1)}</span></p></div><img src="assets/tasks/${t.id}.webp" alt="" loading="lazy" decoding="async"></header>${grid(t.scores, t.param, t.values, f)}</article>`);
-    cards.push(`<article class="vcard"><header class="vc-h"><div><h3>Mean score</h3><p>Average of the three tasks</p></div>
-      <div class="thumbs">${V.tasks.map((t) => `<img src="assets/tasks/${t.id}.webp" alt="" loading="lazy" decoding="async">`).join("")}</div></header>${grid(V.mean, null, null, f2)}</article>`);
-    el.innerHTML = cards.join("");
+    const el = $("#vq");
+    const best = (row, x) => Math.round(x * 100) === Math.max(...row.map((y) => Math.round(y * 100)));
+    const bar = (x, c) => `<i><em style="width:${clamp(x / 100) * 100}%;transition-delay:${0.15 + c * 0.12}s"></em></i>`;
+    const model = (m) => `<span class="vm">${pico(m.slug)}${esc(m.name)}</span>`;
+    const head = VAR.variants.map((v) => `<span class="vpv"><small>${v}</small></span>`).join("");
+    const card = (t) => {
+      const T = TASK[t.id], d = DIM[T.dim];
+      const rows = VAR.models.map((m, mi) => { const s = t.runs[mi].map((e) => e.s);
+        return model(m) + VAR.variants.map((v, c) => `<button class="vs${best(s, s[c]) ? " best" : ""}" type="button" data-go="${varHash(m.slug, t.id, v)}" aria-label="${t.id} ${v}, ${esc(m.name)}: score ${vf(s[c])}, watch the episode"><b>${vf(s[c])}</b><span class="vpl" aria-hidden="true">${ICON.play}</span>${bar(s[c], c)}</button>`).join(""); }).join("");
+      return `<article class="vcard"><header class="vc-h"><div><h3><span class="mono" style="color:${d.color}">${t.id}</span>${esc(T.name)}</h3>
+        <p>${esc(d.name)} · <span class="nw">Level ${T.level.slice(1)}</span></p></div><img src="assets/tasks/${t.id}.webp" alt="" loading="lazy" decoding="async"></header>
+        <div class="vg"><span class="vp">${esc(t.param)}</span>${VAR.variants.map((v, c) => `<span class="vpv"><small>${v}</small>${esc(t.values[c])}</span>`).join("")}${rows}</div></article>`;
+    };
+    const mean = VAR.models.map((m, mi) => model(m) + VAR.mean[mi].map((x, c) => `<span class="vs${best(VAR.mean[mi], x) ? " best" : ""}"><b>${vf2(x)}</b>${bar(x, c)}</span>`).join("")).join("");
+    el.innerHTML = `<div class="vcards">${VAR.tasks.map(card).join("")}</div>
+      <section class="vmean"><div class="vmean-h"><h3>Mean score</h3><p>Average of the three tasks</p></div><div class="vg"><span class="vg-0"></span>${head}${mean}</div></section>`;
+    $$("button.vs", el).forEach((b) => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
   }
 
   // ------------------------------------------------------------ analysis: one panel, three studies
@@ -613,16 +623,11 @@
   let speed = 1, raf = 0, backTo = null;   // backTo: the configuration sheet the player was opened from
   const order = D.tasks.map((t) => t.id);
   const sc = (x) => s1(x).replace(/\.0$/, "");
-  function openEpisode(slug, id) {
-    const m = MODEL[slug], t = TASK[id];
-    if (!m || !t || !runOf(slug, id)) return closeAll();
-    // opened from this configuration's sheet, the player closes back to it; opened from the page, back to the page
-    if (opened === sheet && sheet.dataset.slug === slug) backTo = slug;
-    else if (opened !== theater) backTo = null;
-    const e = runOf(slug, id), L = EPD.layout[id], d = DIM[t.dim];
-    const pic = epKey(slug, id);
-    const i = order.indexOf(id), go = (n) => epHash(slug, n);
-    const prev = order[(i + order.length - 1) % order.length], next = order[(i + 1) % order.length];
+  // one recorded episode: o.e its record, o.id its task (title and camera layout), o.code and o.who the lines around
+  // the title, o.poster and o.src its files, o.score its score as shown where it was opened, o.prev and o.next the
+  // episodes the arrows step to (each one o.unit)
+  function play(o) {
+    const e = o.e, t = TASK[o.id], L = EPD.layout[o.id], d = DIM[t.dim];
     const rowsPx = L.rows.map((r) => (r.square ? 640 : 480));
     let y = 0;
     const labels = L.rows.map((r, ri) => {
@@ -630,17 +635,17 @@
       return ["Left wrist", "Head", "Right wrist"].map((n, c) => `<span style="left:${(((640 * c + (c ? 9 : 0) + 14) / L.w) * 100).toFixed(2)}%;top:${top.toFixed(2)}%">${r.name ? `${esc(r.name)} · ` : ""}${n}</span>`).join("");
     }).join("");
     // the poster is the video's first frame at full size, so the player starts on the picture it plays from
-    const media = `<video muted playsinline preload="auto" poster="assets/episodes/${pic}.first.webp" src="${MEDIA}episodes/${pic}.mp4"></video>`;
+    const media = `<video muted playsinline preload="auto" poster="${o.poster}" src="${o.src}"></video>`;
     theater.innerHTML = `<div class="ov-back"></div><button class="ov-x" data-close aria-label="Close">${ICON.close}</button>
-      <div class="th" role="dialog" aria-modal="true" aria-label="${id} ${esc(t.name)}, ${esc(m.name)}">
-        <div class="th-top"><span class="mono" style="color:${d.color};filter:brightness(1.5)">${id}</span><h3>${esc(t.name)}</h3><span class="who">${d.name} · Level ${t.level.slice(1)} · ${pico(m.slug)}${esc(m.name)}</span></div>
-        <div class="th-main"><button class="th-nav" data-go="${go(prev)}" aria-label="Previous task">${ICON.prev}</button>
+      <div class="th" role="dialog" aria-modal="true" aria-label="${o.label}">
+        <div class="th-top"><span class="mono" style="color:${d.color};filter:brightness(1.5)">${o.code}</span><h3>${esc(t.name)}</h3><span class="who">${o.who}</span></div>
+        <div class="th-main"><button class="th-nav" data-go="${o.prev}" aria-label="Previous ${o.unit}">${ICON.prev}</button>
           <div class="stage-wrap"><div class="stage" style="aspect-ratio:${L.w}/${L.h};${tileMask(L.w, rowsPx, 18, 22)}">${media}<div class="vlabels">${labels}</div></div>
             <div class="ctl"><button class="pbtn" aria-label="Play or pause">${ICON.pause}</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek">
               <span class="time">0:00 / ${clock(e.d)}</span><div class="speed">${[1, 2, 4].map((s) => `<button data-s="${s}" class="${s === speed ? "on" : ""}">${s}×</button>`).join("")}</div></div></div>
-          <button class="th-nav" data-go="${go(next)}" aria-label="Next task">${ICON.next}</button></div>
+          <button class="th-nav" data-go="${o.next}" aria-label="Next ${o.unit}">${ICON.next}</button></div>
         <div class="th-info">
-          <div><div class="k">Task score</div><div class="v">${sc(e.s)}<small>/ 100</small>${e.ok ? `<span class="okpill">${ICON.check}Completed</span>` : `<span class="nopill">Not completed</span>`}</div><div class="s">${e.ok ? "Rubric score" : esc(EPD.stops[e.st])}</div></div>
+          <div><div class="k">Task score</div><div class="v">${o.score}<small>/ 100</small>${e.ok ? `<span class="okpill">${ICON.check}Completed</span>` : `<span class="nopill">Not completed</span>`}</div><div class="s">${e.ok ? "Rubric score" : esc(EPD.stops[e.st])}</div></div>
           <div><div class="k">Episode</div><div class="v">${clock(e.d)}</div><div class="s">${intc(e.a)} actions · ${e.wm.toFixed(0)} min wall-clock</div></div>
           <div><div class="k">Tokens</div><div class="v">${tok(e.tk)}</div></div>
         </div></div>`;
@@ -663,6 +668,28 @@
     scrub.addEventListener("input", () => { if (ve.duration) ve.currentTime = (scrub.value / 1000) * ve.duration; sync(); });
     $$(".speed button", theater).forEach((b) => b.addEventListener("click", () => { speed = +b.dataset.s; ve.playbackRate = speed; $$(".speed button", theater).forEach((x) => x.classList.toggle("on", x === b)); }));
     ve.play().catch(() => setIcon());
+  }
+  function openEpisode(slug, id) {
+    const m = MODEL[slug], t = TASK[id], e = runOf(slug, id);
+    if (!m || !t || !e) return closeAll();
+    // opened from this configuration's sheet, the player closes back to it; opened from the page, back to the page
+    if (opened === sheet && sheet.dataset.slug === slug) backTo = slug;
+    else if (opened !== theater) backTo = null;
+    const i = order.indexOf(id), pic = epKey(slug, id);
+    play({ e, id, code: id, who: `${DIM[t.dim].name} · Level ${t.level.slice(1)} · ${pico(m.slug)}${esc(m.name)}`, label: `${id} ${esc(t.name)}, ${esc(m.name)}`,
+      poster: `assets/episodes/${pic}.first.webp`, src: `${MEDIA}episodes/${pic}.mp4`, score: sc(e.s), unit: "task",
+      prev: epHash(slug, order[(i + order.length - 1) % order.length]), next: epHash(slug, order[(i + 1) % order.length]) });
+  }
+  // a task-variant episode closes back to the page; its arrows step through the model's nine episodes, task by task
+  function openVariant(slug, id, v) {
+    const mi = VAR.models.findIndex((m) => m.slug === slug), ti = VAR.tasks.findIndex((x) => x.id === id), c = VAR.variants.indexOf(v);
+    if (mi < 0 || ti < 0 || c < 0) return closeAll();
+    backTo = null;
+    const m = VAR.models[mi], x = VAR.tasks[ti], e = x.runs[mi][c], t = TASK[id], n = VAR.variants.length, N = VAR.tasks.length * n;
+    const at = (k) => { k = (k + N) % N; return varHash(slug, VAR.tasks[Math.floor(k / n)].id, VAR.variants[k % n]); };
+    play({ e, id, code: `${id} · ${v}`, who: `${esc(x.param)} ${esc(x.values[c])} · ${pico(m.slug)}${esc(m.name)}`, label: `${id} ${esc(t.name)}, ${v}, ${esc(m.name)}`,
+      poster: `assets/variants/${slug}/${id}-${v}.first.webp`, src: `${MEDIA}variants/${slug}/${id}-${v}.mp4`, score: vf(e.s), unit: "episode",
+      prev: at(ti * n + c - 1), next: at(ti * n + c + 1) });
   }
   function fitStage() {
     const wrap = $(".stage-wrap", theater), stage = $(".stage", theater);
@@ -729,7 +756,7 @@
   function closeAll() {
     backTo = null;
     [sheet, theater, $("#demoov")].forEach((o) => { if (!o.hidden) hide(o); });
-    if (/^#(model|episode)\//.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    if (/^#(model|episode|variant)\//.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   }
   // closing the player returns to the configuration sheet it was opened from, scrolled where the visitor left it
   function closePlayer() {
@@ -748,6 +775,9 @@
     // #episode/<configuration>/<task>
     m = h.match(/^#episode\/([\w-]+)\/([RDPC]\d\d)$/);
     if (m) return openEpisode(m[1], m[2]);
+    // #variant/<configuration>/<task>-<variant>
+    m = h.match(/^#variant\/([\w-]+)\/([RDPC]\d\d)-(\w+)$/);
+    if (m) return openVariant(m[1], m[2], m[3]);
     if (opened && opened.id !== "demoov") closeAll();
   }
   addEventListener("hashchange", route);

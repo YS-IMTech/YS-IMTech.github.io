@@ -333,30 +333,46 @@ table.lb.et.tr { min-width: 0; }
 .lb.et.tr td.set small { display: block; margin-top: 2px; font-size: 11px; font-weight: 450; color: var(--ghost); }
 .lb.et.tr td.v { font-size: 14px; letter-spacing: -.02em; }
 
-/* ---------------------------------------------------------------- analysis: task variants (Table 4) */
-.vq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 calc(-1 * var(--sx)) calc(-1 * var(--sy)); border-top: 1px solid var(--line2); }
-.vcard { min-width: 0; padding: 32px var(--sx) 34px; display: flex; flex-direction: column; gap: 26px; }
-.vcard:nth-child(2n) { border-left: 1px solid var(--line2); }
-.vcard:nth-child(n + 3) { border-top: 1px solid var(--line2); }
-.vc-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; min-height: 118px; }
-.vc-h h3 { margin: 0; font-size: 24px; line-height: 1.17; font-weight: 640; letter-spacing: -.022em; text-wrap: balance; }
-.vc-h h3 .mono { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
-.vc-h p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-.vc-h img { flex: none; width: 168px; height: 128px; margin: -10px -8px -6px 0; object-fit: contain; transition: transform 1.2s var(--ease); }
+/* ---------------------------------------------------------------- analysis: task variants
+   three task cards side by side, then a band across the panel's foot with the mean of the three tasks */
+.vcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 calc(-1 * var(--sx)); border-top: 1px solid var(--line2); }
+.vcard { min-width: 0; padding: 28px 26px 30px; display: flex; flex-direction: column; gap: 24px; }
+.vcard:first-child { padding-left: var(--sx); }
+.vcard:last-child { padding-right: var(--sx); }
+.vcard + .vcard { border-left: 1px solid var(--line2); }
+.vc-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; min-height: 104px; }
+.vc-h h3 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 640; letter-spacing: -.02em; text-wrap: balance; }
+.vc-h h3 .mono { display: block; margin-bottom: 7px; font-size: 12.5px; font-weight: 600; }
+.vc-h p { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
+.vc-h img { flex: none; width: 112px; height: 88px; margin: -8px -8px 0 0; object-fit: contain; transition: transform 1.2s var(--ease); }
 .vcard:hover .vc-h img { transform: translateY(-4px) scale(1.03); }
-.vc-h .thumbs { flex: none; display: flex; gap: 6px; margin-top: -2px; }
-.vc-h .thumbs img { width: 72px; height: 62px; margin: 0; }
-.vg { display: grid; grid-template-columns: max-content repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 16px; align-items: end; margin-top: auto; }
-.vh { font-size: 12px; color: var(--faint); letter-spacing: .01em; }
-.vp, .vpv { margin-top: -9px; padding-bottom: 4px; }
-.vp { font-size: 13px; color: var(--muted); }
-.vpv { font-size: 15px; font-weight: 600; color: var(--ink2); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.vm { font-size: 15px; font-weight: 600; letter-spacing: -.012em; color: var(--ink2); padding-bottom: 1px; white-space: nowrap; }
-.vv b { display: block; font-size: 24px; line-height: 1.1; font-weight: 520; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.vv.best b { font-weight: 720; }
-.vv i { display: block; height: 6px; margin-top: 9px; border-radius: 3px; background: rgba(0, 0, 0, .05); overflow: hidden; }
-.vv i em { display: block; height: 100%; border-radius: 3px; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s var(--ease); }
-.vq.grow .vv i em { transform: scaleX(1); }
+/* a task's scores: Base / V1 / V2 across under the edited parameter, each model's name on the row above its scores */
+.vg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; row-gap: 6px; margin-top: auto; }
+.vp { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+.vpv { font-size: 14.5px; font-weight: 600; color: var(--ink2); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.vpv small { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 450; color: var(--faint); letter-spacing: .01em; }
+.vm { grid-column: 1 / -1; display: flex; align-items: center; margin-top: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: -.012em; color: var(--ink2); white-space: nowrap; }
+.vs { position: relative; display: block; width: calc(100% + 12px); margin: 0 -6px; padding: 4px 6px 7px; border-radius: 10px; text-align: left; color: var(--ink); }
+button.vs { transition: background .25s; }
+button.vs:hover, button.vs:focus-visible { background: rgba(0, 0, 0, .045); outline: none; }
+.vs b { display: block; font-size: 21px; line-height: 1.12; font-weight: 520; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.vs.best b { font-weight: 720; }
+/* a score opens its episode: a play mark shows on hover, and faintly all the time on touch screens */
+.vpl { position: absolute; right: 6px; top: 6px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff;
+  opacity: 0; transform: scale(.8); transition: opacity .25s, transform .45s var(--ease); }
+.vpl svg { width: 7px; height: 8px; margin-left: 1px; }
+button.vs:hover .vpl, button.vs:focus-visible .vpl { opacity: 1; transform: none; }
+@media (hover: none) { .vpl { opacity: .5; transform: scale(.85); background: rgba(0, 0, 0, .55); } }
+.vs i { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: rgba(0, 0, 0, .05); overflow: hidden; }
+.vs i em { display: block; height: 100%; border-radius: 3px; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s var(--ease); }
+.vq.grow .vs i em { transform: scaleX(1); }
+/* the mean: a grey band, the models' names in a column of their own */
+.vmean { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: center; margin: 0 calc(-1 * var(--sx)) calc(-1 * var(--sy));
+  padding: 26px var(--sx) 28px; border-top: 1px solid var(--line2); background: var(--alt); border-radius: 0 0 34px 34px; }
+.vmean-h h3 { margin: 0; font-size: 20px; font-weight: 640; letter-spacing: -.02em; }
+.vmean-h p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.vmean .vg { grid-template-columns: max-content repeat(3, minmax(0, 1fr)); column-gap: 34px; row-gap: 4px; align-items: center; margin: 0; }
+.vmean .vm { grid-column: auto; margin: 0; padding-right: 6px; }
 
 /* ---------------------------------------------------------------- task rows: the four capability panels of the configuration sheet */
 .quad { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
@@ -426,16 +442,20 @@ table.lb.et.tr { min-width: 0; }
   .anp { --sx: 32px; --sy: 26px; --ab: 36px; --ao: 14px; --ay: 220px; border-radius: 30px; }
   .an-seg button { padding: 0 16px; font-size: 14px; }
 }
-/* tablets: two task cells side by side, each model on its own row above its three scores, and a smaller picture so
-   the task's name keeps room */
+/* task variants on tablets and phones: the cards stack, and the mean band puts each model's name on its own row */
+@media (max-width: 1068px) {
+  .vcards { grid-template-columns: minmax(0, 1fr); }
+  .vcard + .vcard { border-left: 0; border-top: 1px solid var(--line2); }
+  .vc-h { min-height: 0; }
+  .vmean { border-radius: 0 0 30px 30px; }
+  .vmean .vg { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+  .vmean .vm { grid-column: 1 / -1; margin-top: 8px; }
+  .vg-0 { display: none; }
+}
+/* tablets: each card is a row, the task's name and picture left of its scores; the band likewise */
 @media (min-width: 735px) and (max-width: 1068px) {
-  .vc-h img { width: 128px; height: 98px; margin: -6px -6px 0 0; }
-  .vg { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
-  .vg .vh:first-child { display: none; }
-  .vm, .vp { grid-column: 1 / -1; }
-  .vp { order: -1; margin-top: 0; padding-bottom: 0; }
-  .vpv { margin-top: -4px; }
-  .vm { padding-top: 10px; white-space: nowrap; }
+  .vcard, .vcard:first-child, .vcard:last-child { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 28px; align-items: center; padding: 24px var(--sx); }
+  .vmean { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 28px; }
 }
 @media (max-width: 734px) {
   .anp { --sx: 16px; --sy: 22px; --ab: 32px; --ao: 16px; --ay: calc(var(--sy) + 14px); border-radius: 26px; }
@@ -561,7 +581,7 @@ table.lb.et.tr { min-width: 0; }
   html { scroll-behavior: auto; }
   [data-r], .fadein { opacity: 1; transform: none; transition: none; }
   .demoframe { transform: none !important; }
-  .bar i em, .vv i em, .ch .pt .dot, .ch .fl, .ch .labs, .ch-vals, .an-pane, .an-arrow { transition: none !important; }
+  .bar i em, .vs i em, .vpl, .ch .pt .dot, .ch .fl, .ch .labs, .ch-vals, .an-pane, .an-arrow { transition: none !important; }
   .an-pane.off { visibility: hidden; }
 }
 
@@ -657,27 +677,14 @@ table.lb.et.tr { min-width: 0; }
   .vt td { font-size: 14px; }
   .seg .lg { display: none; }
   .seg .sm { display: inline; }
-  .vq { grid-template-columns: minmax(0, 1fr); }
-  .vcard { padding: 24px var(--sx) 26px; gap: 20px; }
-  .vcard:nth-child(2n) { border-left: 0; }
-  .vcard + .vcard { border-top: 1px solid var(--line2); }
-  .vc-h { min-height: 0; }
-  .vc-h h3 { font-size: 21px; }
-  .vc-h img { width: 112px; height: 88px; margin: -6px -6px 0 0; }
-  .vc-h .thumbs { gap: 2px; }
-  .vc-h .thumbs img { width: 48px; height: 42px; }
-  .vg { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 10px; }
-  .vg .vh:first-child { display: none; }
-  .vm, .vp { grid-column: 1 / -1; }
-  .vp { order: -1; }
+  .vcard, .vcard:first-child, .vcard:last-child { padding: 24px var(--sx) 26px; gap: 18px; }
+  .vc-h h3 { font-size: 19px; }
+  .vc-h img { width: 100px; height: 78px; }
+  .vmean { grid-template-columns: minmax(0, 1fr); gap: 14px; border-radius: 0 0 26px 26px; }
   .lb.et.tr td.v { font-size: 13.5px; }
   .lb.et.tr td.set { font-size: 13px; }
   .lb.et.tr th { padding-left: 3px; padding-right: 3px; }
   .lb.et.tr td { padding: 0 3px; }
-  .vm { padding-top: 8px; font-size: 14px; }
-  .vp { margin-top: 0; padding-bottom: 0; }
-  .vpv { margin-top: -6px; }
-  .vv b { font-size: 21px; }
 }
 /* the narrowest phones: the two buttons do not fit side by side, so all three stack */
 @media (max-width: 359px) { .cta-main { grid-template-columns: minmax(0, 1fr); } }
