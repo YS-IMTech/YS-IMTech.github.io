@@ -42,6 +42,7 @@
     play: '<svg viewBox="0 0 12 14"><path d="M1.5 1.2v11.6L11 7z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 14 14"><rect x="2" y="1.5" width="3.6" height="11" rx="1" fill="currentColor"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1" fill="currentColor"/></svg>',
     close: '<svg viewBox="0 0 16 16"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 13v7h7M13 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     prev: '<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     next: '<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
@@ -110,7 +111,7 @@
     const spy = new IntersectionObserver((es) => es.forEach((x) => {
       if (x.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === `#${x.target.id}`));
     }), { rootMargin: "-45% 0px -50% 0px" });
-    ["overview", "demo", "pipeline", "robocha40", "leaderboard", "analysis", "citation"].forEach((id) => spy.observe(document.getElementById(id)));
+    $$("main > section").forEach((section) => spy.observe(section));
   }
 
   // ------------------------------------------------------------ demo video: scroll-linked frame, full-screen player
@@ -215,7 +216,8 @@
   function board() {
     const M = D.models;
     const cols = view === "overall" ? null : view === "level" ? ["L1", "L2", "L3"] : ["R", "D", "P", "C"];
-    const head = view === "overall" ? `<th></th><th>Configuration</th><th>Success rate</th><th>Mean task score</th><th>Tokens per episode</th>`
+    const heading = (label, short) => `<th aria-label="${label}" title="${label}"><span class="lg">${label}</span><span class="sm">${short}</span></th>`;
+    const head = view === "overall" ? `<th></th><th>Configuration</th>${heading("Success rate", "Success")}${heading("Mean task score", "Score")}${heading("Tokens per episode", "Tokens")}`
       : `<th></th><th>Configuration</th>${cols.map((k) => `<th>${view === "dim" ? `<i style="background:${DIM[k].color}"></i>${SHORT[k]}` : `Level ${k.slice(1)}`}</th>`).join("")}`;
     const bestS = (k) => Math.max(...M.map((m) => r1(m.agg[k][0]))), bestT = (k) => Math.max(...M.map((m) => r1(m.agg[k][1])));
     const rows = M.map((m, i) => {
@@ -266,10 +268,34 @@
         return `<a class="sc-c" href="#model/${p.slug}" title="${lab}" aria-label="${lab}"><span class="sc-v">${c.fmt(p[c.key])}</span><i style="--h:${(p[c.key] / top) * 100}%;background:${PCOLOR[PROV(p.slug)] || "var(--ghost)"}"></i></a>`;
       }).join("");
       const names = rows.map((p) => `<span class="sc-n">${pico(p.slug)}<em>${esc(p.short)}</em></span>`).join("");
-      return `<article class="sc"><header><i style="background:${c.color}"></i><div><h3>${c.title}</h3><p>${c.hint}</p></div></header>
+      return `<article class="sc"><header><i style="background:${c.color}"></i><div><h3>${c.title}</h3><p>${c.hint}</p></div>
+        <button type="button" class="ib sc-expand" aria-haspopup="dialog" aria-controls="chartov" aria-label="Expand ${c.title} chart" title="Expand chart">${ICON.expand}</button></header>
         <div class="sc-plot"><div class="sc-grid">${ticks.map((t) => `<span style="bottom:${(t / top) * 100}%"><b>${c.tick(t)}</b></span>`).join("")}</div>
         <div class="sc-bars">${cols}</div></div><div class="sc-x" aria-hidden="true">${names}</div></article>`;
     }).join("");
+    $$(".sc-expand", box).forEach((button) => button.addEventListener("click", () => expandChart(button)));
+    chart.addEventListener("click", (e) => { if (e.target === chart || e.target.closest("[data-close]")) closeChart(); });
+  }
+
+  // Keep the original card in the horizontal scroller and its model links active in the enlarged view.
+  const chart = $("#chartov");
+  let chartTrigger = null;
+  function expandChart(button) {
+    chartTrigger = button;
+    const card = button.closest(".sc").cloneNode(true);
+    $("h3", card).id = "chart-title";
+    $(".sc-expand", card).outerHTML = `<button type="button" class="ib" data-close aria-label="Close chart" title="Close chart">${ICON.close}</button>`;
+    chart.replaceChildren(card);
+    chart.hidden = false;
+    $$(".gn, main, .footer").forEach((el) => { el.inert = true; });
+    $("[data-close]", chart).focus({ preventScroll: true });
+  }
+  function closeChart() {
+    chart.hidden = true;
+    chart.replaceChildren();
+    $$(".gn, main, .footer").forEach((el) => { el.inert = false; });
+    chartTrigger.focus({ preventScroll: true });
+    chartTrigger = null;
   }
 
   // ------------------------------------------------------------ recorded episodes: the three camera views as rounded tiles
@@ -783,7 +809,10 @@
   addEventListener("hashchange", route);
   addEventListener("resize", fitStage);
   document.addEventListener("keydown", (e) => {
-    if (!opened) return;
+    if (!opened) {
+      if (e.key === "Escape" && !chart.hidden) closeChart();
+      return;
+    }
     if (e.key === "Escape") { e.preventDefault(); opened.id === "demoov" ? hide(opened) : opened === theater ? closePlayer() : closeAll(); return; }
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && opened !== $("#demoov")) {
       const b = $$("[data-go]", opened)[e.key === "ArrowLeft" ? 0 : 1]; if (b) { e.preventDefault(); b.click(); }
@@ -837,14 +866,15 @@
 
   // ------------------------------------------------------------ hero backdrop: the 40 tasks at work
   // One looping video; it comes up slowly once the lettering has begun, drifts a little slower than the page on
-  // scroll, and rests while the hero is out of view. With reduced motion the still first frame stays.
+  // scroll, and rests while the hero is out of view (behind the bar counts as out of view). With reduced motion the
+  // still first frame stays.
   function hwall() {
     const w = $("#hwall"), v = $("video", w);
     if (REDUCED) { w.classList.add("on"); return; }
     let live = false, seen = true, tick = false;
     const run = () => { if (live && seen) v.play().catch(() => {}); else v.pause(); };
     setTimeout(() => { live = true; w.classList.add("on"); run(); }, 900);
-    new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(); }).observe(w);
+    new IntersectionObserver((es) => { seen = es[0].intersectionRatio > 0; run(); }, { rootMargin: "-48px 0px 0px", threshold: [0.001] }).observe(w);
     addEventListener("scroll", () => {
       if (tick) return; tick = true;
       requestAnimationFrame(() => { tick = false; w.style.transform = `translate3d(0, ${(Math.min(scrollY, innerHeight) * 0.22).toFixed(1)}px, 0)`; });

@@ -22,6 +22,8 @@
   <symbol id="i-board" viewBox="0 0 16 16"><path d="M1.75 14.25v-5c0-.55.45-1 1-1h2.9V4c0-.55.45-1 1-1h2.7c.55 0 1 .45 1 1v6.25h2.9c.55 0 1 .45 1 1v3M1.75 14.25h12.5M5.65 8.25v6M10.35 10.25v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-hf" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.25"/><path d="M5.35 9.35c.6 1.2 1.5 1.8 2.65 1.8s2.05-.6 2.65-1.8"/></g><circle cx="5.95" cy="6.55" r=".95" fill="currentColor"/><circle cx="10.05" cy="6.55" r=".95" fill="currentColor"/></symbol>
   <symbol id="i-docs" viewBox="0 0 16 16"><path d="M8 4.3C6.7 3.3 4.7 2.9 2.25 3.05v9.55c2.45-.15 4.45.25 5.75 1.25 1.3-1 3.3-1.4 5.75-1.25V3.05C11.3 2.9 9.3 3.3 8 4.3Zm0 0v9.55" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- the affiliations' marks: Adobe's A, its shapes as in Adobe's own logo file (Stanford's Block S is assets/hero/stanford.png) -->
+  <symbol id="l-adobe" viewBox="0 0 133.46 118.11"><polygon points="84.13 0 133.46 0 133.46 118.11 84.13 0"/><polygon points="49.37 0 0 0 0 118.11 49.37 0"/><polygon points="66.75 43.53 98.18 118.11 77.58 118.11 68.18 94.36 45.18 94.36 66.75 43.53"/></symbol>
   <!-- provider marks: Lobe Icons by LobeHub (MIT License), the single-colour set of the paper's Fig. 2 with the colour versions of Gemini and Kimi -->
   <defs><linearGradient id="gm-g" gradientUnits="userSpaceOnUse" x1="7" y1="15.5" x2="11" y2="12"><stop stop-color="#08b962"/><stop offset="1" stop-color="#08b962" stop-opacity="0"/></linearGradient><linearGradient id="gm-r" gradientUnits="userSpaceOnUse" x1="8" y1="5.5" x2="11.5" y2="11"><stop stop-color="#f94543"/><stop offset="1" stop-color="#f94543" stop-opacity="0"/></linearGradient><linearGradient id="gm-y" gradientUnits="userSpaceOnUse" x1="3.5" y1="13.5" x2="17.5" y2="12"><stop stop-color="#fabc12"/><stop offset=".46" stop-color="#fabc12" stop-opacity="0"/></linearGradient></defs>
   <symbol id="p-claude" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></symbol>
@@ -35,7 +37,7 @@
   <div class="wide">
     <a class="gn-brand" href="#overview"><svg><use href="#mark"/></svg>Embodied Studio</a>
     <div class="gn-links">
-      <a href="#demo">Demo Video</a><a href="#pipeline">How it works</a><a href="#robocha40">RoboCha-40</a><a href="#leaderboard">Leaderboard</a><a href="#analysis">Analysis</a>
+      <a href="#leaderboard">Leaderboard</a><a href="#demo">Demo Video</a><a href="#pipeline">How it works</a><a href="#robocha40">RoboCha-40</a><a href="#analysis">Analysis</a>
       <a class="pill" href="#demo" data-demo><svg><use href="#play"/></svg>Watch the Demo Video</a>
     </div>
   </div>
@@ -48,7 +50,7 @@
     <p class="tag fadein" id="tag">Benchmarking <i class="nw">Robot-Use</i> Agents <span>with <i class="nw">Agent-Driven</i> Task Generation</span></p>
     <div class="authors fadein" id="authors">
       <p class="names"><span><a href="https://ys-imtech.github.io/" target="_blank" rel="noopener">Shuai Yang</a></span><span><a href="https://stevewongv.github.io/" target="_blank" rel="noopener">Tianyu Wang</a></span><span><a href="https://gujiuxiang.com" target="_blank" rel="noopener">Jiuxiang Gu</a></span><span><a href="https://www.shaotengliu.com/" target="_blank" rel="noopener">Shaoteng Liu</a></span><span><a href="https://hwjiang1510.github.io" target="_blank" rel="noopener">Hanwen Jiang</a></span><span><a href="https://haodong2000.github.io/" target="_blank" rel="noopener">Haodong Li</a></span><span><a href="https://xyliugo.github.io/" target="_blank" rel="noopener">Xiangyan Liu</a></span><span><a href="https://wutong16.github.io/" target="_blank" rel="noopener">Tong Wu</a></span><span><a href="https://chongjiange.github.io/" target="_blank" rel="noopener">Chongjian Ge</a><sup>†</sup></span></p>
-      <p class="affil"><span>Adobe Research, Stanford University</span></p>
+      <p class="affil"><span class="org"><svg class="om om-adobe" aria-hidden="true"><use href="#l-adobe"/></svg>Adobe Research</span><span class="org"><img class="om om-su" src="assets/hero/stanford.png" alt="" width="191" height="284" decoding="async">Stanford University</span></p>
       <p class="corr"><span><sup>†</sup>Corresponding Author</span></p>
     </div>
     <div class="ctas fadein" id="ctas">
@@ -66,6 +68,17 @@
     </div>
   </section>
 
+  <section id="leaderboard" class="section alt">
+    <div class="wide">
+      <div class="lb-head" data-r>
+        <h2 class="display" id="lb-title">Leaderboard</h2>
+        <div class="seg" id="lbseg" role="tablist" aria-label="Leaderboard view"></div>
+      </div>
+      <div class="sum" id="sum" data-r></div>
+      <div class="board" data-r><table class="lb" id="lb"></table></div>
+    </div>
+  </section>
+
   <section id="demo" class="demo">
     <div class="wide">
       <div class="demoframe" id="demoframe" data-demo role="button" tabindex="0" aria-label="Play the Embodied Studio Demo Video">
@@ -80,7 +93,7 @@
     <div class="wide">
       <div class="section-head center" data-r>
         <p class="eyebrow">How it works</p>
-        <h2 class="display">Describe it, build it,<br>evaluate it</h2>
+        <h2 class="display">Describe it, build it, evaluate it</h2>
         <p class="lead">From a task specification to an evaluated robot task, end to end</p>
       </div>
       <div class="pipe">
@@ -100,17 +113,6 @@
       <div class="wall" data-r><div class="wall-in" id="wall"></div></div>
       <div class="wcap" id="wcap"></div>
       <div class="dims" id="dims"></div>
-    </div>
-  </section>
-
-  <section id="leaderboard" class="section alt">
-    <div class="wide">
-      <div class="lb-head" data-r>
-        <div><h2 class="display">Leaderboard</h2></div>
-        <div class="seg" id="lbseg" role="tablist"></div>
-      </div>
-      <div class="sum" id="sum" data-r></div>
-      <div class="board" data-r><table class="lb" id="lb"></table></div>
     </div>
   </section>
 
@@ -160,6 +162,7 @@
   </div>
 </footer>
 
+<div id="chartov" class="overlay" role="dialog" aria-modal="true" aria-labelledby="chart-title" hidden></div>
 <div id="demoov" class="overlay" hidden><div class="ov-back"></div><button class="ov-x" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="fv"></div></div>
 <div id="theater" class="overlay theater" hidden></div>
 <div id="sheet" class="overlay sheet" hidden></div>
