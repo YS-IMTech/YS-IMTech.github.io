@@ -86,9 +86,10 @@ a.cl:hover { color: var(--ink); text-decoration: underline; text-decoration-thic
 .authors .names a { color: inherit; text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .authors .names a:hover { text-decoration-line: underline; }
 .authors sup { margin-left: 1px; font-size: .6em; font-weight: 620; letter-spacing: 0; line-height: 0; color: var(--g1); }
-.authors .affil { margin-top: 10px; gap: 4px 22px; font-size: 15px; color: var(--muted); }
-.authors .affil sup { margin: 0 3px 0 0; }
-.authors .corr { color: var(--faint); }
+/* as in the paper: the affiliations in one bold line, then the corresponding author's note */
+.authors .affil { margin-top: 10px; font-size: 15px; font-weight: 640; letter-spacing: -.008em; color: var(--ink2); }
+.authors .corr { margin-top: 3px; font-size: 13.5px; color: var(--faint); }
+.authors .corr sup { margin: 0 2px 0 0; }
 .btn.ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); padding: 0 21px 0 19px; transition: box-shadow .25s, background .25s; }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .32); background: rgba(255, 255, 255, .6); }
 .btn.ghost svg { width: 16px; height: 16px; }
@@ -653,7 +654,8 @@ button.vs:hover .vpl, button.vs:focus-visible .vpl { opacity: 1; transform: none
   .er .tx { grid-area: tx; }
   .er .sb { grid-area: sb; align-self: start; }
   .authors .names { font-size: 16px; gap: 2px 14px; }
-  .authors .affil { font-size: 13px; gap: 2px 14px; }
+  .authors .affil { font-size: 13.5px; }
+  .authors .corr { font-size: 12px; }
   .btn.ghost { padding: 0 16px 0 14px; }
   .hwall.on video { opacity: .42; }
   .hwall::after { background: linear-gradient(to bottom, var(--paper) 0%, rgba(251, 251, 250, 0) 14%, rgba(251, 251, 250, 0) 80%, var(--paper) 100%),
