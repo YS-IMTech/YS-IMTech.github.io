@@ -461,9 +461,12 @@ button.vs:hover .vpl, button.vs:focus-visible .vpl { opacity: 1; transform: none
 .an-arrow:focus-visible { outline: 2px solid var(--g1); outline-offset: 3px; }
 .an-stage { position: relative; padding: var(--sy) var(--sx); }
 .an-stage.moving { overflow: hidden; }
-/* a study out of view keeps its layout (the chart measures its width), hidden and out of reach */
-.an-pane { position: absolute; top: var(--sy); left: var(--sx); right: var(--sx); visibility: hidden; opacity: 0; pointer-events: none; }
+/* a study out of view keeps its layout (the chart measures its width), hidden and out of reach. It is folded to no
+   height and clipped below, so a study taller than the one shown (on phones, the variants) cannot lengthen the page
+   past the footer; its images still load once the panel is in view (analysis() in site.js) */
+.an-pane { position: absolute; top: var(--sy); left: var(--sx); right: var(--sx); height: 0; overflow-x: visible; overflow-y: clip; visibility: hidden; opacity: 0; pointer-events: none; }
 .an-pane.on, .an-pane.pre { position: relative; top: auto; left: auto; right: auto; visibility: visible; }
+.an-pane.on, .an-pane.pre, .an-pane.off { height: auto; overflow: visible; }
 .an-pane.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .5s .1s, transform .8s var(--ease) .06s; }
 .an-pane.pre { opacity: 0; transform: translate3d(calc(var(--dir, 1) * 40px), 0, 0); transition: none; }
 .an-pane.off { visibility: visible; opacity: 0; transform: translate3d(calc(var(--dir, 1) * -40px), 0, 0); transition: opacity .3s, transform .55s var(--ease); }
@@ -630,6 +633,17 @@ button.vs:hover .vpl, button.vs:focus-visible .vpl { opacity: 1; transform: none
 .footer { background: var(--alt); padding: 30px 0; border-top: 1px solid var(--line); }
 .footer .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 620; color: var(--ink); letter-spacing: -.01em; }
 .footer .brand svg { width: 20px; height: 20px; }
+/* the page's view count after the brand: a globe, the count and "views" in a pill ringed with the page's gradient,
+   hidden until the count arrives */
+.footer .wide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+.footer .views {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; margin: 0; padding: 0 12px 0 10px; border: 1px solid transparent; border-radius: 980px;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+  font: 400 13px/18px var(--sans); color: var(--faint); white-space: nowrap;
+}
+.footer .views[hidden] { display: none; }
+.footer .views svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.footer .views-n { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- reveal */
 [data-r] { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); transition-delay: var(--d, 0s); }

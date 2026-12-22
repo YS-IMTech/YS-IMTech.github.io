@@ -641,7 +641,9 @@
       if (Math.abs(dx) > 56 && Math.abs(dx) > 2 * Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
     mark();
-    box.addEventListener("revealed", () => { seen = true; STUDIES[cur].enter(); }, { once: true });
+    // the studies out of view are folded away, so their lazy images would only load on the switch: once the panel is
+    // in view they all load
+    box.addEventListener("revealed", () => { seen = true; STUDIES[cur].enter(); $$("img[loading=lazy]", box).forEach((i) => { i.loading = "eager"; }); }, { once: true });
   }
 
   // ------------------------------------------------------------ theater: synchronised three-view playback
@@ -881,11 +883,30 @@
     }, { passive: true });
   }
 
+  // ------------------------------------------------------------ footer: the page's view count
+  // Each load of the live page counts once (Abacus counting API); any other copy (local files, a preview) only
+  // reads the count. The pill stays hidden until a number arrives.
+  function views() {
+    const pill = $(".footer .views");
+    if (!pill || !window.fetch) return;
+    const live = location.hostname === "ys-imtech.github.io" && location.pathname.startsWith("/projects/EmbodiedStudio/");
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
+    fetch(`https://abacus.jasoncameron.dev/${live ? "hit" : "get"}/ys-imtech.github.io/embodiedstudio-pageviews`, { cache: "no-store", credentials: "omit", signal: ctrl.signal })
+      .then((r) => { if (!r.ok) throw new Error("count unavailable"); return r.json(); })
+      .then((d) => {
+        if (!Number.isSafeInteger(d.value) || d.value < 1) throw new Error("bad count");
+        $(".views-n", pill).textContent = d.value.toLocaleString("en-US");
+        pill.hidden = false;
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  }
+
   // ------------------------------------------------------------ boot
   hero(); hwall(); nav(); demo(); pipeline(); robocha();
   segmented($("#lbseg"), VIEWS, view, (k) => { view = k; board(); });
   board(); summary();
   segmented($("#efseg"), EF_VIEWS, efView, (k) => { efView = k; effort(); });
   if (PHONE.addEventListener) PHONE.addEventListener("change", effort);
-  effort(); variants(); analysis(); citation(); reveal(); route();
+  effort(); variants(); analysis(); citation(); reveal(); route(); views();
 })();
