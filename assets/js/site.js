@@ -1,5 +1,5 @@
 /* Shuai Yang — personal site behaviour.
-   1. "Hello, I am Shuai." handwriting opener (once per session; skippable; respects reduced motion)
+   1. "Hello, I am Shuai." handwriting opener (once per session; skippable; respects reduced motion; only while <html data-hello="on">)
       and the handwritten name, written after the opener
    2. Scroll reveals, active nav section, mobile menu
    3. Publication previews play only while visible
@@ -34,7 +34,7 @@
   function hello() {
     let seen = false;
     try { seen = sessionStorage.getItem("hello.seen") === "1"; sessionStorage.setItem("hello.seen", "1"); } catch (e) { /* private mode */ }
-    if (reduced || seen || location.hash) { document.documentElement.classList.remove("hello-pending"); return false; }
+    if (document.documentElement.dataset.hello !== "on" || reduced || seen || location.hash) { document.documentElement.classList.remove("hello-pending"); return false; }
 
     const overlay = document.createElement("div");
     overlay.className = "hello"; overlay.setAttribute("role", "img"); overlay.setAttribute("aria-label", "Hello, I am Shuai.");

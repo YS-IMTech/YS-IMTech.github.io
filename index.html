@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-hello="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,13 +18,14 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="./assets/css/site.css?v=restored-counter">
   <script>
-    /* Decide before first paint whether the Hello opener and name write-on will run (prevents flashes). */
+    /* Decide before first paint whether the Hello opener and name write-on will run (prevents flashes).
+       The opener's switch is data-hello on <html>: "on" plays it once per session, "off" skips it. */
     (function () {
       var d = document.documentElement; d.classList.remove("no-js");
       try {
         var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!still) d.classList.add("name-wait");
-        if (!still && !location.hash && sessionStorage.getItem("hello.seen") !== "1") d.classList.add("hello-pending");
+        if (!still && d.getAttribute("data-hello") === "on" && !location.hash && sessionStorage.getItem("hello.seen") !== "1") d.classList.add("hello-pending");
       } catch (e) {}
     })();
   </script>
@@ -52,7 +53,7 @@
       <figure class="portrait" data-reveal>
         <picture>
           <source srcset="./assets/img/portrait.webp" type="image/webp">
-          <img src="./assets/img/portrait.jpg" alt="Shuai Yang at the Golden Gate Bridge" width="960" height="1200">
+          <img src="./assets/img/portrait.jpg" alt="Shuai Yang at the Golden Gate Bridge" width="920" height="1150">
         </picture>
       </figure>
       <div class="links" data-reveal>
@@ -284,6 +285,6 @@
   </div>
 </footer>
 
-<script src="./assets/js/site.js?v=restored-counter" defer></script>
+<script src="./assets/js/site.js?v=hello-switch" defer></script>
 </body>
 </html>
