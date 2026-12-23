@@ -55,7 +55,7 @@
     <tr><td><code>editable/project/</code></td><td>—</td><td>构建脚本、<code>task-input/</code>、<code>rebuild/</code></td></tr>
   </tbody>
 </table>
-<p>只有 <code>task/</code> 会被评测。可编辑项目包含构建脚本（即入口）、构建该任务所用的任务输入，以及带有物理和机器人布局文件的 <code>rebuild/recipe.json</code>。<code>bundle.json</code> 写明格式（<code>embodied-studio.task-full.editable</code>）、根目录 <code>task</code>、<code>resources</code> 和 <code>editable/project</code>、入口（R02：<code>scene.py</code>）以及 ZIP 中的其他所有文件。</p>
+<p>只有 <code>task/</code> 会被评测。可编辑项目包含构建脚本（即入口）、构建该任务所用的任务输入，以及带有物理文件的 <code>rebuild/recipe.json</code>；构建时评审过机器人布局的，还带有机器人布局文件。<code>bundle.json</code> 写明格式（<code>embodied-studio.task-full.editable</code>）、根目录 <code>task</code>、<code>resources</code> 和 <code>editable/project</code>、入口（R02：<code>scene.py</code>）以及 ZIP 中的其他所有文件。</p>
 <div class="cmd">
 <pre><code>embodied-studio task pack --package versions/R02/0.1.0 --assets-root datasets/robocha-40/assets --output R02-runtime.zip</code></pre>
 <p>把已保存的任务连同它声明的全部共享资源打包为 Runtime ZIP。</p>

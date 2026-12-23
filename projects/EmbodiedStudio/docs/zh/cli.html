@@ -314,7 +314,7 @@ options:
   --root ROOT  Benchmark installation directory (default: EMBODIED_STUDIO_BENCHMARKS or
                datasets/robocha-40)</code></pre>
 <h3 id="models"><code>models</code></h3>
-<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#models-connections"><code>models connections</code></a></td><td>Create, sign in to and manage model connections</td></tr><tr><td><a href="#models-list"><code>models list</code></a></td><td>List a connection&#x27;s models with their status, or verify one model with one request</td></tr><tr><td><a href="#models-serve"><code>models serve</code></a></td><td>Start the model service that runs the evaluated model</td></tr><tr><td><a href="#models-services"><code>models services</code></a></td><td>List, register or check the same policy services as Studio</td></tr><tr><td><a href="#models-options"><code>models options</code></a></td><td>Match a saved task to platform policies and configured services</td></tr></tbody></table>
+<table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><a href="#models-connections"><code>models connections</code></a></td><td>Create, sign in to and manage model connections</td></tr><tr><td><a href="#models-list"><code>models list</code></a></td><td>List a connection&#x27;s models with their status, or qualify one model with its client</td></tr><tr><td><a href="#models-serve"><code>models serve</code></a></td><td>Start the model service that runs the evaluated model</td></tr><tr><td><a href="#models-services"><code>models services</code></a></td><td>List, register or check the same policy services as Studio</td></tr><tr><td><a href="#models-options"><code>models options</code></a></td><td>Match a saved task to platform policies and configured services</td></tr></tbody></table>
 <h4 id="models-connections"><code>embodied-studio models connections</code></h4>
 <pre><code>usage: embodied-studio models connections [-h] [--agent-executable AGENT_EXECUTABLE]
                                           [--directory DIRECTORY]
@@ -362,7 +362,7 @@ the connection keeps its definition.</code></pre>
                                    [--vlm-effort MLLM_EFFORT] [--compact-images COMPACT_IMAGES]
                                    [--compact-tokens COMPACT_TOKENS]
 
-List a connection&#x27;s models with their status, or verify one model with one request
+List a connection&#x27;s models with their status, or qualify one model with its client
 
 options:
   -h, --help            show this help message and exit
@@ -374,8 +374,8 @@ options:
   --vlm-provider {amazon-bedrock,chatgpt,openai-compatible,anthropic,google,moonshot,openai,xai}
                         Provider route of the connection
   --vlm-model MLLM_MODEL
-                        Verify one model on the selected connection with one request and record
-                        the result
+                        Qualify the installed client with one model on the selected connection and
+                        record the result
   --vlm-model-family {gpt,claude,kimi,gemini,grok}
                         Client family of a model the catalogue does not list (default: the
                         connection&#x27;s)

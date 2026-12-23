@@ -23,6 +23,7 @@
     <tr><td>操作系统</td><td>Linux x86_64（已测试：Ubuntu 24.04，NVIDIA 驱动 580）</td></tr>
     <tr><td>GPU</td><td>支持 RTX 的 NVIDIA GPU，并安装较新的驱动（已测试：A10G 24 GB、T4 16 GB）</td></tr>
     <tr><td>Python</td><td>3.11，需包含 <code>venv</code></td></tr>
+    <tr><td>Node.js</td><td>较新的版本，需包含 <code>npm</code>，用于 Kimi Code CLI 和 Grok CLI</td></tr>
     <tr><td>系统软件包</td><td><code>git</code>、<code>ffmpeg</code>、<code>libglu1-mesa</code>、<code>libxt6</code>（在 24.04 上为 <code>libxt6t64</code>）；用 Claude 模型构建时还需要 <code>bubblewrap</code> 和 <code>socat</code></td></tr>
     <tr><td>磁盘</td><td>安装仿真环境时需要 35 GiB 可用空间（安装后占用 21 GB）；工具 2 GB；RoboCha-40 0.3 GB</td></tr>
     <tr><td>浏览器</td><td>任意较新的浏览器；可以通过 SSH 隧道在另一台电脑上使用</td></tr>
@@ -37,9 +38,10 @@
 </div>
 <div class="cmd">
 <pre><code>bash scripts/install_studio.sh</code></pre>
-<p>在 <code>runtime/control-env</code> 中创建 Studio 环境，包含 Studio、CLI 和 Claude Agent SDK。随后把 Blender 4.5.3 和验证范围内最新的 Codex Agent 运行时（见<a href="#supported-agents">支持的 Agent</a>）下载到 <code>runtime/tools</code>，并在不登录、不调用模型的情况下检查 Agent 运行时及其 Linux 沙箱。</p>
+<p>在 <code>runtime/control-env</code> 中创建 Studio 环境，包含 Studio、CLI 和 Claude Agent SDK。随后把 Blender 4.5.3 以及 Codex、Kimi Code、Grok 和 Antigravity 的 CLI 下载到 <code>runtime/tools</code>，在不登录、不调用模型的情况下检查 Codex 运行时及其 Linux 沙箱，并列出每个 Agent 客户端当前使用的版本和已安装的版本（见<a href="#supported-agents">支持的 Agent</a>）。每个客户端都安装其最新版本，因此再次运行该脚本即可全部更新。Kimi Code CLI 和 Grok CLI 通过 <code>npm</code> 安装，Kimi Code CLI 运行时还需要 Node.js；没有 <code>npm</code> 时，脚本会跳过这两个客户端，并说明需要安装什么。</p>
 <dl>
   <dt><code>PYTHON</code></dt><dd>环境变量：要使用的 Python 3.11 解释器（默认 <code>python3.11</code>）。</dd>
+  <dt><code>--client</code></dt><dd><code>NAME=VERSION</code>：安装某个 Agent 客户端的指定版本，而不是其最新版本；该版本已安装时则直接选用它；其他客户端保持不变。要指定多个客户端时，重复使用此选项。<code>NAME</code> 为 <code>codex</code>、<code>claude-agent-sdk</code>、<code>kimi</code>、<code>grok</code> 或 <code>agy</code>。各 CLI 的旧版本会保留在 <code>runtime/tools</code> 中；Studio 运行最后安装或选用的版本，除非 <code>deploy/</code> 指定了另一个 Codex 程序，此时安装脚本会提示。Antigravity CLI 只提供最新版本的下载。</dd>
   <dt><code>--no-model-clients</code></dt><dd>不安装 Claude Agent SDK；只有评测 Claude 模型或用 Claude 模型构建时才需要它。</dd>
   <dt><code>--editable</code></dt><dd>以可编辑模式安装代码，用于开发。</dd>
 </dl>
@@ -73,7 +75,7 @@
 </div>
 <div class="cmd">
 <pre><code>source scripts/activate.sh</code></pre>
-<p>把 <code>embodied-studio</code>、部署的路径和已安装的 Codex 客户端载入当前 shell，供 CLI 使用。</p>
+<p>把 <code>embodied-studio</code>、部署的路径和已选用的 Agent 客户端载入当前 shell，供 CLI 使用。</p>
 </div>
 
 <h2 id="deployment-profile">部署配置</h2>
@@ -122,21 +124,21 @@
 </dl>
 </div>
 <h3 id="supported-agents">支持的 Agent</h3>
-<p>Studio 通过每个模型系列各自的原生 Agent 客户端运行该系列的模型。客户端可以使用你的连接列出的该系列全部模型，因此提供方一推出新模型，它就会出现在列表中。</p>
+<p>Studio 通过每个模型系列各自的原生 Agent 客户端运行该系列的模型。客户端可以使用你的连接列出的该系列全部模型，因此提供方一推出新模型，它就会出现在列表中。<code>install_studio.sh</code> 会安装每个客户端的最新版本，它的 <a href="#install"><code>--client</code></a> 选项可以安装指定版本。客户端的新版本首次在某个连接上运行之前，会先由<strong>验证模型</strong>检查。</p>
 <table>
-  <thead><tr><th>模型系列</th><th>Agent 客户端</th><th>已验证版本</th><th>接入路线</th></tr></thead>
+  <thead><tr><th>模型系列</th><th>Agent 客户端</th><th><code>--client</code> 名称</th><th>接入路线</th></tr></thead>
   <tbody>
-    <tr><td>GPT</td><td>Codex</td><td>0.167.2</td><td>ChatGPT、Amazon Bedrock、OpenAI API、兼容端点</td></tr>
-    <tr><td>Claude</td><td>Claude Agent SDK</td><td>0.2.169 至 0.2.190</td><td>Amazon Bedrock、Anthropic API、兼容端点</td></tr>
-    <tr><td>Kimi</td><td>Kimi Code CLI</td><td>2.0.1 至 2.5.3</td><td>Moonshot API、Amazon Bedrock、兼容端点</td></tr>
-    <tr><td>Grok</td><td>Grok CLI</td><td>1.0.65 至 1.0.105</td><td>xAI API、Amazon Bedrock、兼容端点</td></tr>
-    <tr><td>Gemini</td><td>Antigravity CLI（<code>agy</code>）</td><td>1.5.25</td><td>Google API、兼容端点</td></tr>
+    <tr><td>GPT</td><td>Codex</td><td><code>codex</code></td><td>ChatGPT、Amazon Bedrock、OpenAI API、兼容端点</td></tr>
+    <tr><td>Claude</td><td>Claude Agent SDK</td><td><code>claude-agent-sdk</code></td><td>Amazon Bedrock、Anthropic API、兼容端点</td></tr>
+    <tr><td>Kimi</td><td>Kimi Code CLI</td><td><code>kimi</code></td><td>Moonshot API、Amazon Bedrock、兼容端点</td></tr>
+    <tr><td>Grok</td><td>Grok CLI</td><td><code>grok</code></td><td>xAI API、Amazon Bedrock、兼容端点</td></tr>
+    <tr><td>Gemini</td><td>Antigravity CLI</td><td><code>agy</code></td><td>Google API、兼容端点</td></tr>
   </tbody>
 </table>
 <h3 id="compatible-endpoints">兼容端点</h3>
 <p>兼容端点是提供某个客户端原生 API 的网关，例如统一接入多家提供方的公司代理。每个客户端只调用一种 API：Responses（GPT、Grok）、Chat Completions（Kimi）、Anthropic Messages（Claude）或 generateContent（Gemini）。每个连接指定使用它的客户端，端点列出的每个模型都由该客户端运行。一个网关同时提供多个模型系列时，为每个系列各建一个连接，使用相同的基础 URL 和 key 变量。</p>
 <p>连接只记录存放 key 的环境变量名。请在启动 Studio 的 shell 中导出该变量；使用远程模型服务时，在模型服务所在主机上导出。Studio 在启动时读取它。</p>
-<p>在 Studio 中，打开<strong>账号 → 添加 API 连接</strong>（Accounts → Add API connection），选择<strong>兼容端点（高级）</strong>，然后填写连接名称、客户端、端点和凭证环境变量。除非端点单次请求接受的图片少于模型系列上限，否则图片上限留空。在终端中：</p>
+<p>在 Studio 中，打开<strong>账号 → 添加 API 连接</strong>（Accounts → Add API connection），选择<strong>兼容端点（高级）</strong>，然后填写连接名称、客户端、端点和凭证环境变量。除非希望单次请求的图片少于<strong>验证模型</strong>实测的上限，否则图片上限留空。在终端中：</p>
 <div class="cmd">
 <pre><code>embodied-studio models connections create gateway-claude --label "Gateway · Claude" --provider openai-compatible --base-url https://gateway.example.com/v1 --env-key GATEWAY_API_KEY --model-family claude</code></pre>
 <p>为 Claude 模型保存一个兼容端点连接。Studio 会根据基础 URL 推出各客户端的请求路径，因此所有模型系列使用同一个 URL。</p>
@@ -144,7 +146,7 @@
   <dt><code>--base-url</code></dt><dd>端点的 HTTPS 基础 URL，以 <code>/v1</code> 结尾。</dd>
   <dt><code>--env-key</code></dt><dd>保存该端点 API key 的环境变量。</dd>
   <dt><code>--model-family</code></dt><dd>使用该端点的客户端：<code>gpt</code>（Codex）、<code>claude</code>（Claude Agent SDK）、<code>kimi</code>（Kimi Code CLI）、<code>grok</code>（Grok CLI）或 <code>gemini</code>（Antigravity CLI）。</dd>
-  <dt><code>--native-image-limit</code></dt><dd>选填：单次请求最多可带的图片数，仅在低于模型系列上限时填写。不填时，<strong>验证模型</strong>会实测该上限；端点因图片过多拒绝请求时，也会记下这个上限。</dd>
+  <dt><code>--native-image-limit</code></dt><dd>选填：单次请求最多可带的图片数，仅在低于实测上限时填写。不填时，<strong>验证模型</strong>会实测该上限；端点拒绝请求时，会降低这个上限。</dd>
 </dl>
 </div>
 <p>然后在 Studio 中验证新连接的一个模型，或按<a href="#selecting-a-model">选择模型</a>中的方法使用 <code>models list</code>。</p>
@@ -154,7 +156,7 @@
   <thead><tr><th>模型系列</th><th>模型</th></tr></thead>
   <tbody>
     <tr><td>GPT</td><td>GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Astra</td></tr>
-    <tr><td>Claude</td><td>Claude Fable 5.2、Claude Opus 5.5</td></tr>
+    <tr><td>Claude</td><td>Claude Fable 5.2、Claude Opus 5.6、Claude Opus 5.5</td></tr>
     <tr><td>Gemini</td><td>Gemini 4 Neon</td></tr>
     <tr><td>Grok</td><td>Grok 4.7</td></tr>
     <tr><td>Kimi</td><td>Kimi K3.1</td></tr>
@@ -173,7 +175,7 @@
 </div>
 <div class="cmd">
 <pre><code>embodied-studio models list --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
-<p>用一次真实请求检查一个模型，并为该连接记录结果；如果该模型无法使用，命令会以错误退出。</p>
+<p>用一个模型和思考强度对已安装的客户端做<a href="workflow/evaluate.html#qualification">资格检查</a>，并为该连接记录结果；如果该模型无法使用，命令会以错误退出。</p>
 <dl>
   <dt><code>--vlm-model</code></dt><dd>连接列出的模型 ID，或 <code>gpt/gpt-6-astra</code> 这样的选择器。</dd>
   <dt><code>--vlm-effort</code></dt><dd>要检查的思考强度（默认 <code>high</code>）。</dd>

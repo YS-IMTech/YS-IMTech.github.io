@@ -25,7 +25,7 @@
 <ol class="steps">
   <li>打开 <strong>03 策略评测</strong>（Evaluate），或在保存后点击<strong>配置评测</strong>（Set up evaluation）。保持选择<strong>单任务</strong>（Single task）。</li>
   <li>在<strong>评测设置</strong>（Evaluation settings）中，检查已保存的任务和策略配置。</li>
-  <li>选择连接、模型和思考强度；点击<strong>验证模型</strong>（Verify model），用一次请求试用所选设置。</li>
+  <li>选择连接、模型和思考强度；点击<strong>验证模型</strong>（Verify model），用已安装的客户端对所选设置做资格检查。</li>
   <li>点击<strong>开始评测</strong>（Run evaluation）。实时相机和 3D 场景会跟随 episode 更新；运行结束后，打开 <strong>04 评测结果</strong>（Results）。</li>
 </ol>
 
@@ -68,10 +68,11 @@
     <tr><td>模型系列（Model family）</td><td>全部系列（All families）</td><td>筛选模型列表。</td></tr>
     <tr><td>模型（Model）</td><td>GPT-6 Astra</td><td>被评测的 MLLM 策略。</td></tr>
     <tr><td>思考强度（Thinking effort）</td><td>high</td><td>每次决策的推理深度。</td></tr>
-    <tr><td>图片压缩阈值（Image threshold）</td><td>100</td><td>单次请求最多可带的图片数。下一次观察会超过它时，由模型的客户端压缩上下文；客户端压缩后保留的图片会计入下一次请求，因此阈值要明显大于保留的张数。每条路线还有单次请求的图片上限，阈值大于上限时在上限处压缩；状态行会显示上限及其来源。留空或填 <code>null</code> 即为原生压缩：由客户端按自己的节奏压缩；如果某次请求会超过上限，评测会报错停止，而不会丢掉图片。</td></tr>
+    <tr><td>图片压缩阈值（Image threshold）</td><td>100</td><td>单次请求最多可带的图片数。下一次观察会超过它时，由模型的客户端压缩上下文；客户端压缩后保留的图片会计入下一次请求，因此阈值要明显大于保留的张数。每条路线和模型还有单次请求的上限，分别限制图片张数和图片字节数，由资格检查实测（见下文）；阈值大于张数上限时在上限处压缩，会话也会在超过字节上限之前压缩。状态行会显示这两个上限及其来源。留空或填 <code>null</code> 即为原生压缩：由客户端按自己的节奏压缩；如果某次请求会超过上限，评测会报错停止，而不会丢掉图片。</td></tr>
   </tbody>
 </table>
-<p>连接列出的每个模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）；默认值来自 <code>configs/policies/</code>。每个选项都显示状态：<strong>已验证</strong>（Verified）、<strong>尚未验证</strong>（Not yet verified）或<strong>不支持图片输入</strong>（No image input）；由于策略要看相机图像，最后一种不能选择。<strong>验证模型</strong>用所选模型和思考强度发送一次请求；如果不先验证，首次运行时会检查它。<strong>手填 Model ID</strong>（Enter a Model ID）可以使用模型目录中没有列出的模型。如果它没通过检查，报错会写明连接、最接近的已列出模型，以及列出全部模型的 <code>models list</code> 命令。</p>
+<p>连接列出的每个模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）；默认值来自 <code>configs/policies/</code>。每个选项都显示状态：<strong>已验证</strong>（Verified）、<strong>尚未验证</strong>（Not yet verified）或<strong>不支持图片输入</strong>（No image input）；由于策略要看相机图像，最后一种不能选择。<strong>验证模型</strong>用已安装的客户端对所选模型和思考强度做资格检查；如果不先验证，首次运行时会做。<strong>手填 Model ID</strong>（Enter a Model ID）可以使用模型目录中没有列出的模型。如果它没通过检查，报错会写明连接、最接近的已列出模型，以及列出全部模型的 <code>models list</code> 命令。</p>
+<p id="qualification"><strong>资格检查</strong>（Qualification）在模型和思考强度首次运行之前检查已安装的客户端版本，所用的请求核对与评测相同。在同一段对话里，模型先做一次决策，之后每轮收到新的图片，直到客户端必须在 32 张图片的阈值之下压缩，而压缩后的下一次请求必须给这一轮留出空间。每个客户端版本和模型还要实测一次单次请求能带多少张图片、多少图片字节，最多测到 600 张和 64 MiB；测到这个上限都没有被拒绝的路线，记为至少能带这么多。评测中遇到的拒绝会为之后的会话降低上限。结果按连接和模型保存，只对通过检查的那个客户端版本有效，所以新的客户端版本在首次运行前会重新检查。没有通过的版本在评测开始前就停止；报错会写明没通过的规则，以及安装本连接上最近一次通过的版本的命令 <code>bash scripts/install_studio.sh --client &lt;name&gt;=&lt;release&gt;</code>。</p>
 
 <h2 id="execution-options">执行选项</h2>
 <figure>
@@ -111,11 +112,11 @@
     <tr><td>回复</td><td>一个 JSON 对象，每台机器人一个键，写明它的一个工具和该工具的参数；单台机器人就是只有一台的团队。机器人工具只在系统提示里声明一次。</td></tr>
     <tr><td>无效回复</td><td>无法解析的回复，或无法按原样执行的动作（例如目标超出机器人的范围），会收到 <code>invalid reply: &lt;error&gt;</code>。同一次决策中的第三次无效回复会结束 episode，按模型失败计。</td></tr>
     <tr><td>反馈</td><td>每台机器人上一个动作的结果是 completed、partial、refused、failed 或 stopped 之一，并附实际运行的动作步数；除 completed 外还附原因。如果什么都没动，下一条消息只有文字。</td></tr>
-    <tr><td>图片与压缩</td><td>每次请求最多 100 张图片，这是评测的默认值。下一次观察会超过这个数时，由模型自己的客户端用它自己的摘要提示压缩上下文；Studio 不写摘要，也不改历史。不设 token 阈值，各客户端也会在自己的 token 上限处压缩。</td></tr>
-    <tr><td>客户端工具</td><td>没有。模型只看到系统提示里的机器人工具；在 Studio 中转请求的线路上，客户端自己声明的工具在请求到达 API 之前去掉。ChatGPT 和 Amazon Bedrock 上由 Codex 自己连接 API，它自带的工具声明会到达模型。</td></tr>
-    <tr><td>请求核对</td><td>每次请求都必须带着完整的系统提示，每次决策请求还必须带着完整的当前观察。没通过核对时，episode 按基础设施失败停止，不计分。在 Studio 中转请求的线路上，这个请求不会发出；ChatGPT 和 Amazon Bedrock 上，每轮结束后核对 Codex 记录的对话。</td></tr>
+    <tr><td>图片与压缩</td><td>每次请求最多 100 张图片，这是评测的默认值，并且不会超过路线的图片张数和字节上限（<a href="#qualification">资格检查</a>）。下一次观察会超过上限时，由模型自己的客户端用它自己的摘要提示压缩上下文；Studio 不写摘要，也不改历史。不设 token 阈值，各客户端也会在自己的 token 上限处压缩。</td></tr>
+    <tr><td>客户端工具</td><td>没有。模型只看到系统提示里的机器人工具：Studio 中转每一次请求，并在请求到达 API 之前去掉客户端自己声明的工具。</td></tr>
+    <tr><td>请求核对</td><td>每次请求都必须带着完整的系统提示，每次决策请求还必须带着完整的当前观察。没通过核对时，episode 按基础设施失败停止，不计分。没通过核对的请求不会发出。</td></tr>
     <tr><td>时间</td><td>任务的墙钟上限包含等待模型和限流的时间。RoboCha-40 把它设为 24 小时，只防卡死，决策轮数上限等于动作预算。</td></tr>
-    <tr><td>回执</td><td>每个模型会话写一份 <code>receipt.json</code>：客户端及版本、模型、思考强度、回复格式的约束方式、请求核对结果、客户端声明的工具（Studio 不中转请求的线路上为 null）、图片阈值、每次压缩前后的图片数，以及限流等待时长。</td></tr>
+    <tr><td>回执</td><td>每个模型会话写一份 <code>receipt.json</code>：客户端及版本、所依据的资格检查、模型、思考强度、回复格式的约束方式、请求核对结果、客户端声明的工具、图片阈值、每次压缩前后的图片数和图片字节数，以及限流等待时长。</td></tr>
   </tbody>
 </table>
 

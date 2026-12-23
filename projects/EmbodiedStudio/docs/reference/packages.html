@@ -55,7 +55,7 @@
     <tr><td><code>editable/project/</code></td><td>—</td><td>Build script, <code>task-input/</code>, <code>rebuild/</code></td></tr>
   </tbody>
 </table>
-<p>Only <code>task/</code> is evaluated. The editable project holds the build script (its entrypoint), the Task Input the task was built from, and <code>rebuild/recipe.json</code> with the physics and robot-layout files. <code>bundle.json</code> names the format (<code>embodied-studio.task-full.editable</code>), the roots <code>task</code>, <code>resources</code> and <code>editable/project</code>, the entrypoint (R02: <code>scene.py</code>) and every other file of the ZIP.</p>
+<p>Only <code>task/</code> is evaluated. The editable project holds the build script (its entrypoint), the Task Input the task was built from, and <code>rebuild/recipe.json</code> with the physics file and, when the build reviewed a robot layout, the robot-layout file. <code>bundle.json</code> names the format (<code>embodied-studio.task-full.editable</code>), the roots <code>task</code>, <code>resources</code> and <code>editable/project</code>, the entrypoint (R02: <code>scene.py</code>) and every other file of the ZIP.</p>
 <div class="cmd">
 <pre><code>embodied-studio task pack --package versions/R02/0.1.0 --assets-root datasets/robocha-40/assets --output R02-runtime.zip</code></pre>
 <p>Packs a saved task with every shared asset it declares as a Runtime ZIP.</p>

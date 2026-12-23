@@ -23,6 +23,7 @@
     <tr><td>Operating system</td><td>Linux x86_64 (tested: Ubuntu 24.04, NVIDIA driver 580)</td></tr>
     <tr><td>GPU</td><td>NVIDIA RTX-capable GPU with a recent driver (tested: A10G 24 GB, T4 16 GB)</td></tr>
     <tr><td>Python</td><td>3.11, with <code>venv</code></td></tr>
+    <tr><td>Node.js</td><td>A current release with <code>npm</code>, for Kimi Code CLI and Grok CLI</td></tr>
     <tr><td>System packages</td><td><code>git</code>, <code>ffmpeg</code>, <code>libglu1-mesa</code>, <code>libxt6</code> (<code>libxt6t64</code> on 24.04); <code>bubblewrap</code> and <code>socat</code> to build with Claude models</td></tr>
     <tr><td>Disk</td><td>35 GiB free to install the simulator environment (21 GB once installed); tools 2 GB; RoboCha-40 0.3 GB</td></tr>
     <tr><td>Browser</td><td>Any current browser; it may run on another computer through an SSH tunnel</td></tr>
@@ -37,9 +38,10 @@
 </div>
 <div class="cmd">
 <pre><code>bash scripts/install_studio.sh</code></pre>
-<p>Creates the Studio environment in <code>runtime/control-env</code> with Studio, the CLI and the Claude Agent SDK. Then it downloads Blender 4.5.3 and the newest Codex agent runtime in the verified range (<a href="#supported-agents">Supported Agents</a>) to <code>runtime/tools</code>, and checks the agent runtime and its Linux sandbox without signing in or calling a model.</p>
+<p>Creates the Studio environment in <code>runtime/control-env</code> with Studio, the CLI and the Claude Agent SDK. Then it downloads Blender 4.5.3 and the Codex, Kimi Code, Grok and Antigravity CLIs to <code>runtime/tools</code>, checks the Codex runtime and its Linux sandbox without signing in or calling a model, and lists the active and installed releases of each agent client (<a href="#supported-agents">Supported Agents</a>). Every client gets its newest release, so running the script again updates them. Kimi Code CLI and Grok CLI install with <code>npm</code>, and Kimi Code CLI runs on Node.js; without <code>npm</code>, the script skips both and says what to install.</p>
 <dl>
   <dt><code>PYTHON</code></dt><dd>Environment variable: the Python 3.11 interpreter to use (default <code>python3.11</code>).</dd>
+  <dt><code>--client</code></dt><dd><code>NAME=VERSION</code>: installs this release of one agent client instead of its newest, or selects it if it is already installed, and leaves the other clients as they are. Repeat it for several clients. <code>NAME</code> is <code>codex</code>, <code>claude-agent-sdk</code>, <code>kimi</code>, <code>grok</code> or <code>agy</code>. Earlier releases of the CLIs stay in <code>runtime/tools</code>; Studio runs the release installed or selected last, unless <code>deploy/</code> names another Codex program, which the installer then reports. Antigravity CLI offers only its newest release for download.</dd>
   <dt><code>--no-model-clients</code></dt><dd>Skips the Claude Agent SDK, which only evaluating or building with Claude models needs.</dd>
   <dt><code>--editable</code></dt><dd>Installs the checkout in editable mode, for development.</dd>
 </dl>
@@ -73,7 +75,7 @@
 </div>
 <div class="cmd">
 <pre><code>source scripts/activate.sh</code></pre>
-<p>Puts <code>embodied-studio</code>, the deployment's paths and the installed Codex client in this shell, for the CLI.</p>
+<p>Puts <code>embodied-studio</code>, the deployment's paths and the selected agent clients in this shell, for the CLI.</p>
 </div>
 
 <h2 id="deployment-profile">Deployment Profile</h2>
@@ -122,21 +124,21 @@
 </dl>
 </div>
 <h3 id="supported-agents">Supported Agents</h3>
-<p>Studio runs each model family through its own native agent client. A client can use every model of its family that your connection lists, so new models appear as soon as the provider offers them.</p>
+<p>Studio runs each model family through its own native agent client. A client can use every model of its family that your connection lists, so new models appear as soon as the provider offers them. <code>install_studio.sh</code> installs the newest release of each client, and its <a href="#install"><code>--client</code></a> option installs a given one. A new client release is checked by <strong>Verify model</strong> before its first run on a connection.</p>
 <table>
-  <thead><tr><th>Family</th><th>Agent client</th><th>Verified versions</th><th>Routes</th></tr></thead>
+  <thead><tr><th>Family</th><th>Agent client</th><th>Name for <code>--client</code></th><th>Routes</th></tr></thead>
   <tbody>
-    <tr><td>GPT</td><td>Codex</td><td>0.167.2</td><td>ChatGPT, Amazon Bedrock, OpenAI API, compatible endpoint</td></tr>
-    <tr><td>Claude</td><td>Claude Agent SDK</td><td>0.2.169 to 0.2.190</td><td>Amazon Bedrock, Anthropic API, compatible endpoint</td></tr>
-    <tr><td>Kimi</td><td>Kimi Code CLI</td><td>2.0.1 to 2.5.3</td><td>Moonshot API, Amazon Bedrock, compatible endpoint</td></tr>
-    <tr><td>Grok</td><td>Grok CLI</td><td>1.0.65 to 1.0.105</td><td>xAI API, Amazon Bedrock, compatible endpoint</td></tr>
-    <tr><td>Gemini</td><td>Antigravity CLI (<code>agy</code>)</td><td>1.5.25</td><td>Google API, compatible endpoint</td></tr>
+    <tr><td>GPT</td><td>Codex</td><td><code>codex</code></td><td>ChatGPT, Amazon Bedrock, OpenAI API, compatible endpoint</td></tr>
+    <tr><td>Claude</td><td>Claude Agent SDK</td><td><code>claude-agent-sdk</code></td><td>Amazon Bedrock, Anthropic API, compatible endpoint</td></tr>
+    <tr><td>Kimi</td><td>Kimi Code CLI</td><td><code>kimi</code></td><td>Moonshot API, Amazon Bedrock, compatible endpoint</td></tr>
+    <tr><td>Grok</td><td>Grok CLI</td><td><code>grok</code></td><td>xAI API, Amazon Bedrock, compatible endpoint</td></tr>
+    <tr><td>Gemini</td><td>Antigravity CLI</td><td><code>agy</code></td><td>Google API, compatible endpoint</td></tr>
   </tbody>
 </table>
 <h3 id="compatible-endpoints">Compatible Endpoints</h3>
 <p>A compatible endpoint is a gateway that serves a client's own API, such as a company proxy in front of several providers. Each client calls one API: Responses (GPT, Grok), Chat Completions (Kimi), Anthropic Messages (Claude) or generateContent (Gemini). Each connection names the client that uses it, and every model the endpoint lists runs with that client. For a gateway that serves several families, create one connection per family with the same base URL and key variable.</p>
 <p>The connection stores only the name of the variable that holds the key. Export the variable in the shell that starts Studio, or on the host of a remote model service; Studio reads it when it starts.</p>
-<p>In Studio, open <strong>Accounts → Add API connection</strong>, choose <strong>Compatible endpoint (advanced)</strong>, then fill in a name, the client, the endpoint and the credential environment variable. Leave the image limit empty unless the endpoint takes fewer images per request than the model family's limit. From a terminal:</p>
+<p>In Studio, open <strong>Accounts → Add API connection</strong>, choose <strong>Compatible endpoint (advanced)</strong>, then fill in a name, the client, the endpoint and the credential environment variable. Leave the image limit empty unless you want fewer images per request than <strong>Verify model</strong> measures. From a terminal:</p>
 <div class="cmd">
 <pre><code>embodied-studio models connections create gateway-claude --label "Gateway · Claude" --provider openai-compatible --base-url https://gateway.example.com/v1 --env-key GATEWAY_API_KEY --model-family claude</code></pre>
 <p>Saves a compatible endpoint connection for Claude models. Studio derives each client's request path from the base URL, so every family uses the same URL.</p>
@@ -144,7 +146,7 @@
   <dt><code>--base-url</code></dt><dd>HTTPS base URL of the endpoint, ending in <code>/v1</code>.</dd>
   <dt><code>--env-key</code></dt><dd>Variable that holds the endpoint's API key.</dd>
   <dt><code>--model-family</code></dt><dd>Client that uses the endpoint: <code>gpt</code> (Codex), <code>claude</code> (Claude Agent SDK), <code>kimi</code> (Kimi Code CLI), <code>grok</code> (Grok CLI) or <code>gemini</code> (Antigravity CLI).</dd>
-  <dt><code>--native-image-limit</code></dt><dd>Optional: the most images one request may carry, only when lower than the model family's limit. Without it, <strong>Verify model</strong> measures the limit, and a refusal from the endpoint records it.</dd>
+  <dt><code>--native-image-limit</code></dt><dd>Optional: the most images one request may carry, only when lower than the measured limit. Without it, <strong>Verify model</strong> measures the limit, and a refusal from the endpoint lowers it.</dd>
 </dl>
 </div>
 <p>Then verify a model of the new connection in Studio, or with <code>models list</code> as in <a href="#selecting-a-model">Selecting a Model</a>.</p>
@@ -154,7 +156,7 @@
   <thead><tr><th>Family</th><th>Models</th></tr></thead>
   <tbody>
     <tr><td>GPT</td><td>GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Astra</td></tr>
-    <tr><td>Claude</td><td>Claude Fable 5.2, Claude Opus 5.5</td></tr>
+    <tr><td>Claude</td><td>Claude Fable 5.2, Claude Opus 5.6, Claude Opus 5.5</td></tr>
     <tr><td>Gemini</td><td>Gemini 4 Neon</td></tr>
     <tr><td>Grok</td><td>Grok 4.7</td></tr>
     <tr><td>Kimi</td><td>Kimi K3.1</td></tr>
@@ -173,7 +175,7 @@
 </div>
 <div class="cmd">
 <pre><code>embodied-studio models list --vlm-connection chatgpt --vlm-model gpt/gpt-6-astra --vlm-effort high</code></pre>
-<p>Checks one model with one real request and records the result for the connection; it exits with an error if the model cannot be used.</p>
+<p>Qualifies the installed client with one model and thinking effort (<a href="workflow/evaluate.html#qualification">Qualification</a>) and records the result for the connection; it exits with an error if the model cannot be used.</p>
 <dl>
   <dt><code>--vlm-model</code></dt><dd>A model ID the connection lists, or a selector such as <code>gpt/gpt-6-astra</code>.</dd>
   <dt><code>--vlm-effort</code></dt><dd>Thinking effort to check (default <code>high</code>).</dd>

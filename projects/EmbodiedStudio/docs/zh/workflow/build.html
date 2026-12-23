@@ -44,7 +44,7 @@
     <tr><td>思考强度（Thinking effort）</td><td>high</td><td>Agent 每一轮的推理深度。</td></tr>
   </tbody>
 </table>
-<p>连接列出的每个 GPT 和 Claude 模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）。Studio 会按连接记住你上次选的模型和思考强度，初始值来自 <code>configs/agent.json</code>；运行记录中选中的构建（包括打开页面时自动选中的）会显示它所用的模型和思考强度。每个选项都显示状态：<strong>已验证</strong>、<strong>尚未验证</strong>或<strong>不支持图片输入</strong>，最后一种不能选择。<strong>验证模型</strong>（Verify model）用所选模型和思考强度发送一次请求；构建开始前也会先检查尚未验证的模型。所选设置会随构建保存，继续构建时沿用；继续构建需使用同一系列的模型，评审也在同一运行时上运行。</p>
+<p>连接列出的每个 GPT 和 Claude 模型都可以选择（<a href="../installation.html#supported-agents">支持的 Agent</a>）。Studio 会按连接记住你上次选的模型和思考强度，初始值来自 <code>configs/agent.json</code>；运行记录中选中的构建（包括打开页面时自动选中的）会显示它所用的模型和思考强度。每个选项都显示状态：<strong>已验证</strong>、<strong>尚未验证</strong>或<strong>不支持图片输入</strong>，最后一种不能选择。<strong>验证模型</strong>（Verify model）用已安装的客户端对所选模型和思考强度做资格检查（<a href="evaluate.html#qualification">资格检查</a>）；构建开始前也会先检查尚未验证的模型。所选设置会随构建保存，继续构建时沿用；继续构建需使用同一系列的模型，评审也在同一运行时上运行。</p>
 
 <h2 id="independent-critics">独立审阅</h2>
 <p>每个评审都在独立于构建 Agent 的会话中运行，并报告它发现的问题；随后由 Agent 修复任务。<strong>外观审阅</strong>（Appearance Critic）对照规格和参考图检查场景。<strong>任务质量审阅</strong>（Task-Quality Critic）检查行为、规则、评分和执行。</p>
