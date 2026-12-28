@@ -16,7 +16,7 @@
   <meta property="og:description" content="Robotics · Multimodal AI">
   <meta property="og:image" content="https://ys-imtech.github.io/assets/img/social-preview.jpg">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="./assets/css/site.css?v=restored-counter">
+  <link rel="stylesheet" href="./assets/css/site.css?v=publication-filter">
   <script>
     /* Decide before first paint whether the Hello opener and name write-on will run (prevents flashes).
        The opener's switch is data-hello on <html>: "on" plays it once per session, "off" skips it. */
@@ -89,11 +89,20 @@
   <section class="section" id="publications">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <div class="head-row"><p class="t-eyebrow grad-text">Publications</p><span class="t-caption">* Equal contribution</span></div>
+        <div class="head-row">
+          <h2 class="t-eyebrow grad-text">Publications</h2>
+          <span class="t-caption">* Equal contribution</span>
+        </div>
+        <div class="pub-filter" role="group" aria-label="Publication view">
+          <input class="sr-only" type="radio" id="pub-selected" name="pub-view" aria-controls="publication-list" autocomplete="off" checked>
+          <label for="pub-selected">Selected Publications</label>
+          <input class="sr-only" type="radio" id="pub-all" name="pub-view" aria-controls="publication-list" autocomplete="off">
+          <label for="pub-all">All Publications</label>
+        </div>
       </div>
-      <div class="pubs">
+      <div class="pubs" id="publication-list">
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/embodied-studio.mp4" poster="./assets/img/pubs/embodied-studio-poster.jpg" muted loop playsinline preload="none" aria-label="Embodied Studio film highlights"></video></div>
           <div>
             <span class="venue">arXiv 2026</span>
@@ -103,7 +112,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/moraworld.mp4" poster="./assets/img/pubs/moraworld-poster.jpg" muted loop playsinline preload="none" aria-label="MoRA-World overview highlights"></video></div>
           <div>
             <span class="venue">Technical Report</span>
@@ -133,7 +142,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/permavid.mp4" poster="./assets/img/pubs/permavid-poster.jpg" muted loop playsinline preload="none" aria-label="PermaVid preview"></video></div>
           <div>
             <span class="venue">NeurIPS 2026</span>
@@ -143,7 +152,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/spmem.mp4" poster="./assets/img/pubs/spmem-poster.jpg" muted loop playsinline preload="none" aria-label="Spatial memory preview"></video></div>
           <div>
             <span class="venue">NeurIPS 2025</span>
@@ -153,7 +162,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/imagine360.mp4" poster="./assets/img/pubs/imagine360-poster.jpg" muted loop playsinline preload="none" aria-label="Imagine360 preview"></video></div>
           <div>
             <span class="venue">NeurIPS 2025</span>
@@ -163,7 +172,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><video src="./assets/img/pubs/layerpano3d.mp4" poster="./assets/img/pubs/layerpano3d-poster.jpg" muted loop playsinline preload="none" aria-label="LayerPano3D preview"></video></div>
           <div>
             <span class="venue">SIGGRAPH 2025</span>
@@ -173,7 +182,7 @@
           </div>
         </article>
 
-        <article class="pub" data-reveal>
+        <article class="pub" data-reveal data-selected>
           <div class="media"><img src="./assets/img/pubs/hyperdreamer.webp" alt="HyperDreamer teaser" loading="lazy" decoding="async"></div>
           <div>
             <span class="venue">SIGGRAPH Asia 2023</span>
