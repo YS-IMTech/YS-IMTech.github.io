@@ -1,13 +1,11 @@
 /* Shuai Yang — personal site behaviour.
    1. "Hello, I am Shuai." handwriting opener (once per session; skippable; respects reduced motion; only while <html data-hello="on">)
-      and the handwritten name, written after the opener
-   2. Scroll reveals, active nav section, mobile menu
+   2. Active nav section, mobile menu
    3. Publication previews play only while visible
    4. Pageview counter restored from the verified historical baseline */
 (() => {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) document.documentElement.classList.add("reduced");
 
   // ------------------------------------------------------------ 1. opener
   // Monoline script letters: H, S, e, l, o, i, u, m from the Embodied Studio welcome screen;
@@ -34,7 +32,7 @@
   function hello() {
     let seen = false;
     try { seen = sessionStorage.getItem("hello.seen") === "1"; sessionStorage.setItem("hello.seen", "1"); } catch (e) { /* private mode */ }
-    if (document.documentElement.dataset.hello !== "on" || reduced || seen || location.hash) { document.documentElement.classList.remove("hello-pending"); return false; }
+    if (document.documentElement.dataset.hello !== "on" || reduced || seen || location.hash) { document.documentElement.classList.remove("hello-pending"); return; }
 
     const overlay = document.createElement("div");
     overlay.className = "hello"; overlay.setAttribute("role", "img"); overlay.setAttribute("aria-label", "Hello, I am Shuai.");
@@ -92,7 +90,6 @@
       overlay.classList.add("leave");
       document.body.classList.remove("hello-lock");
       document.documentElement.classList.remove("hello-pending");
-      setTimeout(() => document.dispatchEvent(new Event("hello:done")), 260);
       setTimeout(() => overlay.remove(), 600);
       document.removeEventListener("keydown", onKey);
     }
@@ -123,52 +120,9 @@
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    return true;
   }
 
-  // ------------------------------------------------------------ 1b. handwritten name write-on
-  function writeName() {
-    const paths = [...document.querySelectorAll(".name-script path")];
-    const root = document.documentElement;
-    if (!paths.length || reduced) { root.classList.remove("name-wait"); return; }
-    // same pen logic as the opener: strokes in order, ~130 ms per letter, i-dot after its stem
-    paths.forEach(p => { p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1"; p.style.opacity = "0"; });
-    root.classList.remove("name-wait");
-    const lengths = paths.map(p => { try { return p.getTotalLength(); } catch (e) { return 40; } });
-    const total = lengths.reduce((a, b) => a + b, 0), span = 1500;
-    let acc = 0;
-    const plan = paths.map((p, i) => { const start = (acc / total) * span; acc += lengths[i]; return {p, start, dur: Math.max(90, (lengths[i] / total) * span * 1.15)}; });
-    let t0 = null;
-    function step(now) {
-      if (t0 === null) t0 = now;
-      const ms = now - t0; let busy = false;
-      for (const s of plan) {
-        const k = Math.min(1, Math.max(0, (ms - s.start) / s.dur));
-        s.p.style.strokeDashoffset = Math.pow(1 - k, 2).toFixed(4); // ease-out
-        s.p.style.opacity = k > 0.002 ? "1" : "0";                   // no round-cap dots before the pen arrives
-        if (k < 1) busy = true;
-      }
-      if (busy) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  // ------------------------------------------------------------ 2. reveal, nav, menu
-  function reveals() {
-    const items = document.querySelectorAll("[data-reveal]");
-    if (reduced || !("IntersectionObserver" in window)) { items.forEach(n => n.classList.add("in")); return; }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const n = en.target;
-        // gentle stagger for siblings that enter together
-        const sibs = [...n.parentElement.children].filter(c => c.hasAttribute("data-reveal"));
-        n.style.transitionDelay = `${Math.min(sibs.indexOf(n), 4) * 70}ms`;
-        n.classList.add("in"); io.unobserve(n);
-      });
-    }, {rootMargin: "0px 0px -8% 0px", threshold: 0.12});
-    items.forEach(n => io.observe(n));
-  }
+  // ------------------------------------------------------------ 2. nav, menu
   function nav() {
     const navEl = document.getElementById("nav"), btn = navEl.querySelector(".menu");
     btn.addEventListener("click", () => { const open = navEl.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); });
@@ -222,10 +176,7 @@
   }
 
   function init() {
-    const showing = hello();
-    if (showing) document.addEventListener("hello:done", writeName, {once: true});
-    else setTimeout(writeName, 380);
-    reveals(); nav(); previews(); visits();
+    hello(); nav(); previews(); visits();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once: true}); else init();
 })();

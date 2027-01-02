@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-hello="off">
+<html lang="en" data-hello="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,15 +16,14 @@
   <meta property="og:description" content="Robotics · Multimodal AI">
   <meta property="og:image" content="https://ys-imtech.github.io/assets/img/social-preview.jpg">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="./assets/css/site.css?v=publication-filter">
+  <link rel="stylesheet" href="./assets/css/site.css?v=instant">
   <script>
-    /* Decide before first paint whether the Hello opener and name write-on will run (prevents flashes).
+    /* Decide before first paint whether the Hello opener will run (prevents a flash).
        The opener's switch is data-hello on <html>: "on" plays it once per session, "off" skips it. */
     (function () {
-      var d = document.documentElement; d.classList.remove("no-js");
+      var d = document.documentElement;
       try {
         var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!still) d.classList.add("name-wait");
         if (!still && d.getAttribute("data-hello") === "on" && !location.hash && sessionStorage.getItem("hello.seen") !== "1") d.classList.add("hello-pending");
       } catch (e) {}
     })();
@@ -50,19 +49,19 @@
   <!-- Intro: portrait · name · bio · links -->
   <header class="intro" id="about">
     <div class="wrap intro-grid">
-      <figure class="portrait" data-reveal>
+      <figure class="portrait">
         <picture>
           <source srcset="./assets/img/portrait.webp" type="image/webp">
           <img src="./assets/img/portrait.jpg" alt="Shuai Yang at the Golden Gate Bridge" width="960" height="1200">
         </picture>
       </figure>
-      <div class="links" data-reveal>
+      <div class="links">
         <a class="icon-link" href="https://scholar.google.com/citations?hl=en&amp;user=X8PhAqcAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
         <a class="icon-link" href="https://github.com/YS-IMTech" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
         <a class="icon-link" href="https://x.com/yangshuai1227" target="_blank" rel="noopener" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
         <a class="icon-link" href="mailto:yang_shuai@sjtu.edu.cn" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.2 2.2v10.3h15.6V7.2l-7.24 5.43a.95.95 0 0 1-1.12 0zM5.6 6.5 12 11.3l6.4-4.8z"/></svg></a>
       </div>
-      <div class="intro-text" data-reveal>
+      <div class="intro-text">
         <h1 class="name"><span class="sr-only">Shuai Yang</span>
           <svg class="name-script" viewBox="0 0 376 106" aria-hidden="true" focusable="false">
             <defs>
@@ -239,19 +238,19 @@
   <!-- Misc -->
   <section class="section" id="misc">
     <div class="wrap">
-      <p class="t-eyebrow grad-text" data-reveal>Misc</p>
+      <p class="t-eyebrow grad-text">Misc</p>
       <div class="minis">
-        <div class="mini" data-reveal>
+        <div class="mini">
           <span class="mini-label">NBA</span>
           <!-- Rose icon: Twemoji by Twitter, Inc. and other contributors, CC BY 4.0 (github.com/jdecked/twemoji) -->
           <p class="mini-text"><span>Derrick Rose<img class="emblem" src="./assets/img/icons/rose.svg" alt="" width="22" height="22"></span><span><span class="amp">&amp;</span>LeBron James</span></p>
         </div>
-        <div class="mini" data-reveal>
+        <div class="mini">
           <span class="mini-label">Formula 1</span>
           <p class="mini-text"><span>Forza Ferrari<img class="emblem" src="./assets/img/icons/ferrari-shield.svg" alt="Scuderia Ferrari" width="17" height="23"></span><span><span class="amp">&amp;</span>McLaren<img class="emblem speedmark" src="./assets/img/icons/mclaren-speedmark.svg" alt="McLaren" width="24" height="13"></span></p>
         </div>
       </div>
-      <div class="cats" data-reveal>
+      <div class="cats">
         <h3 class="cats-title">Meet miemie and ongong.</h3>
         <div class="triptych">
           <figure>
@@ -274,8 +273,8 @@
   <!-- Service -->
   <section class="section alt service-end" id="service">
     <div class="wrap">
-      <p class="t-eyebrow grad-text" data-reveal>Service</p>
-      <dl class="spec" data-reveal>
+      <p class="t-eyebrow grad-text">Service</p>
+      <dl class="spec">
         <div class="spec-row"><dt>Conference Reviewer</dt><dd><span>CVPR</span><i></i><span>ICCV</span><i></i><span>ECCV</span><i></i><span>ICLR</span><i></i><span>NeurIPS</span><i></i><span>SIGGRAPH</span><i></i><span>SIGGRAPH Asia</span></dd></div>
         <div class="spec-row"><dt>Journal Reviewer</dt><dd><span>TPAMI</span><i></i><span>TIP</span><i></i><span>TVCG</span></dd></div>
       </dl>
@@ -294,6 +293,6 @@
   </div>
 </footer>
 
-<script src="./assets/js/site.js?v=hello-switch" defer></script>
+<script src="./assets/js/site.js?v=instant" defer></script>
 </body>
 </html>
